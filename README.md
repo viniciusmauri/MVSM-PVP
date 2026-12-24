@@ -4,7 +4,13 @@ Addon para World of Warcraft Retail (12.1.7, Interface 120107). Avisa por voz bu
 
 **Português** | [English](README.en.md)
 
-Autor: Mauri. Versão: 0.50.0.
+Autor: Mauri. Versão: 0.51.0.
+
+## WoW Forever
+
+A mesma pasta funciona no Retail e no WoW Forever (1.60.1, Interface 16001). Copie as três pastas também para `World of Warcraft\_forever_\Interface\AddOns`.
+
+No Forever não há arena anunciada, então voz, healer fora de alcance, frames de arena, DR e combat log de arena começam desligados. Atributos que não existem lá (Maestria e Versatilidade) ficam ocultos. A versão do Forever ainda não foi testada dentro do jogo.
 
 ## Pacotes companheiros
 

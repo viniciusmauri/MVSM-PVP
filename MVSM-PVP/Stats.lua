@@ -45,7 +45,8 @@ end
 --- Compara o rating atual com o último visto e grava uma linha no histórico quando houve partida.
 local function Snapshot()
 	local char = Char()
-	local spec = select(2, C_SpecializationInfo.GetSpecializationInfo(C_SpecializationInfo.GetSpecialization())) or "?"
+	local index = C_SpecializationInfo.GetSpecialization() -- no Forever pode não haver spec
+	local spec = index and select(2, C_SpecializationInfo.GetSpecializationInfo(index)) or "?"
 	for _, bracket in ipairs(BRACKETS) do
 		local info = { GetPersonalRatedInfo(bracket.index) }
 		local rating, played, won = info[1], info[bracket.played], info[bracket.won]
@@ -121,7 +122,8 @@ local function ShowInspect()
 	inspectUnit = nil
 	if not unit or not UnitExists(unit) then return end
 	local shuffle = C_PaperDollInfo.GetInspectRatedSoloShuffleData()
-	local text = ("2v2 %d, 3v3 %d, Shuffle %d"):format(GetInspectArenaData(1) or 0, GetInspectArenaData(2) or 0,
+	local text = ("2v2 %d, 3v3 %d, Shuffle %d"):format(GetInspectArenaData and GetInspectArenaData(1) or 0,
+		GetInspectArenaData and GetInspectArenaData(2) or 0,
 		shuffle and shuffle.rating or 0)
 	local name = FullName(UnitFullName(unit))
 	local seen = ns.db.seen[name] or { rating = 0, bracket = "inspect", time = time() }

@@ -1,8 +1,8 @@
-## Interface: 120107
+## Interface: 120107, 16001
 ## Title: MVSM-PVP
 ## Notes: Avisos por voz, healer fora de alcance, painel de alts e frames de arena. /mvsm
 ## Author: Mauri
-## Version: 0.50.0
+## Version: 0.51.0
 ## IconTexture: Interface\AddOns\MVSM-PVP\Logo
 ## SavedVariables: MVSMPVPDB
 

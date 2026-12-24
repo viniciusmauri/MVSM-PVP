@@ -34,6 +34,11 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 -- Idioma do primeiro uso segue o do cliente.
 DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
 DEFAULTS.voiceLang = DEFAULTS.lang
+-- WoW Forever (1.60.x) não tem arena: os módulos só de arena começam desligados lá.
+ns.forever = (select(4, GetBuildInfo()) or 0) < 20000
+if ns.forever then
+	for _, name in ipairs({ "voice", "healer", "frames", "log", "dr" }) do DEFAULTS[name] = false end
+end
 -- Original que faz a mesma coisa: com ele carregado, o módulo daqui fica desligado.
 local ORIGINAL = { healer = "MiniHealerRange", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates" }
 

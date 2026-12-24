@@ -501,7 +501,7 @@ local function Create()
 	classes:SetPoint("TOPRIGHT", -36, -7)
 	classes:SetWidth(150)
 	classes:SetupMenu(function(_, root)
-		for i = 1, GetNumClasses() do
+		for i = 1, 13 do -- ids com buracos no Forever; o if abaixo pula
 			local info = C_CreatureInfo.GetClassInfo(i)
 			if info then
 				root:CreateRadio(info.className, function() return class == i end, function()
