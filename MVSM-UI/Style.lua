@@ -61,18 +61,21 @@ function ns.Font(text, size)
 end
 
 --- Caixa lisa com borda preta de 1 pixel; os números recuam a caixa dentro do componente.
-local function Box(frame, x1, y1, x2, y2, r, g, b)
+local function Box(frame, x1, y1, x2, y2, r, g, b, alpha)
 	local back = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
 	back:SetPoint("TOPLEFT", x1, y1)
 	back:SetPoint("BOTTOMRIGHT", x2, y2)
-	back:SetColorTexture(r or 0.11, g or 0.11, b or 0.12, 1)
+	back:SetColorTexture(r or 0.11, g or 0.11, b or 0.12, alpha or 1)
+	local parts = { back }
 	for i, side in ipairs(BORDER) do
 		local line = frame:CreateTexture(nil, "BORDER")
 		line:SetPoint(side[1], back, side[1])
 		line:SetPoint(side[2], back, side[2])
 		line:SetColorTexture(0, 0, 0, 1)
 		if i <= 2 then PixelUtil.SetHeight(line, 1) else PixelUtil.SetWidth(line, 1) end
+		parts[i + 1] = line
 	end
+	return parts
 end
 
 --- Alfa em vez de apagar a textura: o modelo do jogo a repõe a cada clique.
@@ -143,8 +146,13 @@ local SKIN = {
 --- Tira a arte clássica de um componente do jogo e devolve o próprio componente.
 function ns.Flat(widget, kind)
 	SKIN[kind](widget)
+	M.done[widget] = true
 	return widget
 end
+
+-- a Windows.lua usa as mesmas peças e pula o que já foi alisado aqui
+M.done = setmetatable({}, { __mode = "k" })
+M.Box, M.Hover = Box, Hover
 
 local function Fonts()
 	local path = ns.db.styleFont
@@ -261,7 +269,7 @@ local function Flatten(inset)
 end
 
 --- Veste uma janela: apaga a arte do jogo e desenha o fundo liso com o filete em cima.
-function M.Theme(frame)
+function M.Theme(frame, over)
 	local t = themed[frame]
 	if not t then
 		t = { back = frame:CreateTexture(nil, "BACKGROUND", nil, -8), lines = {} }
@@ -276,9 +284,10 @@ function M.Theme(frame)
 			if i <= 2 then line:SetHeight(1) else line:SetWidth(1) end
 			t.lines[i] = line
 		end
+		t.over = over -- moldura acima do conteúdo: só o contorno
 		themed[frame] = t
 	end
-	t.back:SetColorTexture(0.06, 0.06, 0.065, ns.db.modernAlpha / 100)
+	t.back:SetColorTexture(0.06, 0.06, 0.065, t.over and 0 or ns.db.modernAlpha / 100)
 	for _, line in ipairs(t.lines) do line:SetColorTexture(0, 0, 0, 1) end
 	for _, key in ipairs(PARTS) do Hide(frame[key]) end
 	Flatten(frame.Inset)
@@ -373,23 +382,30 @@ local function EscMenu(menu)
 	end
 end
 
+--- Grupo de janelas desligado nas opções.
+local function Off(name)
+	return ns.modules.windows.Off(name)
+end
+
 --- Aplica a interface moderna ao que já existe; janelas carregadas depois entram pelo ADDON_LOADED.
 function M.Modern()
 	if not ns.Enabled("modern") then return end
 	for frame in pairs(themed) do M.Theme(frame) end -- cor e fundo novos nas janelas já vestidas
 	if ns.db.modernWindows then
 		for _, name in ipairs(M.WINDOWS) do
-			if _G[name] then M.Theme(_G[name]) end
+			if _G[name] and not Off(name) then M.Theme(_G[name]) end
 		end
 		for _, name in ipairs(M.INSETS) do
-			local frame = Find(name)
+			local frame = not Off(name) and Find(name)
 			if frame then
 				Flatten(frame)
 				Flatten(frame.Inset)
 			end
 		end
-		for _, path in ipairs(M.ART) do Hide(Find(path)) end
-		Character()
+		for _, path in ipairs(M.ART) do
+			if not Off(path) then Hide(Find(path)) end
+		end
+		if not Off("CharacterFrame") then Character() end
 	end
 	if ns.db.modernMicro then Micro() end
 end
@@ -406,7 +422,7 @@ function M.Init()
 		-- as linhas de atributo são recriadas a cada atualização do jogo
 		if PaperDollFrame_UpdateStats then
 			hooksecurefunc("PaperDollFrame_UpdateStats", function()
-				if ns.db.modernWindows then Character() end
+				if ns.db.modernWindows and not Off("CharacterFrame") then Character() end
 			end)
 		end
 	end

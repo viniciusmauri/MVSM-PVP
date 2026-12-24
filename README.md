@@ -62,7 +62,7 @@ Textura, cor da vida e moldura escura são escolhidas uma vez só, na aba Identi
 
 ## Interface moderna
 
-O botão Interface moderna, no topo da janela do addon, deixa escuras e lisas as janelas de Personagem, Grupo e PvP, Coleções, Amigos, Talentos e Comércio, além do menu do jogo. Dá para escolher a cor de destaque e a transparência.
+O botão Interface moderna, no topo da janela do addon, deixa a interface do jogo escura e lisa: janelas, botões, abas, listas, caixas de texto, tooltips, menus e avisos, além do menu do jogo. Dá para escolher a cor de destaque e a transparência. Em Interface > Janelas dá para desligar tudo ou só um grupo de janelas. As janelas são vestidas quando abrem, fora de combate, e nada roda com elas fechadas. Desliga sozinho com outro addon de visual completo ativo.
 
 ## Requisitos
 

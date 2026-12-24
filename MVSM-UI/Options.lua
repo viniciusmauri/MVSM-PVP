@@ -813,7 +813,7 @@ local function BuildModern(page)
 	local T = ns.T
 	local style = ns.modules.style
 	Module(page, "modern", T("Interface moderna"), T("Visual escuro e liso, com a cor de destaque"))
-	Toggle(page, "modernWindows", 0, -52, T("Janelas do jogo"), T("Personagem, Grupo e PvP, Coleções, Amigos, Talentos e Comércio"), style.Modern)
+	Note(page, 0, -58, T("As janelas do jogo têm aba própria: Interface > Janelas."))
 	Toggle(page, "modernMicro", 0, -96, T("Menu do jogo"), T("Ícones em uma cor só, sobre fundo escuro"), style.Modern)
 	Toggle(page, "modernMenu", 280, -96, T("Menu do Esc"), T("Fundo e botões lisos"))
 	Text(page, "GameFontHighlight", 0, -150, T("Fundo"))
@@ -825,7 +825,7 @@ local function BuildModern(page)
 		ns.modules.character.Refresh()
 		ns.modules.bagwindow.Refresh()
 	end)
-	Note(page, 0, -252, T("Para ligar ou desligar o visual, use Aplicar (recarregar) depois."))
+	Note(page, 0, -296, T("Para ligar ou desligar o visual, use Aplicar (recarregar) depois."))
 end
 
 --- Aba do texto de combate.
@@ -1101,7 +1101,7 @@ local function Build()
 		{ "PvE", {
 			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer } } } },
 		{ T("Na tela"), {
-			{ T("Interface"), { { T("Visual"), BuildStyle, "style" }, { T("Retratos"), BuildGameFrames, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
+			{ T("Interface"), { { T("Visual"), BuildStyle, "style" }, { T("Janelas"), M.BuildWindows }, { T("Retratos"), BuildGameFrames, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
 			{ T("Aliados"), { extra.party, { T("Healer"), BuildHealer, "healer" } } },
 			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates } },
 			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" } } },

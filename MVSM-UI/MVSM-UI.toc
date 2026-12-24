@@ -32,6 +32,7 @@ Character.lua
 GameFrames.lua
 InfoBar.lua
 Style.lua
+Windows.lua
 Media.lua
 CombatText.lua
 AddonList.lua
@@ -54,4 +55,5 @@ Minimap.lua
 Options.lua
 OptionsExtra.lua
 OptionsPvE.lua
+OptionsWindows.lua
 Install.lua

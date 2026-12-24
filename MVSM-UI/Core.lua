@@ -31,6 +31,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	bags = true, bagTooltip = true, bagWindow = true, inventory = {}, warband = {},
 	delves = true, delvesKey = true, delvesMap = false, delvesX = 420, delvesY = -120,
 	keytimer = true, keyDock = true, keySlot = true, keyX = 420, keyY = 100, keyBest = {},
+	windowsOff = {}, windowsQuest = true,
 	bars = true, barSkin = true, barAlpha = 1, barModes = {}, barCombat = true, hideHotkeys = false, hideNames = false,
 	minimap = true, minimapAngle = 200, bag = true, bagRow = 6, tabAlways = false, scale = 1,
 	conv = true, convJunk = true, convRepair = true, convGuild = false, convLoot = true, convQuest = false, convDuel = false, convRelease = false,
