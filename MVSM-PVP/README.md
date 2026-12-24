@@ -4,7 +4,7 @@ Addon para World of Warcraft Retail (12.1.7, Interface 120107). Avisa por voz bu
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Mauri. Versão: 0.52.0.
+Autor: Mauri. Versão: 1.0.0.
 
 ## WoW Forever
 
