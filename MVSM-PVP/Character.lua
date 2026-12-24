@@ -210,6 +210,7 @@ local function RefreshSlots()
 			local link = GetInventoryItemLink("player", slot)
 			local level = link and C_Item.GetDetailedItemLevelInfo(link)
 			set.level:SetText(ns.db.slotLevel and level or "")
+			ns.Glow(button, link and GetInventoryItemQuality("player", slot))
 			local has, full = GetInventoryItemDurability(slot)
 			local part = has and full and full > 0 and has / full
 			set.percent:SetText(ns.db.slotDurability and part and part < 1 and ("%d%%"):format(part * 100) or "")

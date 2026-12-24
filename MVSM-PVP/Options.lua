@@ -802,6 +802,10 @@ local function BuildModern(page)
 	Text(page, "GameFontHighlight", 0, -182, T("Cor de destaque"))
 	Choice(page, 150, -176, 200, { { "class", T("Cor da classe") }, { "custom", T("Cor própria") } }, "styleAccent", style.Modern)
 	ColorButton(page, 0, -212, T("Escolher a cor própria"), "styleColor", style.Modern)
+	Toggle(page, "itemGlow", 0, -248, T("Brilho pela raridade"), T("Nas peças do personagem e na janela de bolsas"), function()
+		ns.modules.character.Refresh()
+		ns.modules.bagwindow.Refresh()
+	end)
 	Note(page, 0, -252, T("Para ligar ou desligar o visual, use Aplicar (recarregar) depois."))
 end
 

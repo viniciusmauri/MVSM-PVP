@@ -24,7 +24,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	modern = true, modernWindows = true, modernMicro = true, modernAlpha = 94,
 	wardrobe = true, wardrobeFilters = {}, wardrobeKind = "all", wardrobeOwned = "all", wardrobeList = {}, wardrobeSort = "new",
 	character = true, statPanel = false, statHidden = {}, statDecimals = 2, statRating = true, statRelevant = true,
-	statClassColor = true, slotLevel = true, slotDurability = true, slotBar = true, slotRepair = false,
+	statClassColor = true, itemGlow = true, slotLevel = true, slotDurability = true, slotBar = true, slotRepair = false,
 	debuffs = true, debuffSelf = true, debuffParty = false, debuffArena = true, debuffDefensive = true, debuffSize = 64, debuffY = 60,
 	healerX = 0, debuffX = 0,
 	bags = true, bagTooltip = true, bagWindow = true, inventory = {}, warband = {},
@@ -164,3 +164,26 @@ events:SetScript("OnEvent", function(_, event, arg1)
 		UpdateCombatLog()
 	end
 end)
+
+local glows = setmetatable({}, { __mode = "k" })
+
+--- Brilho na cor da raridade em volta de um botão de item (de incomum para cima).
+function ns.Glow(button, quality)
+	local glow = glows[button]
+	if not (ns.db.itemGlow and quality and quality >= 2) then
+		if glow then glow:Hide() end
+		return
+	end
+	if not glow then
+		glow = button:CreateTexture(nil, "OVERLAY")
+		glow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
+		glow:SetBlendMode("ADD")
+		glow:SetPoint("CENTER")
+		glows[button] = glow
+	end
+	local size = button:GetWidth() * 1.8 -- a arte do jogo tem uma margem transparente
+	glow:SetSize(size, size)
+	local r, g, b = C_Item.GetItemQualityColor(quality)
+	glow:SetVertexColor(r, g, b, 0.9)
+	glow:Show()
+end
