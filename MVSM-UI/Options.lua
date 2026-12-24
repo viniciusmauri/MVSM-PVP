@@ -98,6 +98,60 @@ local function Button(parent, label, width, onClick)
 	return button
 end
 
+--- Chave de ligar: trilho com contorno, pino que corre de lado e ON/OFF escrito, para não depender só da cor.
+local function Switch(parent, width, height)
+	local box = CreateFrame("Frame", nil, parent)
+	box:SetSize(width, height)
+	local bg = Fill(box, "BACKGROUND", 1, 1, 1)
+	bg:SetAllPoints()
+	local shade = Fill(box, "BORDER", 0, 0, 0, 0.22) -- metade de baixo mais escura, para dar volume
+	shade:SetPoint("BOTTOMLEFT")
+	shade:SetPoint("BOTTOMRIGHT")
+	shade:SetHeight(height / 2)
+	box.edge = Edge(box, "ARTWORK", 1, 1, 1)
+	local pin = Fill(box, "ARTWORK", 1, 1, 1)
+	pin:SetSize(height - 6, height - 6)
+	local foot = Fill(box, "OVERLAY", 0, 0, 0, 0.3)
+	foot:SetPoint("BOTTOMLEFT", pin)
+	foot:SetPoint("BOTTOMRIGHT", pin)
+	foot:SetHeight(2)
+	local text = box:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	ns.Font(text, math.floor(height * 0.55 + 0.5))
+	function box.Paint(on, blocked)
+		local color = blocked and { 0.45, 0.45, 0.48 } or on and ON or OFF
+		local r, g, b = color[1], color[2], color[3]
+		bg:SetVertexColor(r * (on and 0.75 or 0.35), g * (on and 0.75 or 0.35), b * (on and 0.75 or 0.35), 1)
+		for _, line in ipairs(box.edge) do line:SetVertexColor(r * 1.15, g * 1.15, b * 1.15, 1) end
+		local light = on and not blocked and 1 or 0.68
+		pin:SetVertexColor(light, light, light, 1)
+		pin:ClearAllPoints()
+		pin:SetPoint(on and "RIGHT" or "LEFT", on and -3 or 3, 0)
+		text:ClearAllPoints()
+		text:SetPoint(on and "LEFT" or "RIGHT", on and 5 or -4, 0)
+		text:SetText(on and "ON" or "OFF")
+		text:SetTextColor(1, 1, 1, light)
+	end
+	return box
+end
+
+--- Linha de ligar: botão com o nome à esquerda e a chave à direita. get diz o estado; flip troca.
+local function Switcher(parent, label, width, get, flip)
+	local button, switch
+	button = Button(parent, label, width, function()
+		flip()
+		switch.Paint(get())
+	end)
+	switch = Switch(button, 36, 16)
+	switch:SetPoint("RIGHT", -5, 0)
+	switch.Paint(get())
+	button.text:ClearAllPoints()
+	button.text:SetPoint("LEFT", 9, 0)
+	button.text:SetPoint("RIGHT", switch, "LEFT", -6, 0)
+	button.text:SetJustifyH("LEFT")
+	button.text:SetWordWrap(false)
+	return button
+end
+
 --- Pinta o losango da aba do módulo: verde ligado, vermelho desligado.
 local function PaintDot(key)
 	if not dots[key] then return end
@@ -110,26 +164,23 @@ local function Toggle(parent, key, x, y, label, description, onChange)
 	local button = CreateFrame("Button", nil, parent)
 	button:SetSize(260, 34)
 	button:SetPoint("TOPLEFT", x, y)
-	local track = Fill(button, "BACKGROUND", 0.3, 0.3, 0.33)
-	track:SetSize(34, 16)
-	track:SetPoint("LEFT", 0, 0)
-	local knob = Fill(button, "ARTWORK", 1, 1, 1)
-	knob:SetSize(12, 12)
+	local switch = Switch(button, 42, 20)
+	switch:SetPoint("LEFT", 0, 0)
 	local off = ns.Blocked(key)
 	local hint = off and ns.T("desligado: %s ativo"):format(off) or description
-	Text(button, "GameFontHighlight", 44, hint and -3 or -11, label)
+	Text(button, "GameFontHighlight", 52, hint and -3 or -11, label)
 	if hint then
-		local small = Text(button, "GameFontDisableSmall", 44, -19, hint)
+		local small = Text(button, "GameFontDisableSmall", 52, -19, hint)
 		if off then small:SetTextColor(1, 0.6, 0.2) end
 	end
 	local function Paint()
-		local on = ns.db[key]
-		local color = (on and not off) and ON or OFF
-		track:SetVertexColor(color[1], color[2], color[3], 1)
-		knob:ClearAllPoints()
-		knob:SetPoint("LEFT", track, "LEFT", on and 20 or 2, 0)
+		switch.Paint(ns.db[key] and true or false, off)
 		PaintDot(key)
 	end
+	button:SetScript("OnEnter", function()
+		for _, line in ipairs(switch.edge) do line:SetVertexColor(1, 1, 1, 1) end
+	end)
+	button:SetScript("OnLeave", Paint)
 	button:SetScript("OnClick", function()
 		ns.db[key] = not ns.db[key]
 		Paint()
@@ -434,19 +485,9 @@ local function BuildPlates(page)
 	for _, entry in ipairs(plates.TOGGLES) do
 		local name, label = entry[1], T(entry[2])
 		if C_CVar.GetCVar(name) ~= nil then
-			local button
-			local function Paint()
-				local on = C_CVar.GetCVar(name) == "1"
-				button.text:SetText(label)
-				local color = on and ON or OFF
-				button.bg:SetVertexColor(color[1], color[2], color[3], 0.8)
-			end
-			button = Button(page, "", 230, function()
+			Switcher(page, label, 230, function() return C_CVar.GetCVar(name) == "1" end, function()
 				plates.SetCVar(name, C_CVar.GetCVar(name) == "1" and 0 or 1)
-				Paint()
-			end)
-			button:SetPoint("TOPLEFT", 0, y)
-			Paint()
+			end):SetPoint("TOPLEFT", 0, y)
 			y = y - 26
 		end
 	end
@@ -724,14 +765,9 @@ local function BuildCharacter(page)
 	local i = 0
 	for _, stat in ipairs(character.STATS) do
 		if not stat.group then
-			local key, name = stat[1], T(stat[2])
-			local button
-			local function Label()
-				return (ns.db.statHidden[key] and "|cffff5050" or "|cff40d060") .. name .. "|r"
-			end
-			button = Button(page, Label(), 176, function()
+			local key = stat[1]
+			local button = Switcher(page, T(stat[2]), 176, function() return not ns.db.statHidden[key] end, function()
 				ns.db.statHidden[key] = not ns.db.statHidden[key] or nil
-				button.text:SetText(Label())
 				Refresh()
 			end)
 			button:SetHeight(20)
@@ -773,17 +809,11 @@ local function BuildInfoBar(page)
 	Choice(page, 100, -80, 160, { { false, T("Esquerda") }, { true, T("Centro") } }, "infoCenter", infobar.Refresh)
 	Section(page, 0, -124, T("ITENS (clique para mostrar ou esconder)"))
 	for i, item in ipairs(infobar.ITEMS) do
-		local key, name = item[1], T(item[2])
-		local button
-		local function Label()
-			return (ns.db.infoHidden[key] and "|cffff5050" or "|cff40d060") .. name .. "|r"
-		end
-		button = Button(page, Label(), 260, function()
+		local key = item[1]
+		Switcher(page, T(item[2]), 260, function() return not ns.db.infoHidden[key] end, function()
 			ns.db.infoHidden[key] = not ns.db.infoHidden[key] or nil
-			button.text:SetText(Label())
 			infobar.Refresh()
-		end)
-		button:SetPoint("TOPLEFT", (i - 1) % 2 * 270, -142 - math.floor((i - 1) / 2) * 28)
+		end):SetPoint("TOPLEFT", (i - 1) % 2 * 270, -142 - math.floor((i - 1) / 2) * 28)
 	end
 	Note(page, 0, -296, T("O ouro dos outros personagens aparece ao passar o mouse, depois que cada um logar uma vez."))
 	Note(page, 0, -334, T("Para ver outras moedas, marque Mostrar na mochila na janela de moedas do jogo."))
@@ -836,7 +866,7 @@ local function BuildModern(page)
 	local T = ns.T
 	local style = ns.modules.style
 	Module(page, "modern", T("Interface moderna"), T("Visual escuro e liso, com a cor de destaque"))
-	Note(page, 0, -58, T("As janelas do jogo têm aba própria: Interface > Janelas."))
+	Note(page, 0, -58, T("As janelas do jogo têm aba própria: Geral > Janelas."))
 	Toggle(page, "modernMicro", 0, -96, T("Menu do jogo"), T("Ícones em uma cor só, sobre fundo escuro"), style.Modern)
 	Toggle(page, "modernMenu", 280, -96, T("Menu do Esc"), T("Fundo e botões lisos"))
 	Text(page, "GameFontHighlight", 0, -150, T("Fundo"))
@@ -886,15 +916,9 @@ local function BuildCombatText(page)
 	for _, entry in ipairs(combat.TOGGLES) do
 		local name, label = entry[1], T(entry[2])
 		if combat.CVar(name) then
-			local button
-			local function Label()
-				return (combat.Get(name) == "1" and "|cff40d060" or "|cffff5050") .. label .. "|r"
-			end
-			button = Button(page, Label(), 260, function()
+			Switcher(page, label, 260, function() return combat.Get(name) == "1" end, function()
 				combat.Set(name, combat.Get(name) == "1" and "0" or "1")
-				button.text:SetText(Label())
-			end)
-			button:SetPoint("TOPLEFT", shown % 2 * 270, y - math.floor(shown / 2) * 25)
+			end):SetPoint("TOPLEFT", shown % 2 * 270, y - math.floor(shown / 2) * 25)
 			shown = shown + 1
 		end
 	end
@@ -962,7 +986,7 @@ end
 
 -- peças usadas pelas abas da OptionsExtra.lua e pelo filtro de grupos
 M.kit = { Text = Text, Button = Button, Toggle = Toggle, Stepper = Stepper, Dropdown = Dropdown, Choice = Choice,
-	Section = Section, Note = Note, Module = Module, ColorButton = ColorButton, ON = ON, OFF = OFF }
+	Section = Section, Note = Note, Module = Module, ColorButton = ColorButton, Switcher = Switcher }
 
 --- Botão do menu lateral: nome à esquerda e faixa de destaque quando aberto.
 local function Tab(parent, label, y, onClick)
@@ -1110,14 +1134,15 @@ local function Build()
 	local y = -72
 	for _, section in ipairs({
 		{ T("Geral"), {
-			{ T("Addon"), { { T("Geral"), BuildGeneral }, extra.profiles, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Erros"), BuildBugs, "bugs" } } } } },
+			{ T("Addon"), { { T("Geral"), BuildGeneral }, extra.profiles, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Erros"), BuildBugs, "bugs" } } },
+			{ T("Janelas"), { { T("Janelas"), M.BuildWindows } } } } },
 		{ "PvP", {
 			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, { T("Voz"), BuildVoice, "voice" } } },
 			{ T("Partida"), { extra.queue, extra.talents, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats } } } } },
 		{ "PvE", {
 			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer } } } },
 		{ T("Na tela"), {
-			{ T("Interface"), { { T("Visual"), BuildStyle, "style" }, { T("Janelas"), M.BuildWindows }, { T("Retratos"), BuildGameFrames, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
+			{ T("Interface"), { { T("Visual"), BuildStyle, "style" },{ T("Retratos"), BuildGameFrames, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
 			{ T("Aliados"), { extra.healframes, extra.party, { T("Healer"), BuildHealer, "healer" } } },
 			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates } },
 			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" } } },
@@ -1133,7 +1158,7 @@ local function Build()
 			hubs[#hubs + 1] = hub
 			hub.tab = Tab(panel, entry[1], y, function() Show(hub) end)
 			y = y - 32
-			local width = math.floor(532 / #entry[2])
+			local width = math.min(180, math.floor(532 / #entry[2]))
 			for i, page in ipairs(entry[2]) do
 				hub.pages[i] = Page(page)
 				hub.subs[i] = Sub(hub, i, page, width)

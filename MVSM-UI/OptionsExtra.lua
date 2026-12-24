@@ -187,14 +187,9 @@ local function BuildPlatesExtra(page)
 	for _, entry in ipairs(extra.BITS) do
 		local name, index = entry[1], entry[2]
 		if C_CVar.GetCVar(name) ~= nil then
-			local button
-			local function Paint()
-				local color = extra.Bit(name, index) and kit.ON or kit.OFF
-				button.bg:SetVertexColor(color[1], color[2], color[3], 0.8)
-			end
-			button = Button(page, T(entry[3]), 260, function() extra.Bit(name, index, not extra.Bit(name, index)) Paint() end)
-			button:SetPoint("TOPLEFT", shown % 2 * 270, y - 6 - math.floor(shown / 2) * 27)
-			Paint()
+			kit.Switcher(page, T(entry[3]), 260, function() return extra.Bit(name, index) end,
+				function() extra.Bit(name, index, not extra.Bit(name, index)) end)
+				:SetPoint("TOPLEFT", shown % 2 * 270, y - 6 - math.floor(shown / 2) * 27)
 			shown = shown + 1
 		end
 	end

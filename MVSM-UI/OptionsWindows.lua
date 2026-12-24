@@ -11,18 +11,10 @@ function options.BuildWindows(page)
 	kit.Section(page, 0, -46, T("Por grupo de janelas"))
 	for i, entry in ipairs(windows.GROUPS) do
 		local key = entry[1]
-		local button
-		local function Paint()
-			local color = ns.db.windowsOff[key] and kit.OFF or kit.ON
-			button.bg:SetVertexColor(color[1], color[2], color[3], 0.8)
-		end
-		button = kit.Button(page, T(entry[2]), 260, function()
+		kit.Switcher(page, T(entry[2]), 260, function() return not ns.db.windowsOff[key] end, function()
 			windows.Set(key, ns.db.windowsOff[key])
-			Paint()
-		end)
-		button:SetPoint("TOPLEFT", (i - 1) % 2 * 270, -66 - math.floor((i - 1) / 2) * 27)
-		Paint()
+		end):SetPoint("TOPLEFT", (i - 1) % 2 * 270, -66 - math.floor((i - 1) / 2) * 27)
 	end
-	kit.Note(page, 0, -322, T("Verde: visual moderno. Vermelho: como o jogo faz. Use Aplicar (recarregar) depois de mudar."))
+	kit.Note(page, 0, -322, T("ON: visual moderno. OFF: como o jogo faz. Use Aplicar (recarregar) depois de mudar."))
 	kit.Note(page, 0, -356, T("Fundo e cor de destaque ficam em Interface moderna, no topo da janela."))
 end

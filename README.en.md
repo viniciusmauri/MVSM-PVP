@@ -62,7 +62,7 @@ Bar texture, health color and dark borders are set once, in the Visual identity 
 
 ## Modern interface
 
-The Modern interface button at the top of the addon window gives the game interface a dark flat look: windows, buttons, tabs, lists, text boxes, tooltips, menus and popups, plus the micro menu. You can pick the accent color and the opacity. Interface > Windows turns off everything or a single group of windows. Windows are styled when they open, out of combat, and nothing runs while they are closed. Off while another full interface skin is enabled.
+The Modern interface button at the top of the addon window gives the game interface a dark flat look: windows, buttons, tabs, lists, text boxes, tooltips, menus and popups, plus the micro menu. You can pick the accent color and the opacity. General > Windows turns off everything or a single group of windows. Windows are styled when they open, out of combat, and nothing runs while they are closed. Off while another full interface skin is enabled.
 
 ## Requirements
 
