@@ -177,7 +177,8 @@ end
 
 --- Escurece as bordas das barras de ação e a arte do minimapa.
 local function Art()
-	for _, prefix in ipairs(BUTTONS) do
+	-- com o visual moderno das barras não há borda para escurecer, e pintar a devolveria
+	for _, prefix in ipairs(ns.Enabled("bars") and ns.db.barSkin and {} or BUTTONS) do
 		for i = 1, 12 do
 			local button = _G[prefix .. i]
 			if button then Shade(button.NormalTexture or (button.GetNormalTexture and button:GetNormalTexture())) end
@@ -344,6 +345,34 @@ local function Character()
 	end
 end
 
+local dressed = setmetatable({}, { __mode = "k" })
+local escBack
+
+--- Menu do Esc: fundo e botões lisos no lugar da moldura e do vermelho. O clique continua sendo o do jogo.
+local function EscMenu(menu)
+	if not escBack then
+		-- quadro próprio: o cálculo de tamanho do jogo leria as marcas do M.Theme e ficaria contaminado
+		escBack = CreateFrame("Frame", nil, menu)
+		escBack:SetAllPoints()
+		escBack:SetFrameLevel(menu:GetFrameLevel())
+		Hide(menu.Border)
+		for _, key in ipairs({ "LeftBG", "CenterBG", "RightBG" }) do Hide(menu.Header[key]) end
+	end
+	M.Theme(escBack)
+	local function Dress(button, r, g, b)
+		if dressed[button] then return end -- o jogo reaproveita os botões a cada abertura
+		dressed[button] = true
+		Clear(button.Left) Clear(button.Center) Clear(button.Right) Clear(button:GetHighlightTexture())
+		Box(button, 0, -2, 0, 2, r, g, b)
+		Hover(button, 1, -3, -1, 3)
+	end
+	for button in menu.buttonPool:EnumerateActive() do Dress(button) end
+	if MVSMPVPGameMenuButton then
+		local c = M.Accent()
+		Dress(MVSMPVPGameMenuButton, c.r * 0.35, c.g * 0.35, c.b * 0.35)
+	end
+end
+
 --- Aplica a interface moderna ao que já existe; janelas carregadas depois entram pelo ADDON_LOADED.
 function M.Modern()
 	if not ns.Enabled("modern") then return end
@@ -373,6 +402,7 @@ function M.Init()
 		loader:RegisterEvent("ADDON_LOADED")
 		loader:SetScript("OnEvent", M.Modern)
 		M.Modern()
+		if ns.db.modernMenu and GameMenuFrame then GameMenuFrame:HookScript("OnShow", EscMenu) end
 		-- as linhas de atributo são recriadas a cada atualização do jogo
 		if PaperDollFrame_UpdateStats then
 			hooksecurefunc("PaperDollFrame_UpdateStats", function()

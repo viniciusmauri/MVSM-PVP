@@ -142,11 +142,10 @@ function M.Main()
 end
 
 --- Botão "MVSM UI" no Menu do Jogo (Esc). É um botão próprio, fora da lista do jogo, para não
--- contaminar os botões protegidos (Sair, Modo de edição).
+-- contaminar os botões protegidos (Sair, Modo de edição). Sem layoutIndex, o cálculo de tamanho já o pula.
 function M.Init()
 	if not (GameMenuFrame and GameMenuFrame.Layout) then return end
 	local button = CreateFrame("Button", "MVSMPVPGameMenuButton", GameMenuFrame, "MainMenuFrameButtonTemplate")
-	button.ignoreInLayout = true
 	button:SetPoint("BOTTOM", 0, 30)
 	button:SetText("MVSM UI")
 	-- o botão do jogo é vermelho: tira a cor e pinta de azul para destacar

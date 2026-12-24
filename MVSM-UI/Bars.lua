@@ -93,9 +93,59 @@ function M.Test()
 	end)
 end
 
+--- Apaga a moldura do jogo num botão e deixa os realces quadrados, com o de ligado na cor de destaque.
+local function Bare(button)
+	for _, part in ipairs({ "NormalTexture", "SlotArt", "SlotBackground" }) do
+		if button[part] then button[part]:SetAlpha(0) end
+	end
+	local c = ns.modules.style.Accent()
+	for part, color in pairs({ PushedTexture = { 1, 1, 1, 0.25 }, HighlightTexture = { 1, 1, 1, 0.2 },
+		CheckedTexture = { c.r, c.g, c.b, 0.4 } }) do
+		if button[part] then
+			button[part]:SetColorTexture(unpack(color))
+			button[part]:SetAllPoints(button.icon)
+		end
+	end
+end
+
+--- Visual moderno: ícone quadrado sobre fundo escuro que sobra 1 pixel em volta. Só textura, nada protegido.
+local function Skin()
+	for _, entry in ipairs(M.LIST) do
+		for i = 1, 12 do
+			local button = _G[entry[2] .. i]
+			if button and button.icon then
+				if button.IconMask then button.icon:RemoveMaskTexture(button.IconMask) end
+				button.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+				local back = button:CreateTexture(nil, "BACKGROUND", nil, -8)
+				back:SetPoint("TOPLEFT", -1, 1)
+				back:SetPoint("BOTTOMRIGHT", 1, -1)
+				back:SetColorTexture(0.04, 0.04, 0.045, 0.9)
+				Bare(button)
+				-- o jogo repõe a arte quando a barra muda no Modo de Edição
+				if button.UpdateButtonArt then hooksecurefunc(button, "UpdateButtonArt", Bare) end
+			end
+		end
+	end
+	local main = MainActionBar
+	if not main then return end
+	for _, art in ipairs({ "BorderArt", "EndCaps" }) do
+		if main[art] then main[art]:SetAlpha(0) end
+	end
+	local function Dividers()
+		for _, pool in ipairs({ "HorizontalDividersPool", "VerticalDividersPool" }) do
+			if main[pool] then
+				for divider in main[pool]:EnumerateActive() do divider:SetAlpha(0) end
+			end
+		end
+	end
+	Dividers()
+	if main.UpdateDividers then hooksecurefunc(main, "UpdateDividers", Dividers) end
+end
+
 --- Começa a acompanhar as barras.
 function M.Init()
 	if not ns.Enabled("bars") then return end
+	if ns.db.barSkin then Skin() end
 	C_Timer.NewTicker(0.1, Update)
 	M.UpdateTexts()
 end
