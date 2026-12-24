@@ -1,15 +1,15 @@
 # MVSM UI
 
-Addon para World of Warcraft Retail (12.1.7, Interface 120107). Avisa por voz buffs de inimigos de arena, avisa quando o healer do grupo está fora de alcance, abre um painel de rating e MMR dos seus personagens, mostra frames dos três inimigos da arena e restringe a tecla Tab a jogadores em PvP.
+Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Interface 120107): arena (avisos por voz, frames, DR, healer fora de alcance e rating), interface com visual plano, bolsas, amigos, mensagens e casa de leilões.
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Mauri. Versão: 1.0.0.
+Autor: Mauri. Versão: 1.2.0.
 
 ## Pacotes companheiros
 
 - `MVSM-UI_Waypoint`: cópia do WaypointUI 1.7.7 (AdaptiveX, GPLv3). Botão de opções na aba Waypoints.
-- `MVSM-UI_BGE`: cópia do BattleGroundEnemiesFixed 12.1.7.3 (RBGDEV, GPL v2/v3). Botão na aba Frames, ou /bge.
+- `MVSM-UI_BGE`: cópia do BattleGroundEnemiesFixed 12.1.7.3 (RBGDEV, GPL v2/v3). Botão na aba Frames, ou /bge. Os textos em português do Brasil foram completados.
 - Não ligue junto com os originais. Eles não recebem atualização pelo CurseForge.
 - A lista de addons do jogo aparece ordenada.
 - Menu de instalação: no primeiro `/mvsm` você escolhe os módulos; depois, o botão "Escolher módulos" ou `/mvsm install`.
@@ -31,6 +31,7 @@ Autor: Mauri. Versão: 1.0.0.
 - Amigos: lista por grupos, usando a anotação "texto#Grupo", com sussurrar, convidar e editar grupos. Desliga sozinho com outro addon de mesma função ativo.
 - Debuffs grandes: CC em ícone grande em você, no grupo e nos frames de arena, e o defensivo grande do inimigo. Desliga sozinho com outro addon de mesma função ativo.
 - Bolsas: busca itens e ouro de todos os personagens, contagem no tooltip e atalho para as bolsas combinadas do jogo. Tem janela única de bolsas (abre sempre que a bolsa abriria, ou com /mvsm bags), com busca, organizar, ouro, espaços livres e consulta do banco, da Brigada e das bolsas dos outros personagens. O banco de guilda não entra. Desliga sozinho com outro addon de mesma função ativo.
+- Casa de leilões: painel ao lado da casa de leilões com abas Comprar, Vender e Meus, lista de compras salva, preço sugerido 1 prata abaixo do menor, cancelamento em dois cliques e último menor preço visto no tooltip. A compra usa a tela do jogo. Liga e desliga com /mvsm auction.
 - DR da arena: mostra os diminishing returns dos inimigos sobre as placas deles e, se você ligar, em barras de alvo e foco, com ½ ou imune, contagem e o trinket na placa. Meus DRs mostra o controle aplicado em você. Aba DR da arena, com botão de teste. Os dados dos inimigos vêm dos frames de arena do próprio jogo, que precisam ficar ligados.
 - Modo de edição (/mvsm unlock): arraste os elementos do addon pela tela, com grade. Retratos, barras de ação, grupo, minimapa e outros elementos do jogo também se movem: a posição é gravada em um layout MVSM UI do Modo de Edição, copiado do atual (botão Layout original do jogo volta ao anterior). Tamanho desses elementos continua em Esc > Modo de Edição.
 - Lista de amigos do jogo separada pelos grupos (abre e fecha cada um), com o personagem atual na cor da classe, nível, ícones de classe e facção, servidor, status, zona, raça e anotação. Clique num amigo para sussurrar, convidar ou editar os grupos. O botão Filtrar mostra só quem está online e ordena por nome, status ou jogo.
@@ -58,7 +59,7 @@ O botão Interface moderna, no topo da janela do addon, deixa escuras e lisas as
 
 ## Como instalar
 
-1. Copie a pasta MVSM UI para Interface\AddOns\ do World of Warcraft.
+1. Copie a pasta MVSM-UI para Interface\AddOns\ do World of Warcraft.
 2. Os sons já vêm na pasta Sounds\. Só rode powershell -File gerar-sons.ps1 (com a pasta Sounds\ existente) se mudar a lista de nomes no Voice.lua.
 3. Feche e abra o jogo (um /reload não basta para arquivos novos).
 
@@ -92,6 +93,7 @@ O comando principal é /mvsm.
 | /mvsm gameframes | Liga ou desliga os retratos do jogo. |
 | /mvsm infobar | Liga ou desliga a barra de informações. |
 | /mvsm bugs | Abre a janela de erros de addons. |
+| /mvsm auction | Liga ou desliga o módulo da casa de leilões. |
 
 Depois de ligar ou desligar um módulo com /mvsm <modulo>, dê /reload para aplicar.
 
@@ -99,7 +101,7 @@ O painel mostra, por personagem: rating atual, melhor rating, vitórias e partid
 
 ## Limitações (conferidas no código)
 
-- Foi pouco testado dentro do jogo: a maior parte só em simulação, e o DR ainda não foi visto numa arena.
+- Foi pouco testado dentro do jogo: a maior parte só em simulação, e o DR ainda não foi visto numa arena. O módulo da casa de leilões nunca foi aberto no jogo.
 - Healer, frames e Tab ficam desligados enquanto outro addon com a mesma função estiver ativo.
 - A voz (português ou inglês) só anuncia buffs (auras aplicadas); não anuncia casts, kicks nem trinket.
 - Não guarda dados de jogadores que você nunca encontrou: só registra rating de quem apareceu no placar de partidas que você jogou ou de quem você inspecionou com /mvsm inspect, e rating/MMR só dos seus próprios personagens.

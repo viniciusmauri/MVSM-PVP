@@ -1,15 +1,15 @@
 # MVSM UI
 
-Addon for World of Warcraft Retail (12.1.7, Interface 120107). It announces enemy arena buffs by voice, shows when your group healer is out of range, opens a rating and MMR panel for your characters, shows frames for the three arena enemies, and restricts the Tab key to players in PvP.
+All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interface 120107): arena (voice alerts, frames, DR, healer out of range and rating), a flat interface look, bags, friends, messages and the auction house.
 
 See the Portuguese version: README.md
 
-Author: Mauri. Version: 1.0.0.
+Author: Mauri. Version: 1.2.0.
 
 ## Companion folders
 
 - `MVSM-UI_Waypoint`: copy of WaypointUI 1.7.7 (AdaptiveX, GPLv3). Options button on the Waypoints tab.
-- `MVSM-UI_BGE`: copy of BattleGroundEnemiesFixed 12.1.7.3 (RBGDEV, GPL v2/v3). Button on the Frames tab, or /bge.
+- `MVSM-UI_BGE`: copy of BattleGroundEnemiesFixed 12.1.7.3 (RBGDEV, GPL v2/v3). Button on the Frames tab, or /bge. The Brazilian Portuguese texts were completed.
 - Do not enable them with the originals. CurseForge will not update them.
 - The game's addon list is shown sorted.
 - Installer: the first `/mvsm` asks which modules you want; later, the "Choose modules" button or `/mvsm install`.
@@ -31,6 +31,7 @@ Author: Mauri. Version: 1.0.0.
 - Friends: list by groups using the "text#Group" friend note, with whisper, invite and group editing. Off while another addon with the same job is enabled.
 - Big debuffs: crowd control as a large icon on you, your party and the arena frames, plus the enemy's big defensive. Off while another addon with the same job is enabled.
 - Bags: search items and gold across characters, tooltip counts and a switch for the game's combined bags. It has a single bag window (opens whenever the bags would, or with /mvsm bags) with search, sort, gold, free slots, and offline views of the bank, Warband bank and other characters. No guild bank. Off while another addon with the same job is enabled.
+- Auction house: panel next to the auction house with Buy, Sell and Mine tabs, saved shopping list, suggested price 1 silver below the lowest, two-click cancel, and lowest price seen on the tooltip. Buying uses the game's own screen. Turn on and off with /mvsm auction.
 - Arena DR: shows enemy diminishing returns on their nameplates and, if you turn them on, in target and focus bars, with ½ or immune, countdown and the trinket on the plate. My DRs shows the crowd control applied to you. Arena DR tab, with a test button. Enemy data comes from the game's own arena frames, which must stay on.
 - Edit mode (/mvsm unlock): drag the addon elements on a grid. Unit frames, action bars, party, minimap and other game elements move too: positions are saved into an MVSM UI Edit Mode layout copied from your current one (the original layout button switches back). Resize them in Esc > Edit Mode.
 - The game's friends list is split into your groups (collapsible), showing each friend's current character in class colour, level, class and faction icons, realm, status, zone, race and note. Click a friend to whisper, invite or edit groups. The Filter button shows only online friends and sorts by name, status or game.
@@ -58,7 +59,7 @@ The Modern interface button at the top of the addon window gives the Character, 
 
 ## How to install
 
-1. Copy the MVSM UI folder to Interface\AddOns\ in World of Warcraft.
+1. Copy the MVSM-UI folder to Interface\AddOns\ in World of Warcraft.
 2. The sounds are already in the Sounds\ folder. Run powershell -File gerar-sons.ps1 (with the Sounds\ folder present) only if you change the list of names in Voice.lua.
 3. Close and reopen the game (a /reload is not enough for new files).
 
@@ -92,6 +93,7 @@ The main command is /mvsm.
 | /mvsm gameframes | Turns game unit frames on or off. |
 | /mvsm infobar | Turns the info bar on or off. |
 | /mvsm bugs | Opens the addon errors window. |
+| /mvsm auction | Turns the auction house module on or off. |
 
 After turning a module on or off with /mvsm <module>, type /reload to apply.
 
@@ -99,7 +101,7 @@ The panel shows, per character: current rating, best rating, wins and matches, w
 
 ## Limitations (checked against the code)
 
-- Barely tested in-game: most of it only in simulation, and Arena DR has not been seen in a real arena yet.
+- Barely tested in-game: most of it only in simulation, and Arena DR has not been seen in a real arena yet. The auction house module has never been opened in-game.
 - Healer, frames and Tab stay off while another addon with the same job is active.
 - Voice (Portuguese or English) only announces buffs (applied auras); it does not announce casts, kicks or trinkets.
 - No data on players you never met: it only records ratings of players who appeared on the scoreboard of matches you played or whom you inspected with /mvsm inspect, and ratings/MMR only of your own characters.
