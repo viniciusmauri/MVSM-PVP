@@ -2,7 +2,7 @@
 
 Addon para World of Warcraft Retail (12.1.7, Interface 120107). Avisa por voz buffs de inimigos de arena, avisa quando o healer do grupo está fora de alcance, abre um painel de rating e MMR dos seus personagens, mostra frames dos três inimigos da arena e restringe a tecla Tab a jogadores em PvP.
 
-Veja também a versão em inglês: [README.en.md](MVSM-PVP/README.en.md)
+**Português** | [English](README.en.md)
 
 Autor: Mauri. Versão: 0.50.0.
 
