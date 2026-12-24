@@ -6,12 +6,6 @@ See the Portuguese version: README.md
 
 Author: Mauri. Version: 1.0.0.
 
-## WoW Forever
-
-The same folder works on Retail and on WoW Forever (1.60.1, Interface 16001). Copy the three folders to `World of Warcraft\_forever_\Interface\AddOns` as well.
-
-No arena is announced for Forever, so voice alerts, healer range, arena frames, DR and the arena combat log start turned off. Stats that do not exist there (Mastery and Versatility) are hidden. The Forever version has not been tested in-game yet.
-
 ## Companion folders
 
 - `MVSM-PVP_Waypoint`: copy of WaypointUI 1.7.7 (AdaptiveX, GPLv3). Options button on the Waypoints tab.

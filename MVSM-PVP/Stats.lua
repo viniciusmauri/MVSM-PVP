@@ -45,7 +45,7 @@ end
 --- Compara o rating atual com o último visto e grava uma linha no histórico quando houve partida.
 local function Snapshot()
 	local char = Char()
-	local index = C_SpecializationInfo.GetSpecialization() -- no Forever pode não haver spec
+	local index = C_SpecializationInfo.GetSpecialization() -- personagem sem spec escolhida
 	local spec = index and select(2, C_SpecializationInfo.GetSpecializationInfo(index)) or "?"
 	for _, bracket in ipairs(BRACKETS) do
 		local info = { GetPersonalRatedInfo(bracket.index) }

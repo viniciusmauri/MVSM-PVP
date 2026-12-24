@@ -124,7 +124,6 @@ M.STATS = {
 --- Texto de um atributo; nil se deve sumir (escondido, zerado ou de outra classe).
 local function Value(stat)
 	if ns.db.statHidden[stat[1]] then return end
-	if ns.forever and (stat[1] == "mastery" or stat[1] == "versatility") then return end -- não existem no Forever
 	if stat.primary and ns.db.statRelevant then
 		local spec = C_SpecializationInfo.GetSpecialization()
 		local primary = spec and select(6, C_SpecializationInfo.GetSpecializationInfo(spec))
