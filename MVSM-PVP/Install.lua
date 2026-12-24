@@ -41,7 +41,7 @@ M.companions = {
 local window, boxes
 
 local function Button(parent, label, width, x, onClick)
-	local button = ns.ClassButton(CreateFrame("Button", nil, parent, "UIPanelButtonTemplate"))
+	local button = ns.Flat(CreateFrame("Button", nil, parent, "UIPanelButtonTemplate"), "button")
 	button:SetSize(width, 24)
 	button:SetPoint("BOTTOMLEFT", x, 14)
 	button:SetText(label)
@@ -68,7 +68,7 @@ local function Create()
 	local T = ns.T
 	window = CreateFrame("Frame", "MVSMPVPInstall", UIParent)
 	ns.Skin(window)
-	CreateFrame("Button", nil, window, "UIPanelCloseButton"):SetPoint("TOPRIGHT", -4, -4)
+	ns.Flat(CreateFrame("Button", nil, window, "UIPanelCloseButton"), "close"):SetPoint("TOPRIGHT", -4, -4)
 	window:SetPoint("CENTER")
 	window:SetFrameStrata("FULLSCREEN_DIALOG")
 	window:EnableMouse(true)
@@ -77,7 +77,7 @@ local function Create()
 	local title = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 	ns.ClassText(title)
 	title:SetPoint("TOP", 0, -16)
-	title:SetFont("Fonts\\MORPHEUS.TTF", 20, "")
+	ns.Font(title, 18)
 	title:SetText(T("MVSM-PVP: escolha os módulos"))
 
 	local entries = {}
@@ -92,7 +92,7 @@ local function Create()
 	local rows = math.ceil(#entries / 2)
 	window:SetSize(640, 106 + rows * 36)
 	for i, entry in ipairs(entries) do
-		local box = CreateFrame("CheckButton", nil, window, "UICheckButtonTemplate")
+		local box = ns.Flat(CreateFrame("CheckButton", nil, window, "UICheckButtonTemplate"), "check")
 		box:SetSize(24, 24)
 		box:SetPoint("TOPLEFT", 16 + math.floor((i - 1) / rows) * 312, -48 - ((i - 1) % rows) * 36)
 		box.key, box.companion = entry.key, entry.companion

@@ -1,5 +1,5 @@
 -- Janela do /mvsm: menu lateral por grupos (layout inspirado no EllesmereUI) e uma página por módulo.
--- Arena de pedra e latão: fundo tingido pela cor da classe, moldura de latão e o losango como marca.
+-- Visual plano: cinza neutro, borda preta de 1 pixel e a cor da classe só nos destaques.
 local _, ns = ...
 
 local M = {}
@@ -7,9 +7,7 @@ ns.modules.options = M
 
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local ON, OFF = { 0.36, 0.68, 0.34 }, { 0.74, 0.27, 0.22 } -- habilitado e desabilitado
-local BRASS, PARCHMENT, FADED = { 0.74, 0.60, 0.34 }, { 0.93, 0.89, 0.80 }, { 0.64, 0.59, 0.50 }
-local DIAMOND = "Interface\\AddOns\\MVSM-PVP\\Textures\\losango.tga"
-local TITLE_FONT = "Fonts\\MORPHEUS.TTF" -- a fonte dos títulos de missão do próprio jogo
+local BRASS, PARCHMENT, FADED = { 1, 1, 1 }, { 0.90, 0.90, 0.91 }, { 0.58, 0.58, 0.61 }
 local NEUTRAL = { 0, 0, 0 }
 local accent, title = { 1, 1, 1 }, { 1, 1, 1 } -- cor da classe, preenchida ao criar a janela
 local TEXT_COLOR = { GameFontHighlight = PARCHMENT, GameFontDisable = FADED, GameFontDisableSmall = FADED,
@@ -34,17 +32,17 @@ local function Text(parent, font, x, y, value)
 	text:SetPoint("TOPLEFT", x, y)
 	text:SetJustifyH("LEFT")
 	text:SetText(value)
+	ns.Font(text)
 	local color = TEXT_COLOR[font]
 	if color then text:SetTextColor(color[1], color[2], color[3]) end
 	return text
 end
 
---- Losango, a marca do addon: estado dos módulos, seções e divisórias.
-local function Diamond(parent, size, color)
+--- Quadradinho de estado do módulo.
+local function Mark(parent, size)
 	local mark = parent:CreateTexture(nil, "ARTWORK")
-	mark:SetTexture(DIAMOND)
+	mark:SetTexture(WHITE)
 	mark:SetSize(size, size)
-	if color then mark:SetVertexColor(color[1], color[2], color[3], 1) end
 	return mark
 end
 
@@ -63,14 +61,15 @@ end
 local function Button(parent, label, width, onClick)
 	local button = CreateFrame("Button", nil, parent)
 	button:SetSize(width, 24)
-	button.bg = Fill(button, "BACKGROUND", 0.06 + BRASS[1] * 0.14, 0.06 + BRASS[2] * 0.14, 0.06 + BRASS[3] * 0.14, 0.9)
+	button.bg = Fill(button, "BACKGROUND", 0.11, 0.11, 0.12)
 	button.bg:SetAllPoints()
-	Edge(button, BRASS[1], BRASS[2], BRASS[3], 0.55)
+	Edge(button, 0, 0, 0, 1)
 	local hover = Fill(button, "HIGHLIGHT", BRASS[1], BRASS[2], BRASS[3], 0.18)
 	hover:SetAllPoints()
 	button.text = button:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	button.text:SetPoint("CENTER")
 	button.text:SetText(label)
+	ns.Font(button.text)
 	button.text:SetTextColor(PARCHMENT[1], PARCHMENT[2], PARCHMENT[3])
 	button:SetScript("OnClick", onClick)
 	return button
@@ -134,6 +133,7 @@ local function Dropdown(parent, x, y, width, choices, get, set)
 	local dropdown = CreateFrame("DropdownButton", nil, parent, "WowStyle1DropdownTemplate")
 	dropdown:SetPoint("TOPLEFT", x, y)
 	dropdown:SetWidth(width)
+	ns.Flat(dropdown, "dropdown")
 	dropdown:SetupMenu(function(_, root)
 		if #choices > 12 and root.SetScrollMode then root:SetScrollMode(360) end
 		for _, choice in ipairs(choices) do
@@ -158,8 +158,7 @@ end
 
 --- Título de seção, com o losango na frente.
 local function Section(parent, x, y, label)
-	Diamond(parent, 9, BRASS):SetPoint("TOPLEFT", x, y - 1)
-	Text(parent, "GameFontNormalSmall", x + 14, y, label):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
+	Text(parent, "GameFontNormalSmall", x, y, label):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
 end
 
 --- Texto explicativo com quebra de linha.
@@ -532,7 +531,7 @@ end
 
 --- Lista rolável.
 local function Scroll(page, x, y, width, height)
-	local scroll = CreateFrame("ScrollFrame", nil, page, "UIPanelScrollFrameTemplate")
+	local scroll = ns.Flat(CreateFrame("ScrollFrame", nil, page, "UIPanelScrollFrameTemplate"), "scroll")
 	scroll:SetPoint("TOPLEFT", x, y)
 	scroll:SetSize(width, height)
 	local content = CreateFrame("Frame", nil, scroll)
@@ -904,7 +903,7 @@ end
 
 --- Aba de estatísticas.
 local function BuildStats(page)
-	local scroll = CreateFrame("ScrollFrame", nil, page, "UIPanelScrollFrameTemplate")
+	local scroll = ns.Flat(CreateFrame("ScrollFrame", nil, page, "UIPanelScrollFrameTemplate"), "scroll")
 	scroll:SetPoint("TOPLEFT", 0, 0)
 	scroll:SetPoint("BOTTOMRIGHT", -26, 0)
 	local content = CreateFrame("Frame", nil, scroll)
@@ -935,6 +934,7 @@ local function Tab(parent, label, y, onClick)
 	tab.text = tab:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	tab.text:SetPoint("LEFT", 24, 0)
 	tab.text:SetText(label)
+	ns.Font(tab.text)
 	tab.text:SetTextColor(PARCHMENT[1], PARCHMENT[2], PARCHMENT[3])
 	tab:SetScript("OnClick", onClick)
 	return tab
@@ -950,15 +950,7 @@ end
 --- Moldura comum das janelas do addon: fundo e borda na cor da classe.
 function ns.Skin(frame)
 	Palette()
-	if ns.Enabled("modern") then return ns.modules.style.Theme(frame) end
-	local c = ns.modules.style.Accent()
-	local back = Fill(frame, "BACKGROUND", 0.065 + c.r * 0.05, 0.055 + c.g * 0.05, 0.045 + c.b * 0.05, 0.98)
-	back:SetPoint("TOPLEFT", 3, -3)
-	back:SetPoint("BOTTOMRIGHT", -3, 3)
-	local edge = CreateFrame("Frame", nil, frame, "BackdropTemplate")
-	edge:SetAllPoints()
-	edge:SetBackdrop({ edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 16 })
-	edge:SetBackdropBorderColor(BRASS[1], BRASS[2], BRASS[3], 1)
+	ns.modules.style.Theme(frame)
 end
 
 --- Cria a janela: menu lateral com logo e grupos, cabeçalho com o nome da página e rodapé.
@@ -980,20 +972,14 @@ local function Build()
 	panel:SetScript("OnDragStop", panel.StopMovingOrSizing)
 
 	ns.Skin(panel)
-	local side = panel:CreateTexture(nil, "BORDER")
-	side:SetTexture("Interface\\FrameGeneral\\UI-Background-Rock", "REPEAT", "REPEAT")
-	side:SetHorizTile(true)
-	side:SetVertTile(true)
-	side:SetVertexColor(0.22 + c.r * 0.35, 0.22 + c.g * 0.35, 0.22 + c.b * 0.35, 1)
-	side:SetPoint("TOPLEFT", 4, -4)
-	side:SetPoint("BOTTOMLEFT", 4, 4)
-	side:SetWidth(196)
-	-- divisórias de latão com um losango no meio
+	local side = Fill(panel, "BORDER", 0.09, 0.09, 0.1)
+	side:SetPoint("TOPLEFT", 1, -1)
+	side:SetPoint("BOTTOMLEFT", 1, 1)
+	side:SetWidth(199)
 	for _, line in ipairs({ { "TOPLEFT", -80 }, { "BOTTOMLEFT", 48 } }) do
-		local rule = Fill(panel, "ARTWORK", BRASS[1], BRASS[2], BRASS[3], 0.35)
+		local rule = Fill(panel, "ARTWORK", 0, 0, 0)
 		rule:SetPoint(line[1], 220, line[2])
 		rule:SetSize(532, 1)
-		Diamond(panel, 11, BRASS):SetPoint("CENTER", rule, "CENTER")
 	end
 
 	local logo = panel:CreateTexture(nil, "OVERLAY")
@@ -1007,7 +993,7 @@ local function Build()
 	local group = Text(panel, "GameFontNormalSmall", 220, -20, "")
 	group:SetTextColor(BRASS[1], BRASS[2], BRASS[3])
 	local heading = Text(panel, "GameFontNormalHuge", 220, -40, "")
-	heading:SetFont(TITLE_FONT, 28, "")
+	ns.Font(heading, 24)
 	heading:SetTextColor(PARCHMENT[1], PARCHMENT[2], PARCHMENT[3])
 
 	Button(panel, "X", 26, function() panel:Hide() end):SetPoint("TOPRIGHT", -10, -10)
@@ -1057,7 +1043,7 @@ local function Build()
 			names[i], groups[i] = tab[1], section[1]
 			y = y - 22
 			if tab[3] then
-				dots[tab[3]] = Diamond(tabs[i], 10)
+				dots[tab[3]] = Mark(tabs[i], 6)
 				dots[tab[3]]:SetPoint("RIGHT", -12, 0)
 				PaintDot(tab[3])
 			end

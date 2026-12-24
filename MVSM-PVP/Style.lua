@@ -48,17 +48,98 @@ function ns.ClassText(text)
 	return text
 end
 
---- Botão do jogo (vermelho) pintado com a cor da classe.
-function ns.ClassButton(button)
-	local c = M.Accent()
-	for _, key in ipairs({ "Left", "Middle", "Right" }) do
-		local part = button[key]
-		if type(part) == "table" and part.SetDesaturated then
-			part:SetDesaturated(true)
-			part:SetVertexColor(c.r * 0.75, c.g * 0.75, c.b * 0.75)
-		end
+local WHITE = "Interface\\Buttons\\WHITE8X8"
+local BORDER = { { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" }, { "TOPLEFT", "BOTTOMLEFT" }, { "TOPRIGHT", "BOTTOMRIGHT" } }
+
+--- Fonte dos textos do addon: a escolhida na Identidade visual ou uma sem serifa que vem com ele.
+function ns.Font(text, size)
+	local path = ns.db.styleFont
+	if path == 0 then path = "Interface\\AddOns\\MVSM-PVP\\Fonts\\PTSansNarrow-Bold.ttf" end
+	local _, current, flags = text:GetFont()
+	text:SetFont(path, size or current or 12, flags or "")
+	return text
+end
+
+--- Caixa lisa com borda preta de 1 pixel; os números recuam a caixa dentro do componente.
+local function Box(frame, x1, y1, x2, y2, r, g, b)
+	local back = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
+	back:SetPoint("TOPLEFT", x1, y1)
+	back:SetPoint("BOTTOMRIGHT", x2, y2)
+	back:SetColorTexture(r or 0.11, g or 0.11, b or 0.12, 1)
+	for i, side in ipairs(BORDER) do
+		local line = frame:CreateTexture(nil, "BORDER")
+		line:SetPoint(side[1], back, side[1])
+		line:SetPoint(side[2], back, side[2])
+		line:SetColorTexture(0, 0, 0, 1)
+		if i <= 2 then PixelUtil.SetHeight(line, 1) else PixelUtil.SetWidth(line, 1) end
 	end
-	return button
+end
+
+--- Alfa em vez de apagar a textura: o modelo do jogo a repõe a cada clique.
+local function Clear(part)
+	if type(part) == "table" then part:SetAlpha(0) end
+end
+
+local function Hover(frame, x1, y1, x2, y2)
+	local c = M.Accent()
+	local glow = frame:CreateTexture(nil, "HIGHLIGHT")
+	glow:SetPoint("TOPLEFT", x1, y1)
+	glow:SetPoint("BOTTOMRIGHT", x2, y2)
+	glow:SetColorTexture(c.r, c.g, c.b, 0.25)
+end
+
+local SKIN = {
+	button = function(w)
+		Clear(w.Left) Clear(w.Middle) Clear(w.Right) Clear(w:GetHighlightTexture())
+		Box(w, 0, 0, 0, 0)
+		Hover(w, 1, -1, -1, 1)
+		w:SetNormalFontObject("GameFontHighlight")
+	end,
+	close = function(w)
+		Clear(w:GetNormalTexture()) Clear(w:GetPushedTexture()) Clear(w:GetHighlightTexture()) Clear(w:GetDisabledTexture())
+		Box(w, 3, -3, -3, 3)
+		Hover(w, 4, -4, -4, 4)
+		local x = w:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+		x:SetPoint("CENTER")
+		x:SetText("X")
+	end,
+	-- ligado verde, desligado vermelho
+	check = function(w)
+		Clear(w:GetNormalTexture()) Clear(w:GetPushedTexture()) Clear(w:GetHighlightTexture())
+		Box(w, 5, -5, -5, 5, 0.45, 0.16, 0.14)
+		w:SetCheckedTexture(WHITE)
+		local mark = w:GetCheckedTexture()
+		mark:ClearAllPoints()
+		mark:SetPoint("TOPLEFT", 6, -6)
+		mark:SetPoint("BOTTOMRIGHT", -6, 6)
+		mark:SetVertexColor(0.36, 0.68, 0.34)
+		Hover(w, 5, -5, -5, 5)
+	end,
+	input = function(w)
+		Clear(w.Left) Clear(w.Middle) Clear(w.Right)
+		Box(w, -6, 1, 1, -1)
+	end,
+	dropdown = function(w)
+		Clear(w.Background)
+		Box(w, 0, 0, 0, 0)
+		Hover(w, 1, -1, -1, 1)
+	end,
+	scroll = function(w)
+		local bar = w.ScrollBar
+		if type(bar) ~= "table" then return end
+		Clear(bar.ScrollUpButton) Clear(bar.ScrollDownButton)
+		if bar.ThumbTexture then
+			local c = M.Accent()
+			bar.ThumbTexture:SetColorTexture(c.r, c.g, c.b, 0.8)
+			bar.ThumbTexture:SetSize(6, 32)
+		end
+	end,
+}
+
+--- Tira a arte clássica de um componente do jogo e devolve o próprio componente.
+function ns.Flat(widget, kind)
+	SKIN[kind](widget)
+	return widget
 end
 
 local function Fonts()
@@ -126,8 +207,7 @@ function M.Preset(key)
 	M.Bars()
 end
 
--- Interface moderna (ideia do W2UI, desenho próprio): fundo escuro e liso com filete na cor de
--- destaque. Só mexe em textura e transparência; desligar volta ao do jogo depois de recarregar.
+-- Interface moderna (ideia do W2UI, desenho próprio): fundo escuro e liso com borda fina. Só mexe em textura e transparência; desligar volta ao do jogo depois de recarregar.
 M.WINDOWS = { "CharacterFrame", "PVEFrame", "CollectionsJournal", "FriendsFrame", "PlayerSpellsFrame", "MerchantFrame" }
 M.INSETS = { "CharacterFrameInset", "CharacterFrameInsetRight", "PVEFrameLeftInset", "HonorFrame", "ConquestFrame",
 	"PVPQueueFrame.HonorInset" }
@@ -154,7 +234,7 @@ local CATEGORIES = { "ItemLevelCategory", "AttributesCategory", "EnhancementsCat
 local themed = setmetatable({}, { __mode = "k" })
 
 local function Hide(part)
-	if part then part:SetAlpha(0) end
+	if type(part) == "table" then part:SetAlpha(0) end
 end
 
 --- Acha "Janela.Parte.Textura" entre os globais.
@@ -187,14 +267,13 @@ function M.Theme(frame)
 			line.ignoreInLayout = true
 			line:SetPoint(side[1])
 			line:SetPoint(side[2])
-			if i <= 2 then line:SetHeight(i == 1 and 2 or 1) else line:SetWidth(1) end
+			if i <= 2 then line:SetHeight(1) else line:SetWidth(1) end
 			t.lines[i] = line
 		end
 		themed[frame] = t
 	end
-	local c = M.Accent()
-	t.back:SetColorTexture(0.04, 0.047, 0.065, ns.db.modernAlpha / 100)
-	for i, line in ipairs(t.lines) do line:SetColorTexture(c.r, c.g, c.b, i == 1 and 1 or 0.35) end
+	t.back:SetColorTexture(0.06, 0.06, 0.065, ns.db.modernAlpha / 100)
+	for _, line in ipairs(t.lines) do line:SetColorTexture(0, 0, 0, 1) end
 	for _, key in ipairs(PARTS) do Hide(frame[key]) end
 	Flatten(frame.Inset)
 end
