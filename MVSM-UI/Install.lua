@@ -28,6 +28,8 @@ M.list = {
 	{ "character", "Atributos do personagem", "Painel ao lado da janela" },
 	{ "bags", "Bolsas e inventário", "Itens e ouro de todos os personagens" },
 	{ "conv", "Conveniências", "Vende o lixo, repara e saca rápido" },
+	{ "delves", "Painel de Delves", "Chaves, Great Vault e Bountiful do dia" },
+	{ "keytimer", "Cronômetro de M+", "Cortes de +2 e +3, chefes e tropas" },
 	{ "gold", "Farm de gold", "Sessão, pontos de coleta e rota" },
 	{ "meter", "Medidor de dano", "O do jogo, com o seu visual" },
 	{ "chatbox", "Janela de chat", "A do jogo, melhorada" },

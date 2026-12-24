@@ -29,6 +29,8 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	healerX = 0, debuffX = 0,
 	auction = true, auctionTooltip = true, auctionSkin = true, auctionList = {}, auctionDuration = 2, prices = {},
 	bags = true, bagTooltip = true, bagWindow = true, inventory = {}, warband = {},
+	delves = true, delvesKey = true, delvesMap = false, delvesX = 420, delvesY = -120,
+	keytimer = true, keyDock = true, keySlot = true, keyX = 420, keyY = 100, keyBest = {},
 	bars = true, barSkin = true, barAlpha = 1, barModes = {}, barCombat = true, hideHotkeys = false, hideNames = false,
 	minimap = true, minimapAngle = 200, bag = true, bagRow = 6, tabAlways = false, scale = 1,
 	conv = true, convJunk = true, convRepair = true, convGuild = false, convLoot = true, convQuest = false, convDuel = false, convRelease = false,
@@ -48,6 +50,7 @@ DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
 DEFAULTS.voiceLang = DEFAULTS.lang
 -- Original que faz a mesma coisa: com ele carregado, o módulo daqui fica desligado.
 local ORIGINAL = { healer = "MiniHealerRange", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates",
+	delves = "DelveCompanion", keytimer = "WarpDeplete",
 	conv = "Leatrix_Plus", queue = "BetterBlizzQueue", arenatime = "Capping", talents = "TalentLoadoutEx", meter = "BetterDamageMeter",
 	chatbox = "Chattynator", lfg = "PremadeGroupsFilter", party = "FrameSort", gold = "MoneyLooter" }
 
@@ -115,6 +118,8 @@ local function Command(input)
 		ns.modules.frames.Lock()
 	elseif cmd == "farm" then
 		ns.modules.gold.Toggle()
+	elseif cmd == "delves" then
+		ns.modules.delves.Toggle()
 	elseif cmd == "inspect" then
 		ns.modules.stats.Inspect()
 	elseif cmd == "som" then

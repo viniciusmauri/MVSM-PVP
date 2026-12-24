@@ -309,7 +309,8 @@ function M.Reset()
 		{ 0, 330 }, { 0, 290 }, { -420, 180 }, -- fila, tempo de arena e sessão de farm
 		{ 0, height / 2 - 168 }, { 0, height / 2 - 32 } }
 	for i, element in ipairs(M.ELEMENTS) do
-		local x, y = defaults[i][1], defaults[i][2]
+		local start = element[6] or defaults[i] -- quem se registra de fora traz a posição inicial no 6º campo
+		local x, y = start[1], start[2]
 		if i == 1 then x, y = x * scale, y * scale end
 		element[5](x, y)
 		if movers[i] then

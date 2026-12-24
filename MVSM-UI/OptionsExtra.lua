@@ -212,5 +212,7 @@ function options.Extra()
 		meter = { T("Medidor de dano"), BuildMeter, "meter" },
 		chatbox = { T("Janela de chat"), BuildChatBox, "chatbox" },
 		gold = { T("Farm de gold"), BuildGold, "gold" },
+		delves = { T("Delves"), options.BuildDelves, "delves" },
+		keytimer = { T("Cronômetro de M+"), options.BuildKeyTimer, "keytimer" },
 	}
 end

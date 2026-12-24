@@ -37,6 +37,8 @@ Autor: Mauri. Versão: 1.2.0.
 - Janela de chat: links clicáveis, copiar a conversa, esconder botões, histórico de 1000 linhas, horário e tamanho da letra.
 - Nameplates, extras: ícone nos totens importantes, ícone de classe, seta nos aliados, cast colorido, cor do foco, lacaios apagados e os ajustes de auras, cast, estilo e tamanho do jogo. Totem e lacaio dependem do que o jogo revela em cada lugar.
 - Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), pontos de plantas e minérios no mapa e rota da zona. Preços de um addon de leilões, se houver um ligado; sem eles, do último preço visto na aba Leilões ou do vendedor.
+- Delves: painel (/mvsm delves) com chaves e fragmentos, linha do Great Vault e as Bountiful que faltam hoje, com clique para marcar a entrada; aviso de chaves na janela de dificuldade. Desliga sozinho com outro addon de mesma função ativo.
+- Mítica+: cronômetro com cortes de +2 e +3, tempo de cada chefe comparado à sua melhor corrida, mortes e tropas inimigas, no lugar do bloco do jogo; põe a pedra no pedestal. Desliga sozinho com outro addon de mesma função ativo.
 - Perfis de um clique para DPS e healer: acertam o jogo e o addon para PvP e guardam o que você tinha para voltar.
 - Mensagens: guarda até 30 conversas de sussurro (personagem e Battle.net) e responde pela janela. Textos que o jogo esconde dentro de instâncias não são guardados. Desliga sozinho com outro addon de mesma função ativo.
 - Amigos: lista por grupos, usando a anotação "texto#Grupo", com sussurrar, convidar e editar grupos. Desliga sozinho com outro addon de mesma função ativo.

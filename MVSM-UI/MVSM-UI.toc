@@ -45,10 +45,13 @@ Meter.lua
 ChatBox.lua
 GroupFilter.lua
 PartyOrder.lua
+Delves.lua
+KeyTimer.lua
 PlatesExtra.lua
 Gold.lua
 Profiles.lua
 Minimap.lua
 Options.lua
 OptionsExtra.lua
+OptionsPvE.lua
 Install.lua
