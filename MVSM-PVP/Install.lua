@@ -41,7 +41,7 @@ M.companions = {
 local window, boxes
 
 local function Button(parent, label, width, x, onClick)
-	local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+	local button = ns.ClassButton(CreateFrame("Button", nil, parent, "UIPanelButtonTemplate"))
 	button:SetSize(width, 24)
 	button:SetPoint("BOTTOMLEFT", x, 14)
 	button:SetText(label)
@@ -75,6 +75,7 @@ local function Create()
 	window:Hide()
 	table.insert(UISpecialFrames, "MVSMPVPInstall")
 	local title = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	ns.ClassText(title)
 	title:SetPoint("TOP", 0, -16)
 	title:SetFont("Fonts\\MORPHEUS.TTF", 20, "")
 	title:SetText(T("MVSM-PVP: escolha os módulos"))

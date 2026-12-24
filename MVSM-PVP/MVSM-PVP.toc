@@ -2,7 +2,7 @@
 ## Title: MVSM-PVP
 ## Notes: Avisos por voz, healer fora de alcance, painel de alts e frames de arena. /mvsm
 ## Author: Mauri
-## Version: 0.51.0
+## Version: 0.52.0
 ## IconTexture: Interface\AddOns\MVSM-PVP\Logo
 ## SavedVariables: MVSMPVPDB
 

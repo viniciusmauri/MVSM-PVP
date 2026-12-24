@@ -44,7 +44,7 @@ function M.Add(bug)
 	bugs[#bugs + 1] = bug
 	while #bugs > MAX do table.remove(bugs, 1) end
 	if ns.db.bugChat then
-		print(("|cffff4040MVSM-PVP:|r %s |cffffff00/mvsm bugs|r"):format(ns.T("há um erro novo de addon. Veja com")))
+		ns.Print(("%s |cffffff00/mvsm bugs|r"):format(ns.T("há um erro novo de addon. Veja com")))
 	end
 	if ns.db.bugSound then PlaySound(SOUNDKIT.RAID_WARNING, "Master") end
 	M.Update()
@@ -92,7 +92,7 @@ function M.Update()
 end
 
 local function Button(label, width, onClick)
-	local made = CreateFrame("Button", nil, window, "UIPanelButtonTemplate")
+	local made = ns.ClassButton(CreateFrame("Button", nil, window, "UIPanelButtonTemplate"))
 	made:SetSize(width, 24)
 	made:SetText(ns.T(label))
 	made:SetScript("OnClick", onClick)
@@ -123,6 +123,7 @@ local function Build()
 	window:SetScript("OnDragStop", window.StopMovingOrSizing)
 	if ns.Enabled("modern") then ns.modules.style.Theme(window) end
 	local title = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	ns.ClassText(title)
 	title:SetPoint("TOP", 0, -5)
 	title:SetText(ns.T("Erros de addons"))
 	window.session = window:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")

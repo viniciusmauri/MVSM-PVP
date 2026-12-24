@@ -340,7 +340,7 @@ local function Menu(_, root)
 end
 
 local function Button(parent, label, width, onClick)
-	local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+	local button = ns.ClassButton(CreateFrame("Button", nil, parent, "UIPanelButtonTemplate"))
 	button:SetSize(width, 22)
 	button:SetText(label)
 	button:SetScript("OnClick", onClick)
@@ -493,6 +493,7 @@ local function Create()
 	table.insert(UISpecialFrames, "MVSMPVPWardrobe")
 
 	local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	ns.ClassText(title)
 	title:SetPoint("TOPLEFT", 16, -12)
 	title:SetFont("Fonts\\MORPHEUS.TTF", 20, "")
 	title:SetText(ns.T("Conjuntos"))

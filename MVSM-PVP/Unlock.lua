@@ -213,7 +213,7 @@ end
 
 --- Botão da barra de cima.
 local function Button(label, x, onClick)
-	local button = CreateFrame("Button", nil, overlay, "UIPanelButtonTemplate")
+	local button = ns.ClassButton(CreateFrame("Button", nil, overlay, "UIPanelButtonTemplate"))
 	button:SetSize(180, 26)
 	button:SetPoint("TOP", x, -60)
 	button:SetText(label)

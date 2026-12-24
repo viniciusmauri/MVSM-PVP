@@ -36,6 +36,31 @@ function M.Accent()
 	return C_ClassColor.GetClassColor(class)
 end
 
+--- Cor de destaque clareada, para texto sobre o fundo escuro.
+function M.Light()
+	local c = M.Accent()
+	return c.r * 0.6 + 0.4, c.g * 0.6 + 0.4, c.b * 0.6 + 0.4
+end
+
+--- Título das janelas do addon na cor da classe, no lugar do dourado do jogo.
+function ns.ClassText(text)
+	text:SetTextColor(M.Light())
+	return text
+end
+
+--- Botão do jogo (vermelho) pintado com a cor da classe.
+function ns.ClassButton(button)
+	local c = M.Accent()
+	for _, key in ipairs({ "Left", "Middle", "Right" }) do
+		local part = button[key]
+		if type(part) == "table" and part.SetDesaturated then
+			part:SetDesaturated(true)
+			part:SetVertexColor(c.r * 0.75, c.g * 0.75, c.b * 0.75)
+		end
+	end
+	return button
+end
+
 local function Fonts()
 	local path = ns.db.styleFont
 	for _, name in ipairs(M.FONT_OBJECTS) do

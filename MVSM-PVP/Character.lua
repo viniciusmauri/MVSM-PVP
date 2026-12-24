@@ -266,7 +266,7 @@ function M.Init()
 	content = CreateFrame("Frame", nil, scroll)
 	content:SetSize(208, 1)
 	scroll:SetScrollChild(content)
-	arrow = CreateFrame("Button", nil, PaperDollFrame, "UIPanelButtonTemplate")
+	arrow = ns.ClassButton(CreateFrame("Button", nil, PaperDollFrame, "UIPanelButtonTemplate"))
 	arrow:SetSize(26, 20)
 	arrow:SetPoint("TOPRIGHT", CharacterFrame, "TOPRIGHT", -26, -1) -- na barra de título, ao lado do X
 	arrow:SetFrameStrata("HIGH")

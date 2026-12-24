@@ -4,7 +4,7 @@ Addon for World of Warcraft Retail (12.1.7, Interface 120107). It announces enem
 
 [Português](README.md) | **English**
 
-Author: Mauri. Version: 0.51.0.
+Author: Mauri. Version: 0.52.0.
 
 ## WoW Forever
 

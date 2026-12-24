@@ -44,7 +44,9 @@ local ORIGINAL = { healer = "MiniHealerRange", frames = "sArena_Reloaded", tab =
 
 --- Escreve uma linha no chat com o prefixo do addon.
 function ns.Print(msg)
-	print("|cffe63b3bMVSM-PVP|r: " .. msg)
+	local style = ns.db and ns.modules and ns.modules.style
+	local c = style and style.Accent() or { r = 0.9, g = 0.23, b = 0.23 }
+	print(("|cff%02x%02x%02xMVSM-PVP|r: %s"):format(c.r * 255, c.g * 255, c.b * 255, msg))
 end
 
 --- Nome do addon original que está segurando o módulo, se houver.

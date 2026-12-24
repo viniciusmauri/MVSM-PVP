@@ -8,11 +8,12 @@ ns.modules.options = M
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local ON, OFF = { 0.36, 0.68, 0.34 }, { 0.74, 0.27, 0.22 } -- habilitado e desabilitado
 local BRASS, PARCHMENT, FADED = { 0.74, 0.60, 0.34 }, { 0.93, 0.89, 0.80 }, { 0.64, 0.59, 0.50 }
-local TEXT_COLOR = { GameFontHighlight = PARCHMENT, GameFontDisable = FADED, GameFontDisableSmall = FADED }
 local DIAMOND = "Interface\\AddOns\\MVSM-PVP\\Textures\\losango.tga"
 local TITLE_FONT = "Fonts\\MORPHEUS.TTF" -- a fonte dos títulos de missão do próprio jogo
 local NEUTRAL = { 0, 0, 0 }
 local accent, title = { 1, 1, 1 }, { 1, 1, 1 } -- cor da classe, preenchida ao criar a janela
+local TEXT_COLOR = { GameFontHighlight = PARCHMENT, GameFontDisable = FADED, GameFontDisableSmall = FADED,
+	GameFontNormal = title, GameFontNormalSmall = title }
 local panel
 local dots = {}
 
@@ -62,7 +63,7 @@ end
 local function Button(parent, label, width, onClick)
 	local button = CreateFrame("Button", nil, parent)
 	button:SetSize(width, 24)
-	button.bg = Fill(button, "BACKGROUND", 0.17, 0.14, 0.10, 0.9)
+	button.bg = Fill(button, "BACKGROUND", 0.06 + BRASS[1] * 0.14, 0.06 + BRASS[2] * 0.14, 0.06 + BRASS[3] * 0.14, 0.9)
 	button.bg:SetAllPoints()
 	Edge(button, BRASS[1], BRASS[2], BRASS[3], 0.55)
 	local hover = Fill(button, "HIGHLIGHT", BRASS[1], BRASS[2], BRASS[3], 0.18)
@@ -939,8 +940,16 @@ local function Tab(parent, label, y, onClick)
 	return tab
 end
 
---- Moldura comum das janelas do addon: pedra tingida pela classe e borda de latão.
+--- Troca o latão e o dourado pela cor de destaque (tabelas alteradas no lugar: todos já apontam para elas).
+local function Palette()
+	local c = ns.modules.style.Accent()
+	BRASS[1], BRASS[2], BRASS[3] = c.r * 0.85, c.g * 0.85, c.b * 0.85
+	title[1], title[2], title[3] = ns.modules.style.Light()
+end
+
+--- Moldura comum das janelas do addon: fundo e borda na cor da classe.
 function ns.Skin(frame)
+	Palette()
 	if ns.Enabled("modern") then return ns.modules.style.Theme(frame) end
 	local c = ns.modules.style.Accent()
 	local back = Fill(frame, "BACKGROUND", 0.065 + c.r * 0.05, 0.055 + c.g * 0.05, 0.045 + c.b * 0.05, 0.98)
@@ -958,7 +967,6 @@ local function Build()
 	local _, class = UnitClass("player")
 	local c = ns.modules.style.Accent()
 	accent = { c.r, c.g, c.b }
-	title = { c.r * 0.6 + 0.4, c.g * 0.6 + 0.4, c.b * 0.6 + 0.4 } -- clareia para ler sobre o fundo
 
 	panel = CreateFrame("Frame", "MVSMPVPPanel", UIParent)
 	panel:SetSize(772, 718)
@@ -976,7 +984,7 @@ local function Build()
 	side:SetTexture("Interface\\FrameGeneral\\UI-Background-Rock", "REPEAT", "REPEAT")
 	side:SetHorizTile(true)
 	side:SetVertTile(true)
-	side:SetVertexColor(0.55, 0.50, 0.44, 1)
+	side:SetVertexColor(0.22 + c.r * 0.35, 0.22 + c.g * 0.35, 0.22 + c.b * 0.35, 1)
 	side:SetPoint("TOPLEFT", 4, -4)
 	side:SetPoint("BOTTOMLEFT", 4, 4)
 	side:SetWidth(196)
