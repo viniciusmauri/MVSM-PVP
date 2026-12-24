@@ -417,7 +417,12 @@ local function Closed()
 end
 
 local function OnEvent(_, event)
-	if event == "AUCTION_HOUSE_SHOW" then return Opened() end
+	if event == "AUCTION_HOUSE_SHOW" then
+		-- o Auctionator monta as abas neste mesmo evento: meio segundo depois elas já existem
+		if ns.db.auctionSkin and C_AddOns.IsAddOnLoaded("Auctionator") then C_Timer.After(0.5, M.SkinAuctionator) end
+		if ns.Enabled("auction") then Opened() end
+		return
+	end
 	if event == "AUCTION_HOUSE_CLOSED" then return Closed() end
 	if event == "AUCTION_HOUSE_THROTTLED_SYSTEM_READY" then
 		if pending then Query(pending) end
@@ -440,6 +445,40 @@ local function OnEvent(_, event)
 	end
 end
 
+-- as abas que o Auctionator cria dentro da casa de leilões
+local AUCTIONATOR = { "AuctionatorShoppingFrame", "AuctionatorSellingFrame", "AuctionatorCancellingFrame", "AuctionatorConfigFrame" }
+local skinned = setmetatable({}, { __mode = "k" })
+
+--- Que componente clássico é este, se for um.
+local function Kind(frame)
+	local kind = frame:GetObjectType()
+	if kind == "CheckButton" then return frame:GetNormalTexture() and "check" end
+	if kind == "Button" and frame.Left and frame.Middle and frame.Right then return "button" end
+	if kind == "EditBox" and frame.Left and frame.Right then return "input" end
+	if frame.Background and frame.Arrow then return "dropdown" end
+	if kind == "Frame" and frame.NineSlice then return "inset" end
+end
+
+local function Walk(frame)
+	for _, child in ipairs({ frame:GetChildren() }) do
+		if not child:IsForbidden() then
+			if not skinned[child] then
+				skinned[child] = true
+				local kind = Kind(child)
+				if kind then ns.Flat(child, kind) end
+			end
+			Walk(child)
+		end
+	end
+end
+
+--- Aplica o visual do addon nas telas do Auctionator (uma vez por componente; as linhas das listas ficam como estão).
+function M.SkinAuctionator()
+	for _, name in ipairs(AUCTIONATOR) do
+		if _G[name] then Walk(_G[name]) end
+	end
+end
+
 --- Botão de teste das opções: o painel no meio da tela, sem precisar ir à casa de leilões.
 function M.Test()
 	M.Open()
@@ -447,11 +486,11 @@ end
 
 --- Escuta a casa de leilões e mostra o último preço visto no tooltip.
 function M.Init()
+	events:RegisterEvent("AUCTION_HOUSE_SHOW")
+	events:SetScript("OnEvent", OnEvent)
 	if not ns.Enabled("auction") then return end
 	SORTS = { { sortOrder = Enum.AuctionHouseSortOrder.Price, reverseSort = false } }
-	events:RegisterEvent("AUCTION_HOUSE_SHOW")
 	events:RegisterEvent("AUCTION_HOUSE_CLOSED")
-	events:SetScript("OnEvent", OnEvent)
 	TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
 		if not ns.db.auctionTooltip or not data or not data.id or issecretvalue(data.id) then return end
 		local seen = Prices()[data.id]

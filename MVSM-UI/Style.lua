@@ -115,6 +115,10 @@ local SKIN = {
 		mark:SetVertexColor(0.36, 0.68, 0.34)
 		Hover(w, 5, -5, -5, 5)
 	end,
+	inset = function(w)
+		Clear(w.NineSlice) Clear(w.Bg)
+		Box(w, 0, 0, 0, 0, 0.06, 0.06, 0.065)
+	end,
 	input = function(w)
 		Clear(w.Left) Clear(w.Middle) Clear(w.Right)
 		Box(w, -6, 1, 1, -1)
