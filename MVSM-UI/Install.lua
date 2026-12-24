@@ -11,6 +11,11 @@ M.list = {
 	{ "debuffs", "Debuffs grandes", "CC em ícone grande" },
 	{ "dr", "DR da arena", "Diminishing returns nas placas" },
 	{ "plates", "Nameplates", "Texto, número e alvo" },
+	{ "queue", "Fila de PvP", "Espera e contagem para aceitar" },
+	{ "arenatime", "Tempo de arena", "Fim da partida e Shadow Sight" },
+	{ "talents", "Talentos", "Builds do jogo com os talentos de PvP" },
+	{ "party", "Ordem do grupo", "Nos frames do próprio jogo" },
+	{ "lfg", "Filtro de grupos", "Painel ao lado da busca de grupos" },
 	{ "tab", "Tab só em jogadores", "Em arena, BG e combate PvP" },
 	{ "pulse", "Aviso de cooldown pronto", "O ícone pisca quando a habilidade volta" },
 	{ "log", "Combat log na arena", "Liga ao entrar e desliga ao sair" },
@@ -22,6 +27,10 @@ M.list = {
 	{ "infobar", "Barra de informações", "Topo ou rodapé da tela" },
 	{ "character", "Atributos do personagem", "Painel ao lado da janela" },
 	{ "bags", "Bolsas e inventário", "Itens e ouro de todos os personagens" },
+	{ "conv", "Conveniências", "Vende o lixo, repara e saca rápido" },
+	{ "gold", "Farm de gold", "Sessão, pontos de coleta e rota" },
+	{ "meter", "Medidor de dano", "O do jogo, com o seu visual" },
+	{ "chatbox", "Janela de chat", "A do jogo, melhorada" },
 	{ "chat", "Mensagens", "Guarda os sussurros por conversa" },
 	{ "friends", "Grupos de amigos", "Mesmos grupos do FriendGroups" },
 	{ "way", "Waypoints", "/way, seta e locais salvos" },
@@ -91,11 +100,11 @@ local function Create()
 
 	boxes = {}
 	local rows = math.ceil(#entries / 2)
-	window:SetSize(640, 106 + rows * 36)
+	window:SetSize(640, 106 + rows * 32)
 	for i, entry in ipairs(entries) do
 		local box = ns.Flat(CreateFrame("CheckButton", nil, window, "UICheckButtonTemplate"), "check")
 		box:SetSize(24, 24)
-		box:SetPoint("TOPLEFT", 16 + math.floor((i - 1) / rows) * 312, -48 - ((i - 1) % rows) * 36)
+		box:SetPoint("TOPLEFT", 16 + math.floor((i - 1) / rows) * 312, -48 - ((i - 1) % rows) * 32)
 		box.key, box.companion = entry.key, entry.companion
 		if entry.companion then
 			box:SetChecked(C_AddOns.GetAddOnEnableState(entry.key, UnitGUID("player")) > 0)

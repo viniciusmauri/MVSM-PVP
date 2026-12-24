@@ -27,6 +27,17 @@ Author: Mauri. Version: 1.2.0.
 - Nameplates: game settings (plates, class color, pets, totems, scales) plus, on top of the plates, texture, color, health text, arena number and target/focus marks. It has no auras, filters, icons or cast bar, and turns off automatically when another nameplate addon is enabled.
 - Waypoints: /way x y name, /way clear, up to 8 saved spots, an arrow with distance and coordinates. Off while another addon with the same job is enabled.
 - Cooldown ready pulse: the ability icon flashes mid screen when it comes off cooldown, pet abilities included. Size, duration, opacity, position, name and ignore list. Trinkets and items are not tracked.
+- Conveniences: sells junk and repairs at the vendor, fast loot and, if you turn them on, guild repair, quests, declining duels and releasing in BGs. Shift skips the automation once.
+- PvP queue: wait time on screen, accept countdown and a sound on pop and near the end.
+- Arena time: how long until the match ends and when Shadow Sight appears (about 90 seconds).
+- Talents: applies the game's saved loadouts together with the PvP talents saved with them, and reminds you of the build chosen for arena, BG, dungeon or world.
+- Party order: you on top, in the middle or at the bottom of the game's raid-style party frames. Out of combat only.
+- Group filter: panel next to the group search, by leader rating, M+ score, age, spot for your role, healer, tank and class.
+- Damage meter: the game's own, with the addon's texture, font and background.
+- Chat window: clickable links, copy chat, hide buttons, 1000 lines of history, timestamps and font size.
+- Nameplates, extras: icon on important totems, class icon, arrow on party members, colored casts, focus color, dimmed minions and the game's aura, cast, style and size settings. Totems and minions depend on what the game reveals in each place.
+- Gold farming: session with gold, loot, repair and value per hour (/mvsm farm), herb and ore spots on the map and a zone route. Prices from Auctionator or TSM if enabled; otherwise the last price seen in the Auctions tab, or the vendor price.
+- One-click profiles for DPS and healer: set up the game and the addon for PvP and keep what you had so you can go back.
 - Messages: keeps up to 30 whisper conversations (character and Battle.net) and replies from the window. Text the game hides inside instances is not stored. Off while another addon with the same job is enabled.
 - Friends: list by groups using the "text#Group" friend note, with whisper, invite and group editing. Off while another addon with the same job is enabled.
 - Big debuffs: crowd control as a large icon on you, your party and the arena frames, plus the enemy's big defensive. Off while another addon with the same job is enabled.

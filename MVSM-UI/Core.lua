@@ -31,12 +31,25 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	bags = true, bagTooltip = true, bagWindow = true, inventory = {}, warband = {},
 	bars = true, barAlpha = 1, barModes = {}, barCombat = true, hideHotkeys = false, hideNames = false,
 	minimap = true, minimapAngle = 200, bag = true, bagRow = 6, tabAlways = false, scale = 1,
+	conv = true, convJunk = true, convRepair = true, convGuild = false, convLoot = true, convQuest = false, convDuel = false, convRelease = false,
+	queue = true, queueTime = true, queueSound = true, queueX = 0, queueY = 330,
+	arenatime = true, arenaRemaining = true, arenaSight = true, arenatimeX = 0, arenatimeY = 290,
+	talents = true, talentRemind = true, builds = {},
+	meter = true, meterFlat = true,
+	chatbox = true, chatUrl = true, chatCopy = true, chatClean = true, chatNoFade = false, chatLong = true, chatTop = false, chatFont = 0,
+	lfg = true, lfgRating = 0, lfgScore = 0, lfgAge = 0, lfgRole = false, lfgHealer = false, lfgTank = false, lfgClass = false, lfgHide = false,
+	party = true, partyPlace = "game",
+	plateTotems = true, plateClassIcon = true, platePointer = false, platePartyIcon = false, plateCast = true, plateCastColor = { 1, 0.6, 0.1 },
+	plateFocusColor = false, plateFocusTint = { 0.6, 0.3, 0.9 }, plateIconSize = 22, plateMinor = 60,
+	gold = true, goldMap = true, goldNodes = {}, goldLog = {}, goldX = -420, goldY = 180,
 	healerText = "", healerSize = 24, healerY = 140, healerColor = 1 }
 -- Idioma do primeiro uso segue o do cliente.
 DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
 DEFAULTS.voiceLang = DEFAULTS.lang
 -- Original que faz a mesma coisa: com ele carregado, o módulo daqui fica desligado.
-local ORIGINAL = { healer = "MiniHealerRange", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates" }
+local ORIGINAL = { healer = "MiniHealerRange", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates",
+	conv = "Leatrix_Plus", queue = "BetterBlizzQueue", arenatime = "Capping", talents = "TalentLoadoutEx", meter = "BetterDamageMeter",
+	chatbox = "Chattynator", lfg = "PremadeGroupsFilter", party = "FrameSort", gold = "MoneyLooter" }
 
 --- Escreve uma linha no chat com o prefixo do addon.
 function ns.Print(msg)
@@ -100,6 +113,8 @@ local function Command(input)
 		ns.modules.frames.Test()
 	elseif cmd == "lock" then
 		ns.modules.frames.Lock()
+	elseif cmd == "farm" then
+		ns.modules.gold.Toggle()
 	elseif cmd == "inspect" then
 		ns.modules.stats.Inspect()
 	elseif cmd == "som" then
@@ -108,7 +123,7 @@ local function Command(input)
 		ns.db[cmd] = not ns.db[cmd]
 		ns.Print(cmd .. (ns.db[cmd] and ns.T(" ligado") or ns.T(" desligado")) .. ns.T(". Use /reload para aplicar."))
 	else
-		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log"))
+		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold, /mvsm farm"))
 	end
 end
 

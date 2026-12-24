@@ -1,0 +1,204 @@
+-- Abas dos módulos de dia a dia, grupo, talentos, medidor, chat, farm e perfis. Usam as peças da Options.lua.
+local _, ns = ...
+
+local options = ns.modules.options
+local kit = options.kit
+local Toggle, Section, Note, Button, Text, Choice, Stepper, Module = kit.Toggle, kit.Section, kit.Note, kit.Button,
+	kit.Text, kit.Choice, kit.Stepper, kit.Module
+
+local function BuildConv(page)
+	local T = ns.T
+	Module(page, "conv", T("Conveniências"), T("Shift pula a automação da vez"))
+	Section(page, 0, -50, T("No vendedor"))
+	Toggle(page, "convJunk", 0, -68, T("Vender o lixo"))
+	Toggle(page, "convRepair", 270, -68, T("Reparar tudo"))
+	Toggle(page, "convGuild", 0, -108, T("Reparar pela guilda"), T("Se faltar, usa o seu ouro"))
+	Section(page, 0, -160, T("No mundo"))
+	Toggle(page, "convLoot", 0, -178, T("Saque rápido"), T("Com o saque automático ligado"))
+	Toggle(page, "convQuest", 270, -178, T("Aceitar e entregar quests"), T("Não escolhe recompensa por você"))
+	Toggle(page, "convDuel", 0, -218, T("Recusar duelos"))
+	Toggle(page, "convRelease", 270, -218, T("Soltar o espírito em BG"), T("Nunca na arena"))
+end
+
+local function BuildQueue(page)
+	local T = ns.T
+	Module(page, "queue", T("Fila de PvP"), T("Espera e contagem para aceitar"), nil, function() ns.modules.queue.Test() end)
+	Toggle(page, "queueTime", 0, -44, T("Tempo de espera na tela"))
+	Toggle(page, "queueSound", 270, -44, T("Som ao abrir e perto do fim"))
+	Toggle(page, "arenatime", 0, -110, T("Tempo de arena"), T("Fim da partida e Shadow Sight"))
+	Button(page, T("Testar"), 150, function() ns.modules.arenatime.Test() end):SetPoint("TOPRIGHT", 0, -114)
+	Toggle(page, "arenaRemaining", 0, -154, T("Tempo até o fim"))
+	Toggle(page, "arenaSight", 270, -154, "Shadow Sight", T("Cerca de 90 s após o início"))
+	Note(page, 0, -210, T("Posições: Editar UI, no topo da janela."))
+end
+
+local function BuildTalents(page)
+	local T = ns.T
+	local talents = ns.modules.talents
+	Module(page, "talents", T("Talentos"), T("Builds do jogo com os talentos de PvP"))
+	Toggle(page, "talentRemind", 270, 0, T("Lembrar o build do lugar"))
+	local content
+	page.Refresh = function()
+		if content then content:Hide() end -- a lista muda pouco: é refeita ao abrir a aba
+		content = CreateFrame("Frame", nil, page)
+		content:SetAllPoints()
+		local list, active, y = talents.List(), talents.Active(), -68
+		Section(content, 0, -50, T("Seus builds"))
+		if #list == 0 then Note(content, 0, y, T("Salve um build na tela de talentos do jogo e ele aparece aqui.")) y = y - 26 end
+		for i = 1, math.min(#list, 10) do
+			local id, name = list[i][1], list[i][2]
+			Text(content, "GameFontHighlight", 0, y - 6, (id == active and "|cff66ff66> |r" or "") .. name)
+			Button(content, T("Aplicar"), 90, function() talents.Apply(id) end):SetPoint("TOPLEFT", 210, y)
+			local save
+			local function Label() save.text:SetText(talents.HasPvp(id) and T("Trocar PvP guardado") or T("Guardar PvP atual")) end
+			save = Button(content, "", 190, function() talents.SavePvp(id) Label() end)
+			save:SetPoint("TOPLEFT", 308, y)
+			Label()
+			y = y - 28
+		end
+		Section(content, 0, y - 10, T("Qual usar em cada lugar"))
+		y = y - 30
+		local choices = { { 0, T("Não lembrar") } }
+		for _, entry in ipairs(list) do choices[#choices + 1] = entry end
+		for _, place in ipairs(talents.PLACES) do
+			Text(content, "GameFontHighlight", 0, y - 6, T(place[2]))
+			kit.Dropdown(content, 210, y, 220, choices, function() return talents.Use(place[1]) end,
+				function(id) talents.SetUse(place[1], id) end)
+			y = y - 32
+		end
+	end
+end
+
+local function BuildParty(page)
+	local T = ns.T
+	Module(page, "party", T("Ordem do grupo"), T("Nos frames do próprio jogo"))
+	Text(page, "GameFontHighlight", 0, -56, T("Você fica"))
+	Choice(page, 170, -50, 200, { { "game", T("Como o jogo põe") }, { "top", T("Em cima") }, { "middle", T("No meio") }, { "bottom", T("Embaixo") } },
+		"partyPlace", function() ns.modules.party.Refresh() end)
+	Note(page, 0, -88, T("Vale para os frames em estilo de raide. A ordem dos outros (grupo, função ou nome) é do Modo de Edição."))
+	Toggle(page, "lfg", 0, -140, T("Filtro de grupos"), T("Painel ao lado da busca de grupos"))
+	Note(page, 0, -184, T("Os filtros ficam na própria tela de grupos: rating do líder, vaga para você, healer, tank e classe."))
+end
+
+local function BuildMeter(page)
+	local T = ns.T
+	local meter = ns.modules.meter
+	Module(page, "meter", T("Medidor de dano"), T("O do jogo, com o seu visual"), T("Mostrar"), function() meter.Show() end)
+	Toggle(page, "meterFlat", 0, -50, T("Fundo liso"), nil, meter.Refresh)
+	if meter.Reset() ~= nil then
+		local button
+		local function Label() button.text:SetText(T("Zerar ao entrar em instância") .. ": " .. (meter.Reset() and T("sim") or T("não"))) end
+		button = Button(page, "", 260, function() meter.Reset(not meter.Reset()) Label() end)
+		button:SetPoint("TOPLEFT", 0, -98)
+		Label()
+	end
+	Note(page, 0, -138, T("Tamanho, colunas e números: Modo de Edição do jogo. Textura e fonte: Identidade visual."))
+end
+
+local function BuildChatBox(page)
+	local T = ns.T
+	local chat = ns.modules.chatbox
+	Module(page, "chatbox", T("Janela de chat"), T("A do jogo, melhorada"))
+	Toggle(page, "chatUrl", 0, -50, T("Links clicáveis"), T("Abre pronto para copiar"))
+	Toggle(page, "chatCopy", 270, -50, T("Botão de copiar a conversa"))
+	Toggle(page, "chatClean", 0, -90, T("Esconder os botões"))
+	Toggle(page, "chatNoFade", 270, -90, T("Texto não some"), nil, chat.Refresh)
+	Toggle(page, "chatLong", 0, -130, T("Histórico de 1000 linhas"), nil, chat.Refresh)
+	Toggle(page, "chatTop", 270, -130, T("Caixa de escrever em cima"), nil, chat.Refresh)
+	Stepper(page, 0, -180, T("Letra (0 = do jogo)"), "chatFont", 1, 0, 24, chat.Refresh)
+	local button
+	local function Label() button.text:SetText(T("Horário nas mensagens") .. ": " .. (chat.Stamp() and T("sim") or T("não"))) end
+	button = Button(page, "", 230, function() chat.Stamp(not chat.Stamp()) Label() end)
+	button:SetPoint("TOPLEFT", 280, -180)
+	Label()
+	Note(page, 0, -224, T("Dentro da arena o jogo esconde parte das mensagens dos addons: ali o texto fica como veio."))
+end
+
+local function BuildGold(page)
+	local T = ns.T
+	local gold = ns.modules.gold
+	Module(page, "gold", T("Farm de gold"), T("Sessão, pontos de coleta e rota"), T("Abrir a sessão"), function() gold.Toggle() end)
+	Toggle(page, "goldMap", 0, -50, T("Gravar plantas e minérios no mapa"), nil, gold.DrawMap)
+	Button(page, T("Traçar rota desta zona"), 200, gold.MakeRoute):SetPoint("TOPLEFT", 0, -92)
+	Button(page, T("Apagar pontos desta zona"), 200, gold.Clear):SetPoint("TOPLEFT", 210, -92)
+	local source = Text(page, "GameFontDisable", 0, -130, "")
+	Section(page, 0, -160, T("Últimas sessões"))
+	local history = Text(page, "GameFontHighlight", 0, -180, "")
+	history:SetWidth(520)
+	history:SetSpacing(4)
+	page.Refresh = function()
+		source:SetText(T("Preços de: %s"):format(gold.Source()))
+		history:SetText(gold.History())
+	end
+end
+
+local function BuildPlatesExtra(page)
+	local T = ns.T
+	local extra, plates = ns.modules.platesextra, ns.modules.plates
+	Section(page, 0, 0, T("Sobre a placa"))
+	Toggle(page, "plateTotems", 0, -16, T("Ícone dos totens importantes"), nil, plates.Refresh)
+	Toggle(page, "plateClassIcon", 270, -16, T("Ícone de classe do inimigo"), nil, plates.Refresh)
+	Toggle(page, "platePointer", 0, -52, T("Seta em cima dos aliados"), nil, plates.Refresh)
+	Toggle(page, "platePartyIcon", 270, -52, T("Ícone de classe dos aliados"), nil, plates.Refresh)
+	Toggle(page, "plateCast", 0, -88, T("Cast com cor e textura"), T("Cinza: não dá para interromper"), plates.Refresh)
+	Toggle(page, "plateFocusColor", 270, -88, T("Cor própria no foco"), nil, plates.Refresh)
+	kit.ColorButton(page, 0, -130, T("Cor do cast na placa"), "plateCastColor", plates.Refresh)
+	kit.ColorButton(page, 270, -130, T("Cor do foco"), "plateFocusTint", plates.Refresh)
+	Stepper(page, 0, -164, T("Tamanho dos ícones"), "plateIconSize", 2, 12, 40, plates.Refresh)
+	Stepper(page, 270, -164, T("Lacaios (%)"), "plateMinor", 10, 0, 100, plates.Refresh)
+	Section(page, 0, -204, T("AJUSTES DO JOGO (valem na hora)"))
+	local y = -222
+	for _, entry in ipairs(extra.CHOICES) do
+		local name = entry[1]
+		if C_CVar.GetCVar(name) ~= nil then
+			local choices = {}
+			for i, choice in ipairs(entry[3]) do choices[i] = { choice[1], T(choice[2]) } end
+			Text(page, "GameFontHighlight", 0, y - 6, T(entry[2]))
+			kit.Dropdown(page, 170, y, 180, choices, function() return tostring(tonumber(C_CVar.GetCVar(name))) end,
+				function(value) plates.SetCVar(name, value) end)
+			y = y - 30
+		end
+	end
+	local shown = 0
+	for _, entry in ipairs(extra.BITS) do
+		local name, index = entry[1], entry[2]
+		if C_CVar.GetCVar(name) ~= nil then
+			local button
+			local function Paint()
+				local color = extra.Bit(name, index) and kit.ON or kit.OFF
+				button.bg:SetVertexColor(color[1], color[2], color[3], 0.8)
+			end
+			button = Button(page, T(entry[3]), 260, function() extra.Bit(name, index, not extra.Bit(name, index)) Paint() end)
+			button:SetPoint("TOPLEFT", shown % 2 * 270, y - 6 - math.floor(shown / 2) * 27)
+			Paint()
+			shown = shown + 1
+		end
+	end
+end
+
+local function BuildProfiles(page)
+	local T = ns.T
+	local profiles = ns.modules.profiles
+	Note(page, 0, 0, T("Um clique acerta o jogo e o MVSM UI para PvP e recarrega a interface. O que você tinha fica guardado."))
+	Button(page, T("Aplicar perfil de DPS"), 200, function() profiles.Apply("dps") end):SetPoint("TOPLEFT", 0, -44)
+	Button(page, T("Aplicar perfil de healer"), 200, function() profiles.Apply("healer") end):SetPoint("TOPLEFT", 210, -44)
+	Button(page, T("Voltar ao que era"), 200, function() profiles.Restore() end):SetPoint("TOPLEFT", 0, -76)
+	local state = Text(page, "GameFontNormal", 210, -82, "")
+	Section(page, 0, -118, T("O que muda no jogo"))
+	local list = Text(page, "GameFontHighlight", 0, -138, profiles.Describe())
+	list:SetSpacing(4)
+	page.Refresh = function()
+		state:SetText(T("Perfil atual: %s"):format(ns.db.profile and ({ dps = "DPS", healer = "Healer" })[ns.db.profile] or T("nenhum")))
+	end
+end
+
+--- Abas novas por grupo da lista lateral (chamado pela Options.lua ao montar a janela).
+function options.Extra()
+	local T = ns.T
+	return {
+		[1] = { { T("Perfis"), BuildProfiles }, { T("Conveniências"), BuildConv, "conv" } },
+		[2] = { { T("Fila e tempo"), BuildQueue, "queue" }, { T("Talentos"), BuildTalents, "talents" }, { T("Grupo"), BuildParty, "party" } },
+		[3] = { { T("Nameplates: extras"), BuildPlatesExtra }, { T("Medidor de dano"), BuildMeter, "meter" } },
+		[4] = { { T("Janela de chat"), BuildChatBox, "chatbox" }, { T("Farm de gold"), BuildGold, "gold" } },
+	}
+end

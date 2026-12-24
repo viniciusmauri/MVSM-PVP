@@ -52,6 +52,7 @@ end
 -- A classe pode ser secreta, então a cor vai direto para a barra, sem comparar nada.
 function M.Paint(set)
 	local db = ns.db
+	if set.color then return set.bar:SetStatusBarColor(set.color[1], set.color[2], set.color[3]) end
 	if set.enemy == false or db.lifeColor == "game" then return end
 	if db.lifeColor == "custom" then
 		set.bar:SetStatusBarColor(db.healthColor[1], db.healthColor[2], db.healthColor[3])
@@ -142,8 +143,10 @@ local function Update(unit)
 	set.enemy, set.unit = enemy, unit
 	local mark = plate == C_NamePlate.GetNamePlateForUnit("target") and "target"
 		or plate == C_NamePlate.GetNamePlateForUnit("focus") and "focus" or nil
+	set.color = mark == "focus" and ns.db.plateFocusColor and ns.db.plateFocusTint or nil
 	M.Style(set, mark, ArenaNumber(unit))
 	Health(set, unit)
+	ns.modules.platesextra.Update(plate.UnitFrame, unit, enemy)
 end
 
 --- Redesenha todas as placas visíveis.

@@ -27,6 +27,17 @@ Autor: Mauri. Versão: 1.2.0.
 - Nameplates: ajustes do jogo (placas, cor de classe, pets, totens, escalas) e, por cima das placas, textura, cor, vida, número de arena e marca de alvo e foco. Não tem auras, filtros, ícones nem cast, e desliga sozinho com outro addon de nameplates ativo.
 - Waypoints: /way x y nome, /way clear, até 8 locais salvos, seta com distância e coordenadas. Fica desligado sozinho com outro addon de mesma função ativo.
 - Aviso de cooldown pronto: o ícone da habilidade pisca no meio da tela quando volta do cooldown, inclusive as do pet. Tamanho, duração, opacidade, posição, nome e lista de ignoradas. Trinkets e itens não são acompanhados.
+- Conveniências: vende o lixo e repara ao falar com o vendedor, saque rápido e, se você ligar, reparo pela guilda, quests, recusa de duelos e soltar o espírito em BG. Shift pula a automação da vez.
+- Fila de PvP: tempo de espera na tela, contagem para aceitar e som ao abrir e perto do fim.
+- Tempo de arena: quanto falta para a partida acabar e quando o Shadow Sight aparece (cerca de 90 segundos).
+- Talentos: aplica os builds salvos no jogo com os talentos de PvP guardados junto e lembra o build escolhido para arena, BG, dungeon ou mundo.
+- Ordem do grupo: você em cima, no meio ou embaixo nos frames de grupo do jogo em estilo de raide. Só fora de combate.
+- Filtro de grupos: painel ao lado da busca de grupos, por rating do líder, pontos de M+, idade, vaga para a sua função, healer, tank e classe.
+- Medidor de dano: o do próprio jogo, com a textura, a fonte e o fundo do addon.
+- Janela de chat: links clicáveis, copiar a conversa, esconder botões, histórico de 1000 linhas, horário e tamanho da letra.
+- Nameplates, extras: ícone nos totens importantes, ícone de classe, seta nos aliados, cast colorido, cor do foco, lacaios apagados e os ajustes de auras, cast, estilo e tamanho do jogo. Totem e lacaio dependem do que o jogo revela em cada lugar.
+- Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), pontos de plantas e minérios no mapa e rota da zona. Preços do Auctionator ou do TSM, se ligados; sem eles, do último preço visto na aba Leilões ou do vendedor.
+- Perfis de um clique para DPS e healer: acertam o jogo e o addon para PvP e guardam o que você tinha para voltar.
 - Mensagens: guarda até 30 conversas de sussurro (personagem e Battle.net) e responde pela janela. Textos que o jogo esconde dentro de instâncias não são guardados. Desliga sozinho com outro addon de mesma função ativo.
 - Amigos: lista por grupos, usando a anotação "texto#Grupo", com sussurrar, convidar e editar grupos. Desliga sozinho com outro addon de mesma função ativo.
 - Debuffs grandes: CC em ícone grande em você, no grupo e nos frames de arena, e o defensivo grande do inimigo. Desliga sozinho com outro addon de mesma função ativo.

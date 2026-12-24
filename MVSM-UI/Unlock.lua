@@ -95,6 +95,12 @@ M.ELEMENTS = {
 		function(x, y) ns.db.drFocusX, ns.db.drFocusY = x, y ns.modules.dr.Render() end },
 	{ "Meus DRs", 90, 30, function() return ns.db.drSelfX, ns.db.drSelfY end,
 		function(x, y) ns.db.drSelfX, ns.db.drSelfY = x, y ns.modules.dr.Render() end },
+	{ "Tempo da fila", 220, 30, function() return ns.db.queueX, ns.db.queueY end,
+		function(x, y) ns.db.queueX, ns.db.queueY = x, y ns.modules.queue.Move() end },
+	{ "Tempo de arena", 180, 36, function() return ns.db.arenatimeX, ns.db.arenatimeY end,
+		function(x, y) ns.db.arenatimeX, ns.db.arenatimeY = x, y ns.modules.arenatime.Move() end },
+	{ "Sessão de farm", 210, 150, function() return ns.db.goldX, ns.db.goldY end,
+		function(x, y) ns.db.goldX, ns.db.goldY = x, y ns.modules.gold.Move() end },
 	{ "Seta do waypoint", 56, 56,
 		function() return Point("arrowPos", 0, UIParent:GetHeight() / 2 - 168) end,
 		function(x, y)

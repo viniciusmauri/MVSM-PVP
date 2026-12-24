@@ -928,10 +928,14 @@ local function BuildStats(page)
 	end
 end
 
+-- peças usadas pelas abas da OptionsExtra.lua e pelo filtro de grupos
+M.kit = { Text = Text, Button = Button, Toggle = Toggle, Stepper = Stepper, Dropdown = Dropdown, Choice = Choice,
+	Section = Section, Note = Note, Module = Module, ColorButton = ColorButton, ON = ON, OFF = OFF }
+
 --- Linha do menu lateral: nome à esquerda, destaque em degradê na aba aberta.
 local function Tab(parent, label, y, onClick)
 	local tab = CreateFrame("Button", nil, parent)
-	tab:SetSize(194, 22)
+	tab:SetSize(180, 22)
 	tab:SetPoint("TOPLEFT", 3, y)
 	Fill(tab, "HIGHLIGHT", 1, 1, 1, 0.07):SetAllPoints()
 	tab.glow = Fill(tab, "BACKGROUND", 1, 1, 1)
@@ -1030,8 +1034,17 @@ local function Build()
 	end
 
 	-- grupo e as suas abas: nome, construtor, chave do módulo (para o losango de estado)
-	local y = -66
-	for _, section in ipairs({
+	-- a lista é maior que a janela: rola com a roda do mouse
+	local menu = ns.Flat(CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate"), "scroll")
+	menu:SetPoint("TOPLEFT", 0, -66)
+	menu:SetPoint("BOTTOMLEFT", 0, 8)
+	menu:SetWidth(186)
+	local list = CreateFrame("Frame", nil, menu)
+	list:SetSize(186, 1)
+	menu:SetScrollChild(list)
+	local y = 0
+	local extra = M.Extra()
+	for number, section in ipairs({
 		{ T("Geral"), { { T("Geral"), BuildGeneral }, { T("Identidade visual"), BuildStyle, "style" }, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Combat log"), BuildLog, "log" }, { T("Erros"), BuildBugs, "bugs" } } },
 		{ T("Arena"), { { T("Voz"), BuildVoice, "voice" }, { T("Healer"), BuildHealer, "healer" }, { T("Frames"), BuildFrames, "frames" }, { T("Retratos do jogo"), BuildGameFrames, "gameframes" },
 			{ T("Debuffs"), BuildDebuffs, "debuffs" }, { T("DR da arena"), BuildDR, "dr" }, { T("Tab"), BuildTab, "tab" },
@@ -1041,11 +1054,12 @@ local function Build()
 		{ T("Social e itens"), { { T("Mensagens"), BuildChat, "chat" }, { T("Amigos"), BuildFriends, "friends" },
 			{ T("Bolsas"), BuildBags, "bags" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" }, { T("Leilões"), BuildAuction, "auction" } } },
 	}) do
-		Text(panel, "GameFontNormalSmall", 14, y - 8, section[1]):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
+		for _, tab in ipairs(extra[number] or {}) do table.insert(section[2], tab) end
+		Text(list, "GameFontNormalSmall", 14, y - 8, section[1]):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
 		y = y - 24
 		for _, tab in ipairs(section[2]) do
 			local i = #tabs + 1
-			tabs[i] = Tab(panel, tab[1], y, function()
+			tabs[i] = Tab(list, tab[1], y, function()
 				Show(i)
 				-- só no clique da lista; em combate o jogo não deixa abrir essas telas
 				if SCREENS[tab[3]] and not InCombatLockdown() then SCREENS[tab[3]]() end
@@ -1064,6 +1078,7 @@ local function Build()
 			tab[2](pages[i])
 		end
 	end
+	list:SetHeight(-y + 8)
 	local modern = #pages + 1
 	pages[modern] = CreateFrame("Frame", nil, panel)
 	pages[modern]:SetPoint("TOPLEFT", 220, -96)
