@@ -54,7 +54,7 @@ local BORDER = { { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" }, { "
 --- Fonte dos textos do addon: a escolhida na Identidade visual ou uma sem serifa que vem com ele.
 function ns.Font(text, size)
 	local path = ns.db.styleFont
-	if path == 0 then path = "Interface\\AddOns\\MVSM-PVP\\Fonts\\PTSansNarrow-Bold.ttf" end
+	if path == 0 then path = "Interface\\AddOns\\MVSM-UI\\Fonts\\PTSansNarrow-Bold.ttf" end
 	local _, current, flags = text:GetFont()
 	text:SetFont(path, size or current or 12, flags or "")
 	return text

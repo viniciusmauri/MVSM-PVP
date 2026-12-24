@@ -983,12 +983,12 @@ local function Build()
 	end
 
 	local logo = panel:CreateTexture(nil, "OVERLAY")
-	logo:SetTexture("Interface\\AddOns\\MVSM-PVP\\Logo.tga")
+	logo:SetTexture("Interface\\AddOns\\MVSM-UI\\Logo.tga")
 	logo:SetSize(56, 56)
 	logo:SetPoint("TOPLEFT", 10, -6)
-	local name = Text(panel, "GameFontNormalLarge", 72, -18, "MVSM-PVP")
+	local name = Text(panel, "GameFontNormalLarge", 72, -18, "MVSM UI")
 	name:SetTextColor(PARCHMENT[1], PARCHMENT[2], PARCHMENT[3])
-	Text(panel, "GameFontDisableSmall", 72, -40, "v" .. (C_AddOns.GetAddOnMetadata("MVSM-PVP", "Version") or "?"))
+	Text(panel, "GameFontDisableSmall", 72, -40, "v" .. (C_AddOns.GetAddOnMetadata("MVSM-UI", "Version") or "?"))
 
 	local group = Text(panel, "GameFontNormalSmall", 220, -20, "")
 	group:SetTextColor(BRASS[1], BRASS[2], BRASS[3])

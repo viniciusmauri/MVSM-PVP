@@ -1,4 +1,4 @@
-# MVSM-PVP
+# MVSM UI
 
 Addon for World of Warcraft Retail (12.1.7, Interface 120107). It announces enemy arena buffs by voice, shows when your group healer is out of range, opens a rating and MMR panel for your characters, shows frames for the three arena enemies, and restricts the Tab key to players in PvP.
 
@@ -8,8 +8,8 @@ Author: Mauri. Version: 1.0.0.
 
 ## Companion folders
 
-- `MVSM-PVP_Waypoint`: copy of WaypointUI 1.7.7 (AdaptiveX, GPLv3). Options button on the Waypoints tab.
-- `MVSM-PVP_BGE`: copy of BattleGroundEnemiesFixed 12.1.7.3 (RBGDEV, GPL v2/v3). Button on the Frames tab, or /bge.
+- `MVSM-UI_Waypoint`: copy of WaypointUI 1.7.7 (AdaptiveX, GPLv3). Options button on the Waypoints tab.
+- `MVSM-UI_BGE`: copy of BattleGroundEnemiesFixed 12.1.7.3 (RBGDEV, GPL v2/v3). Button on the Frames tab, or /bge.
 - Do not enable them with the originals. CurseForge will not update them.
 - The game's addon list is shown sorted.
 - Installer: the first `/mvsm` asks which modules you want; later, the "Choose modules" button or `/mvsm install`.
@@ -32,7 +32,7 @@ Author: Mauri. Version: 1.0.0.
 - Big debuffs: crowd control as a large icon on you, your party and the arena frames, plus the enemy's big defensive. Off while another addon with the same job is enabled.
 - Bags: search items and gold across characters, tooltip counts and a switch for the game's combined bags. It has a single bag window (opens whenever the bags would, or with /mvsm bags) with search, sort, gold, free slots, and offline views of the bank, Warband bank and other characters. No guild bank. Off while another addon with the same job is enabled.
 - Arena DR: shows enemy diminishing returns on their nameplates and, if you turn them on, in target and focus bars, with ½ or immune, countdown and the trinket on the plate. My DRs shows the crowd control applied to you. Arena DR tab, with a test button. Enemy data comes from the game's own arena frames, which must stay on.
-- Edit mode (/mvsm unlock): drag the addon elements on a grid. Unit frames, action bars, party, minimap and other game elements move too: positions are saved into an MVSM-PVP Edit Mode layout copied from your current one (the original layout button switches back). Resize them in Esc > Edit Mode.
+- Edit mode (/mvsm unlock): drag the addon elements on a grid. Unit frames, action bars, party, minimap and other game elements move too: positions are saved into an MVSM UI Edit Mode layout copied from your current one (the original layout button switches back). Resize them in Esc > Edit Mode.
 - The game's friends list is split into your groups (collapsible), showing each friend's current character in class colour, level, class and faction icons, realm, status, zone, race and note. Click a friend to whisper, invite or edit groups. The Filter button shows only online friends and sorts by name, status or game.
 - Character stats: a side panel, pick which stats show, decimals, ratings, and item level, durability, bar and repair cost on each slot. Off while another addon with the same job is enabled. The C key opens the game's own screen, without the ornaments and with titles in the accent color; the » button in the title bar opens the side panel. Uncommon or better items get a glow in the rarity color, also in the bag window (option on the Modern interface screen).
 - Game unit frames: class-coloured health, texture, dark borders, class portraits, scale, hiding decorations and cast bar timers. Off while another addon with the same job is enabled.
@@ -58,7 +58,7 @@ The Modern interface button at the top of the addon window gives the Character, 
 
 ## How to install
 
-1. Copy the MVSM-PVP folder to Interface\AddOns\ in World of Warcraft.
+1. Copy the MVSM UI folder to Interface\AddOns\ in World of Warcraft.
 2. The sounds are already in the Sounds\ folder. Run powershell -File gerar-sons.ps1 (with the Sounds\ folder present) only if you change the list of names in Voice.lua.
 3. Close and reopen the game (a /reload is not enough for new files).
 
