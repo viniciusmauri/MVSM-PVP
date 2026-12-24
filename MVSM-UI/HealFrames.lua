@@ -7,7 +7,8 @@ ns.modules.healframes = M
 
 local UNITS = { "player", "party1", "party2", "party3", "party4" }
 local WHITE = "Interface\\Buttons\\WHITE8X8"
-local GROUP = "[group:party,nogroup:raid] "
+-- a arena pode contar como raide para o jogo; por isso a conta é "tem sexta pessoa", e não "é raide"
+local AWAY = "[@raid6,exists][nogroup] "
 local DISPEL = {
 	Magic = { r = 0.25, g = 0.65, b = 1 }, Curse = { r = 0.7, g = 0.3, b = 1 }, Disease = { r = 0.85, g = 0.55, b = 0.2 },
 	Poison = { r = 0.2, g = 0.9, b = 0.3 }, Bleed = { r = 1, g = 0.2, b = 0.2 },
@@ -308,7 +309,7 @@ function M.Refresh()
 	end
 	waiting = false
 	local wanted = Wanted()
-	RegisterStateDriver(anchor, "visibility", testing and "show" or wanted and GROUP .. "show; hide" or "hide")
+	RegisterStateDriver(anchor, "visibility", testing and "show" or wanted and AWAY .. "hide; show" or "hide")
 	for _, b in ipairs(buttons) do
 		if testing then
 			UnregisterUnitWatch(b)
@@ -320,7 +321,7 @@ function M.Refresh()
 	local hide = wanted and ns.db.healHideGame
 	if PartyFrame and (hide or gameHidden) then -- só mexe no do jogo se for preciso, e devolve
 		gameHidden = hide
-		RegisterStateDriver(PartyFrame, "visibility", hide and GROUP .. "hide; show" or "show")
+		RegisterStateDriver(PartyFrame, "visibility", hide and AWAY .. "show; hide" or "show")
 	end
 	M.Layout()
 end

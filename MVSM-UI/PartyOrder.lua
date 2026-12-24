@@ -5,6 +5,7 @@ local _, ns = ...
 local M = {}
 ns.modules.party = M
 
+local OWN = { "player", "party1", "party2", "party3", "party4" }
 local waiting
 local keys = {}
 
@@ -64,20 +65,30 @@ function M.Apply()
 	end
 end
 
+--- Na arena o jogo pode chamar o time de raid1 a raid5: aqui todos voltam a ser player e party1 a party4.
+local function Own(unit)
+	for _, own in ipairs(OWN) do
+		local same = unit == own or UnitIsUnit(unit, own)
+		if not issecretvalue(same) and same then return own end
+	end
+end
+
 --- Quem está no grupo, de cima para baixo: a ordem do jogo com você na posição escolhida.
 function M.Units()
-	local units, party = {}, CompactPartyFrame
-	for _, frame in ipairs(party and party.memberUnitFrames or {}) do
-		if frame:IsShown() and frame.unit and not issecretvalue(frame.unit) then units[#units + 1] = frame.unit end
+	local units, seen = {}, {}
+	local function Add(unit)
+		if not unit or seen[unit] then return end
+		seen[unit] = true
+		units[#units + 1] = unit
 	end
-	if #units < 2 then -- grupo no estilo antigo, sem os frames de raide
-		units = { "player" }
-		for i = 1, 4 do
-			if UnitExists("party" .. i) then units[#units + 1] = "party" .. i end
-		end
+	for _, frame in ipairs(CompactPartyFrame and CompactPartyFrame.memberUnitFrames or {}) do
+		if frame:IsShown() and frame.unit and not issecretvalue(frame.unit) then Add(Own(frame.unit)) end
+	end
+	for _, unit in ipairs(OWN) do -- quem os frames do jogo não mostram (estilo antigo, por exemplo)
+		if UnitExists(unit) then Add(unit) end
 	end
 	if ns.db.partyPlace == "game" then return units end
-	return M.Order(units, function(unit) return IsPlayer({ unit = unit }) end, ns.db.partyPlace)
+	return M.Order(units, function(unit) return unit == "player" end, ns.db.partyPlace)
 end
 
 --- Botões invisíveis das teclas "aliado 1 a 5" e "inimigo 1 a 3" (Bindings.xml). A tecla é escolhida no próprio jogo.
