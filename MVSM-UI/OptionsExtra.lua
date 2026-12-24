@@ -76,6 +76,26 @@ local function BuildParty(page)
 	Choice(page, 170, -50, 200, { { "game", T("Como o jogo põe") }, { "top", T("Em cima") }, { "middle", T("No meio") }, { "bottom", T("Embaixo") } },
 		"partyPlace", function() ns.modules.party.Refresh() end)
 	Note(page, 0, -88, T("Vale para os frames em estilo de raide. A ordem dos outros (grupo, função ou nome) é do Modo de Edição."))
+	Note(page, 0, -132, T("Vale também para os Frames de cura."))
+	Note(page, 0, -158, T("Teclas para mirar cada posição: Opções do jogo > Teclas de atalho > MVSM UI."))
+end
+
+local function BuildHealFrames(page)
+	local T, heal = ns.T, ns.modules.healframes
+	Module(page, "healframes", T("Frames de cura"), T("Grupo de até 5, na spec de healer"), nil, function() heal.Test() end)
+	Toggle(page, "healHideGame", 0, -48, T("Esconder o grupo do jogo"), T("Enquanto estes aparecem"), heal.Refresh)
+	Toggle(page, "healAnySpec", 270, -48, T("Usar em qualquer spec"), nil, heal.Refresh)
+	Toggle(page, "healHots", 0, -88, T("Meus HoTs"))
+	Toggle(page, "healDispel", 270, -88, T("O que eu dissipo"), T("Contorno na cor do tipo"))
+	Toggle(page, "healSide", 0, -128, T("Lado a lado"), T("Desligado: um embaixo do outro"), heal.Layout)
+	Text(page, "GameFontHighlight", 270, -138, T("Texto da vida"))
+	Choice(page, 370, -132, 160, { { "percent", T("Porcentagem") }, { "missing", T("Quanto falta") }, { "none", T("Nada") } }, "healText", heal.Layout)
+	Stepper(page, 0, -176, T("Largura"), "healWidth", 10, 80, 300, heal.Layout)
+	Stepper(page, 0, -206, T("Altura"), "healHeight", 4, 28, 120, heal.Layout)
+	Stepper(page, 0, -236, T("Espaço"), "healGap", 1, 0, 40, heal.Layout)
+	Stepper(page, 270, -176, T("Ícones das auras"), "healIcon", 2, 10, 40)
+	Stepper(page, 270, -206, T("Fora de alcance (%)"), "healFade", 10, 10, 100, heal.Layout)
+	Note(page, 0, -276, T("Ícones, HoTs e dissipar mudam depois de /reload. Posição: Editar UI. Clique para curar: Click Casting do próprio jogo."))
 end
 
 local function BuildLfg(page)
@@ -207,6 +227,7 @@ function options.Extra()
 		queue = { T("Fila e tempo"), BuildQueue, "queue" },
 		talents = { T("Talentos"), BuildTalents, "talents" },
 		party = { T("Ordem do grupo"), BuildParty, "party" },
+		healframes = { T("Frames de cura"), BuildHealFrames, "healframes" },
 		lfg = { T("Filtro de grupos"), BuildLfg, "lfg" },
 		plates = { T("Ícones"), BuildPlatesExtra },
 		meter = { T("Medidor de dano"), BuildMeter, "meter" },

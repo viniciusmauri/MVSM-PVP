@@ -14,6 +14,7 @@ M.list = {
 	{ "queue", "Fila de PvP", "Espera e contagem para aceitar" },
 	{ "arenatime", "Tempo de arena", "Fim da partida e Shadow Sight" },
 	{ "talents", "Talentos", "Builds do jogo com os talentos de PvP" },
+	{ "healframes", "Frames de cura", "Grupo de até 5, na spec de healer" },
 	{ "party", "Ordem do grupo", "Nos frames do próprio jogo" },
 	{ "lfg", "Filtro de grupos", "Painel ao lado da busca de grupos" },
 	{ "tab", "Tab só em jogadores", "Em arena, BG e combate PvP" },

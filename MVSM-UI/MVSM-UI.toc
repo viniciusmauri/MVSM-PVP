@@ -46,6 +46,7 @@ Meter.lua
 ChatBox.lua
 GroupFilter.lua
 PartyOrder.lua
+HealFrames.lua
 Delves.lua
 KeyTimer.lua
 PlatesExtra.lua

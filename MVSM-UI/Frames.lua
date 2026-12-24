@@ -150,7 +150,7 @@ local function CreateButton(i)
 	b:SetAttribute("unit", b.unit)
 	b:SetAttribute("type1", "target")
 	b:SetAttribute("type2", "focus")
-	b:RegisterForClicks("AnyDown", "AnyUp")
+	b:RegisterForClicks("AnyDown") -- só um dos dois: este botão age em cada clique que recebe
 
 	b.icon = b:CreateTexture(nil, "ARTWORK")
 	b.icon:SetSize(46, 46)

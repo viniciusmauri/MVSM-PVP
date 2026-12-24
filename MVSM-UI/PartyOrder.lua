@@ -1,4 +1,4 @@
--- Ordem dos frames de grupo: você em cima, no meio ou embaixo, nos frames do próprio jogo.
+-- Ordem dos frames de grupo (você em cima, no meio ou embaixo) e teclas para mirar pela posição.
 -- Só reancora, e só fora de combate; quem é quem continua sendo decisão do jogo.
 local _, ns = ...
 
@@ -6,6 +6,7 @@ local M = {}
 ns.modules.party = M
 
 local waiting
+local keys = {}
 
 --- Lista com o jogador na posição pedida ("top", "middle", "bottom"); os outros mantêm a ordem.
 function M.Order(frames, isPlayer, mode)
@@ -63,26 +64,78 @@ function M.Apply()
 	end
 end
 
+--- Quem está no grupo, de cima para baixo: a ordem do jogo com você na posição escolhida.
+function M.Units()
+	local units, party = {}, CompactPartyFrame
+	for _, frame in ipairs(party and party.memberUnitFrames or {}) do
+		if frame:IsShown() and frame.unit and not issecretvalue(frame.unit) then units[#units + 1] = frame.unit end
+	end
+	if #units < 2 then -- grupo no estilo antigo, sem os frames de raide
+		units = { "player" }
+		for i = 1, 4 do
+			if UnitExists("party" .. i) then units[#units + 1] = "party" .. i end
+		end
+	end
+	if ns.db.partyPlace == "game" then return units end
+	return M.Order(units, function(unit) return IsPlayer({ unit = unit }) end, ns.db.partyPlace)
+end
+
+--- Botões invisíveis das teclas "aliado 1 a 5" e "inimigo 1 a 3" (Bindings.xml). A tecla é escolhida no próprio jogo.
+local function CreateKeys()
+	local function Key(name, unit)
+		local key = CreateFrame("Button", name, UIParent, "SecureActionButtonTemplate")
+		key:RegisterForClicks("AnyDown", "AnyUp") -- este modelo age num só dos dois, conforme a opção do jogo
+		key:SetAttribute("type", "target")
+		key:SetAttribute("unit", unit)
+		return key
+	end
+	for i = 1, 5 do keys[i] = Key("MVSMPVPAlly" .. i) end
+	for i = 1, 3 do Key("MVSMPVPEnemy" .. i, "arena" .. i) end
+end
+
+--- Aponta cada tecla de aliado para quem está naquela posição.
+local function Aim()
+	if not keys[1] then CreateKeys() end
+	local units = M.Units()
+	for i, key in ipairs(keys) do key:SetAttribute("unit", units[i]) end
+end
+
+--- Refaz as teclas e a ordem; em combate, espera acabar.
+local function Update()
+	waiting = InCombatLockdown()
+	if waiting then return end
+	Aim()
+	M.Apply()
+end
+
 --- Volta à ordem do jogo ou aplica a escolhida.
 function M.Refresh()
-	if InCombatLockdown() or not CompactPartyFrame then return end
+	if InCombatLockdown() then return end
+	if M.running then Aim() end
+	ns.modules.healframes.Layout()
+	if not CompactPartyFrame then return end
 	if ns.db.partyPlace == "game" then CompactPartyFrame:UpdateLayout() else M.Apply() end
 end
 
 function M.Init()
-	if not ns.Enabled("party") or not CompactPartyFrame then return end
+	if not ns.Enabled("party") then return end
 	M.running = true
-	hooksecurefunc(CompactPartyFrame, "UpdateLayout", M.Apply)
-	hooksecurefunc(CompactPartyFrame, "RefreshMembers", M.Apply) -- este usa a referência guardada do UpdateLayout
+	for i = 1, 5 do _G["BINDING_NAME_CLICK MVSMPVPAlly" .. i .. ":LeftButton"] = ns.T("Mirar aliado %d"):format(i) end
+	for i = 1, 3 do _G["BINDING_NAME_CLICK MVSMPVPEnemy" .. i .. ":LeftButton"] = ns.T("Mirar inimigo %d da arena"):format(i) end
+	if CompactPartyFrame then
+		hooksecurefunc(CompactPartyFrame, "UpdateLayout", M.Apply)
+		hooksecurefunc(CompactPartyFrame, "RefreshMembers", M.Apply) -- este usa a referência guardada do UpdateLayout
+	end
 	local events = CreateFrame("Frame")
 	events:RegisterEvent("PLAYER_REGEN_ENABLED")
 	events:RegisterEvent("GROUP_ROSTER_UPDATE")
+	events:RegisterEvent("PLAYER_ENTERING_WORLD")
 	events:SetScript("OnEvent", function(_, event)
-		if event == "GROUP_ROSTER_UPDATE" then
-			C_Timer.After(0, M.Apply) -- depois de o jogo trocar as unidades
+		if event ~= "PLAYER_REGEN_ENABLED" then
+			C_Timer.After(0, Update) -- depois de o jogo trocar as unidades
 		elseif waiting then
-			M.Apply()
+			Update()
 		end
 	end)
-	M.Apply()
+	Update()
 end

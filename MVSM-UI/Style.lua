@@ -205,6 +205,7 @@ end
 --- Redesenha todas as barras: textura, cor e moldura são uma escolha só para o addon inteiro.
 function M.Bars()
 	ns.modules.frames.Layout()
+	ns.modules.healframes.Layout()
 	ns.modules.gameframes.Refresh()
 	ns.modules.plates.Refresh()
 	ns.modules.meter.Refresh()

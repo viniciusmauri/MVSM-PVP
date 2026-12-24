@@ -339,8 +339,8 @@ local function BuildFrames(page)
 
 	Section(page, 0, -196, T("Barras"))
 	ColorButton(page, 0, -214, T("Cor do cast"), "castColor", frames.Layout)
-	Stepper(page, 0, -250, T("Tamanho da letra"), "fontSize", 1, 8, 24, frames.Layout)
-	Stepper(page, 0, -282, T("Fundo (%)"), "backOpacity", 5, 0, 100, frames.Layout)
+	Stepper(page, 0, -250, T("Tamanho da letra"), "fontSize", 1, 8, 24, ns.modules.style.Bars)
+	Stepper(page, 0, -282, T("Fundo (%)"), "backOpacity", 5, 0, 100, ns.modules.style.Bars)
 
 	Section(page, 300, -176, T("Textos na barra"))
 	local CONTENTS = { none = T("Nada"), name = T("Nome"), spec = T("Spec"), percent = T("Vida em %"),
@@ -1102,7 +1102,7 @@ local function Build()
 			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer } } } },
 		{ T("Na tela"), {
 			{ T("Interface"), { { T("Visual"), BuildStyle, "style" }, { T("Janelas"), M.BuildWindows }, { T("Retratos"), BuildGameFrames, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
-			{ T("Aliados"), { extra.party, { T("Healer"), BuildHealer, "healer" } } },
+			{ T("Aliados"), { extra.healframes, extra.party, { T("Healer"), BuildHealer, "healer" } } },
 			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates } },
 			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" } } },
 			{ T("Mapa"), { { T("Waypoints"), BuildWay, "way" }, extra.gold } } } },
