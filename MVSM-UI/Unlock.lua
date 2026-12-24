@@ -306,6 +306,7 @@ function M.Reset()
 	local scale = ns.db.scale
 	local height = UIParent:GetHeight()
 	local defaults = { { 420, 160 }, { 0, 140 }, { 0, 60 }, { 0, 60 }, { -240, -60 }, { -240, 0 }, { 0, -150 }, -- as três barras de DR
+		{ 0, 330 }, { 0, 290 }, { -420, 180 }, -- fila, tempo de arena e sessão de farm
 		{ 0, height / 2 - 168 }, { 0, height / 2 - 32 } }
 	for i, element in ipairs(M.ELEMENTS) do
 		local x, y = defaults[i][1], defaults[i][2]
