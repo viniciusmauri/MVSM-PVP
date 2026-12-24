@@ -46,26 +46,49 @@ local function Mark(parent, size)
 	return mark
 end
 
---- Contorno de 1 pixel.
-local function Edge(parent, r, g, b, a)
-	for _, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" },
+--- Contorno de 1 pixel; na camada HIGHLIGHT ele só aparece com o mouse em cima.
+local function Edge(parent, layer, r, g, b)
+	local lines = {}
+	for i, side in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" },
 		{ "TOPLEFT", "BOTTOMLEFT" }, { "TOPRIGHT", "BOTTOMRIGHT" } }) do
-		local line = Fill(parent, "BORDER", r, g, b, a)
+		local line = Fill(parent, layer, r, g, b)
 		line:SetPoint(side[1])
 		line:SetPoint(side[2])
 		if side[1]:sub(1, 3) == side[2]:sub(1, 3) then line:SetHeight(1) else line:SetWidth(1) end
+		lines[i] = line
 	end
+	return lines
+end
+
+--- Fundo e contorno do que se clica: visíveis parados, na cor de destaque com o mouse em cima.
+local function Chip(button)
+	button.bg = Fill(button, "BACKGROUND", 0.17, 0.17, 0.19)
+	button.bg:SetAllPoints()
+	button.edge = Edge(button, "BORDER", 0.38, 0.38, 0.42)
+	Fill(button, "HIGHLIGHT", 1, 1, 1, 0.1):SetAllPoints()
+	Edge(button, "HIGHLIGHT", BRASS[1], BRASS[2], BRASS[3])
+end
+
+--- Marca a aba aberta: fundo tingido, contorno e faixa na cor de destaque, texto aceso.
+local function Choose(tab, on)
+	local r, g, b = accent[1], accent[2], accent[3]
+	if on then
+		tab.bg:SetVertexColor(0.1 + r * 0.25, 0.1 + g * 0.25, 0.1 + b * 0.25, 1)
+	else
+		tab.bg:SetVertexColor(0.17, 0.17, 0.19, 1)
+	end
+	for _, line in ipairs(tab.edge) do
+		if on then line:SetVertexColor(r, g, b, 1) else line:SetVertexColor(0.38, 0.38, 0.42, 1) end
+	end
+	if tab.line then tab.line:SetShown(on) end
+	tab.text:SetAlpha(on and 1 or 0.8)
 end
 
 --- Botão plano com destaque ao passar o mouse.
 local function Button(parent, label, width, onClick)
 	local button = CreateFrame("Button", nil, parent)
 	button:SetSize(width, 24)
-	button.bg = Fill(button, "BACKGROUND", 0.11, 0.11, 0.12)
-	button.bg:SetAllPoints()
-	Edge(button, 0, 0, 0, 1)
-	local hover = Fill(button, "HIGHLIGHT", BRASS[1], BRASS[2], BRASS[3], 0.18)
-	hover:SetAllPoints()
+	Chip(button)
 	button.text = button:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	button.text:SetPoint("CENTER")
 	button.text:SetText(label)
@@ -941,21 +964,18 @@ end
 M.kit = { Text = Text, Button = Button, Toggle = Toggle, Stepper = Stepper, Dropdown = Dropdown, Choice = Choice,
 	Section = Section, Note = Note, Module = Module, ColorButton = ColorButton, ON = ON, OFF = OFF }
 
---- Linha do menu lateral: nome à esquerda, destaque em degradê na aba aberta.
+--- Botão do menu lateral: nome à esquerda e faixa de destaque quando aberto.
 local function Tab(parent, label, y, onClick)
 	local tab = CreateFrame("Button", nil, parent)
-	tab:SetSize(180, 22)
-	tab:SetPoint("TOPLEFT", 3, y)
-	Fill(tab, "HIGHLIGHT", 1, 1, 1, 0.07):SetAllPoints()
-	tab.glow = Fill(tab, "BACKGROUND", 1, 1, 1)
-	tab.glow:SetAllPoints()
-	tab.glow:SetVertexColor(accent[1], accent[2], accent[3], 0.16)
+	tab:SetSize(180, 28)
+	tab:SetPoint("TOPLEFT", 10, y)
+	Chip(tab)
 	tab.line = Fill(tab, "ARTWORK", accent[1], accent[2], accent[3])
 	tab.line:SetPoint("TOPLEFT")
 	tab.line:SetPoint("BOTTOMLEFT")
 	tab.line:SetWidth(3)
 	tab.text = tab:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-	tab.text:SetPoint("LEFT", 24, 0)
+	tab.text:SetPoint("LEFT", 12, 0)
 	tab.text:SetText(label)
 	ns.Font(tab.text)
 	tab.text:SetTextColor(PARCHMENT[1], PARCHMENT[2], PARCHMENT[3])
@@ -1036,14 +1056,10 @@ local function Build()
 		for _, page in ipairs(pages) do page:SetShown(page == hub.pages[index]) end
 		for _, other in ipairs(hubs) do
 			local on = other == hub
-			if other.tab then
-				other.tab.line:SetShown(on)
-				other.tab.glow:SetShown(on)
-			end
+			Choose(other.tab, on)
 			for i, sub in ipairs(other.subs) do
 				sub:SetShown(on)
-				sub.line:SetShown(i == index)
-				sub.text:SetAlpha(i == index and 1 or 0.6)
+				Choose(sub, i == index)
 			end
 		end
 		local page = hub.pages[index]
@@ -1065,16 +1081,16 @@ local function Build()
 	--- Aba no topo da página, com o losango de estado do módulo.
 	local function Sub(hub, i, entry, width)
 		local sub = CreateFrame("Button", nil, panel)
-		sub:SetSize(width - 2, 22)
+		sub:SetSize(width - 4, 26)
 		sub:SetPoint("TOPLEFT", 220 + (i - 1) * width, -88)
-		Fill(sub, "HIGHLIGHT", 1, 1, 1, 0.07):SetAllPoints()
+		Chip(sub)
 		sub.line = Fill(sub, "ARTWORK", accent[1], accent[2], accent[3])
 		sub.line:SetPoint("BOTTOMLEFT")
 		sub.line:SetPoint("BOTTOMRIGHT")
 		sub.line:SetHeight(2)
 		sub.text = sub:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-		sub.text:SetPoint("LEFT", 4, 0)
-		sub.text:SetPoint("RIGHT", -12, 0)
+		sub.text:SetPoint("LEFT", 5, 0)
+		sub.text:SetPoint("RIGHT", entry[3] and -13 or -5, 0)
 		sub.text:SetWordWrap(false)
 		sub.text:SetText(entry[1])
 		sub:SetScript("OnClick", function()
@@ -1084,7 +1100,7 @@ local function Build()
 		end)
 		if entry[3] then
 			dots[entry[3]] = Mark(sub, 5)
-			dots[entry[3]]:SetPoint("RIGHT", -3, 0)
+			dots[entry[3]]:SetPoint("RIGHT", -6, 0)
 			PaintDot(entry[3])
 		end
 		return sub
@@ -1116,7 +1132,7 @@ local function Build()
 			local hub = { group = section[1], pages = {}, subs = {} }
 			hubs[#hubs + 1] = hub
 			hub.tab = Tab(panel, entry[1], y, function() Show(hub) end)
-			y = y - 24
+			y = y - 32
 			local width = math.floor(532 / #entry[2])
 			for i, page in ipairs(entry[2]) do
 				hub.pages[i] = Page(page)
@@ -1127,7 +1143,8 @@ local function Build()
 	-- a interface moderna abre pelo botão do topo, fora do menu lateral
 	local modern = { group = T("Geral"), pages = { Page({ T("Interface moderna"), BuildModern, "modern" }) }, subs = {} }
 	hubs[#hubs + 1] = modern
-	Button(panel, T("Interface moderna"), 140, function() Show(modern) end):SetPoint("TOPRIGHT", -148, -10)
+	modern.tab = Button(panel, T("Interface moderna"), 140, function() Show(modern) end)
+	modern.tab:SetPoint("TOPRIGHT", -148, -10)
 	panel.ShowFirst = function() Show(hubs[1], 1) end
 	panel.ShowKey = function(key)
 		for _, hub in ipairs(hubs) do
