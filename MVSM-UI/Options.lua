@@ -192,6 +192,16 @@ local function BuildWardrobe(page)
 	Note(page, 0, -60, T("Lista os conjuntos do jogo por classe, com filtro de PvP, busca, favoritos e lista de coleta."))
 end
 
+--- Aba da casa de leilões.
+local function BuildAuction(page)
+	local T = ns.T
+	Module(page, "auction", T("Casa de leilões"), T("Listas, venda e preços no tooltip"), T("Testar"),
+		function() ns.modules.auction.Test() end)
+	Toggle(page, "auctionTooltip", 0, -44, T("Último preço visto no tooltip"))
+	Toggle(page, "auctionSkin", 0, -76, T("Visual do addon no Auctionator"))
+	Note(page, 0, -116, T("O painel abre ao lado da casa de leilões. Comprar usa a tela do jogo; nada é postado ou cancelado sem o seu clique."))
+end
+
 --- Aba do DR da arena.
 local function BuildDR(page)
 	local T = ns.T
@@ -1029,7 +1039,7 @@ local function Build()
 		{ T("Interface"), { { T("Barras de ação"), BuildBars, "bars" }, { T("Nameplates"), BuildPlates, "plates" },
 			{ T("Cooldowns"), BuildPulse, "pulse" }, { T("Texto de combate"), BuildCombatText, "combattext" }, { T("Waypoints"), BuildWay, "way" }, { T("Personagem"), BuildCharacter, "character" }, { T("Barra de info"), BuildInfoBar, "infobar" } } },
 		{ T("Social e itens"), { { T("Mensagens"), BuildChat, "chat" }, { T("Amigos"), BuildFriends, "friends" },
-			{ T("Bolsas"), BuildBags, "bags" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" } } },
+			{ T("Bolsas"), BuildBags, "bags" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" }, { T("Leilões"), BuildAuction, "auction" } } },
 	}) do
 		Text(panel, "GameFontNormalSmall", 14, y - 8, section[1]):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
 		y = y - 24

@@ -30,6 +30,7 @@ M.list = {
 	{ "addonlist", "Lista de addons organizada", "Ligados em cima, sem categorias" },
 	{ "wardrobe", "Conjuntos de transmog", "Botão em Coleções e no transmog" },
 	{ "bugs", "Erros de addons", "Coletor e janela de erros" },
+	{ "auction", "Casa de leilões", "Listas, venda e preços no tooltip" },
 }
 
 -- Pacotes copiados: são addons à parte, ligados e desligados pela lista do jogo.

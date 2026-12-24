@@ -2,7 +2,7 @@
 ## Title: MVSM UI
 ## Notes: Avisos por voz, healer fora de alcance, painel de alts e frames de arena. /mvsm
 ## Author: Mauri
-## Version: 1.1.0
+## Version: 1.2.0
 ## IconTexture: Interface\AddOns\MVSM-UI\Logo
 ## SavedVariables: MVSMPVPDB
 
@@ -36,6 +36,7 @@ Media.lua
 CombatText.lua
 AddonList.lua
 Wardrobe.lua
+Auction.lua
 Minimap.lua
 Options.lua
 Install.lua
