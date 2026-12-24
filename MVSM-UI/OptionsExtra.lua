@@ -76,8 +76,12 @@ local function BuildParty(page)
 	Choice(page, 170, -50, 200, { { "game", T("Como o jogo põe") }, { "top", T("Em cima") }, { "middle", T("No meio") }, { "bottom", T("Embaixo") } },
 		"partyPlace", function() ns.modules.party.Refresh() end)
 	Note(page, 0, -88, T("Vale para os frames em estilo de raide. A ordem dos outros (grupo, função ou nome) é do Modo de Edição."))
-	Toggle(page, "lfg", 0, -140, T("Filtro de grupos"), T("Painel ao lado da busca de grupos"))
-	Note(page, 0, -184, T("Os filtros ficam na própria tela de grupos: rating do líder, vaga para você, healer, tank e classe."))
+end
+
+local function BuildLfg(page)
+	local T = ns.T
+	Module(page, "lfg", T("Filtro de grupos"), T("Painel ao lado da busca de grupos"))
+	Note(page, 0, -50, T("Os filtros ficam na própria tela de grupos: rating do líder, vaga para você, healer, tank e classe."))
 end
 
 local function BuildMeter(page)
@@ -179,26 +183,34 @@ end
 local function BuildProfiles(page)
 	local T = ns.T
 	local profiles = ns.modules.profiles
-	Note(page, 0, 0, T("Um clique acerta o jogo e o MVSM UI para PvP e recarrega a interface. O que você tinha fica guardado."))
-	Button(page, T("Aplicar perfil de DPS"), 200, function() profiles.Apply("dps") end):SetPoint("TOPLEFT", 0, -44)
-	Button(page, T("Aplicar perfil de healer"), 200, function() profiles.Apply("healer") end):SetPoint("TOPLEFT", 210, -44)
-	Button(page, T("Voltar ao que era"), 200, function() profiles.Restore() end):SetPoint("TOPLEFT", 0, -76)
+	Note(page, 0, 0, T("Um clique acerta o jogo e o MVSM UI e recarrega a interface. O que você tinha fica guardado."))
+	Button(page, T("Aplicar perfil de DPS"), 170, function() profiles.Apply("dps") end):SetPoint("TOPLEFT", 0, -44)
+	Button(page, T("Aplicar perfil de healer"), 170, function() profiles.Apply("healer") end):SetPoint("TOPLEFT", 178, -44)
+	Button(page, T("Tanque (PvE)"), 170, function() profiles.Apply("tank") end):SetPoint("TOPLEFT", 356, -44)
+	Button(page, T("Voltar ao que era"), 170, function() profiles.Restore() end):SetPoint("TOPLEFT", 0, -76)
 	local state = Text(page, "GameFontNormal", 210, -82, "")
 	Section(page, 0, -118, T("O que muda no jogo"))
 	local list = Text(page, "GameFontHighlight", 0, -138, profiles.Describe())
+	list:SetWidth(520)
 	list:SetSpacing(4)
 	page.Refresh = function()
-		state:SetText(T("Perfil atual: %s"):format(ns.db.profile and ({ dps = "DPS", healer = "Healer" })[ns.db.profile] or T("nenhum")))
+		state:SetText(T("Perfil atual: %s"):format(ns.db.profile and ({ dps = "DPS", healer = "Healer", tank = T("Tanque") })[ns.db.profile] or T("nenhum")))
 	end
 end
 
---- Abas novas por grupo da lista lateral (chamado pela Options.lua ao montar a janela).
+--- Páginas deste arquivo, por nome; a Options.lua decide em que grupo cada uma entra.
 function options.Extra()
 	local T = ns.T
 	return {
-		[1] = { { T("Perfis"), BuildProfiles }, { T("Conveniências"), BuildConv, "conv" } },
-		[2] = { { T("Fila e tempo"), BuildQueue, "queue" }, { T("Talentos"), BuildTalents, "talents" }, { T("Grupo"), BuildParty, "party" } },
-		[3] = { { T("Nameplates: extras"), BuildPlatesExtra }, { T("Medidor de dano"), BuildMeter, "meter" } },
-		[4] = { { T("Janela de chat"), BuildChatBox, "chatbox" }, { T("Farm de gold"), BuildGold, "gold" } },
+		profiles = { T("Perfis"), BuildProfiles },
+		conv = { T("Conveniências"), BuildConv, "conv" },
+		queue = { T("Fila e tempo"), BuildQueue, "queue" },
+		talents = { T("Talentos"), BuildTalents, "talents" },
+		party = { T("Ordem do grupo"), BuildParty, "party" },
+		lfg = { T("Filtro de grupos"), BuildLfg, "lfg" },
+		plates = { T("Ícones"), BuildPlatesExtra },
+		meter = { T("Medidor de dano"), BuildMeter, "meter" },
+		chatbox = { T("Janela de chat"), BuildChatBox, "chatbox" },
+		gold = { T("Farm de gold"), BuildGold, "gold" },
 	}
 end

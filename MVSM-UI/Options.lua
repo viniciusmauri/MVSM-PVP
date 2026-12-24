@@ -308,8 +308,15 @@ local function BuildFrames(page)
 	local T = ns.T
 	local frames = ns.modules.frames
 	Module(page, "frames", T("Frames de arena"), T("Vida, spec, cast e trinket"), T("Testar / mover"), function() frames.Test() end)
+	-- o BGE aparece mesmo desligado: aí o botão liga o addon e recarrega
 	if SlashCmdList.BattleGroundEnemies then
 		Button(page, T("ABRIR BGE"), 130, function() SlashCmdList.BattleGroundEnemies("") end):SetPoint("TOPRIGHT", -156, -4)
+	elseif C_AddOns.DoesAddOnExist("MVSM-UI_BGE") then
+		Button(page, T("ATIVAR BGE"), 130, function()
+			if InCombatLockdown() then return end
+			C_AddOns.EnableAddOn("MVSM-UI_BGE")
+			C_UI.Reload()
+		end):SetPoint("TOPRIGHT", -156, -4)
 	end
 	Section(page, 0, -50, T("Tamanho"))
 	Text(page, "GameFontHighlight", 0, -74, T("Escala"))
@@ -975,7 +982,7 @@ local function Build()
 	accent = { c.r, c.g, c.b }
 
 	panel = CreateFrame("Frame", "MVSMPVPPanel", UIParent)
-	panel:SetSize(772, 718)
+	panel:SetSize(772, 746) -- 28 a mais: a faixa de abas não encolhe as páginas
 	panel:SetPoint("CENTER")
 	panel:SetFrameStrata("HIGH")
 	panel:SetClampedToScreen(true)
@@ -1019,78 +1026,110 @@ local function Build()
 	Button(panel, T("Aplicar (recarregar)"), 170, function() C_UI.Reload() end):SetPoint("BOTTOMLEFT", 220, 12)
 	Button(panel, T("Fechar"), 120, function() panel:Hide() end):SetPoint("BOTTOMRIGHT", -18, 12)
 
-	local tabs, pages, names, groups = {}, {}, {}, {}
-	local function Show(index)
-		for i = 1, #pages do
-			pages[i]:SetShown(i == index)
-			if tabs[i] then -- a página da interface moderna não tem item na lista
-				tabs[i].line:SetShown(i == index)
-				tabs[i].glow:SetShown(i == index)
+	-- Menu lateral curto (sem rolagem): cada linha é um grupo, e as páginas dele viram abas no topo.
+	local hubs, pages = {}, {}
+	local function Show(hub, index)
+		index = index or hub.last or 1
+		hub.last = index
+		for _, page in ipairs(pages) do page:SetShown(page == hub.pages[index]) end
+		for _, other in ipairs(hubs) do
+			local on = other == hub
+			if other.tab then
+				other.tab.line:SetShown(on)
+				other.tab.glow:SetShown(on)
+			end
+			for i, sub in ipairs(other.subs) do
+				sub:SetShown(on)
+				sub.line:SetShown(i == index)
+				sub.text:SetAlpha(i == index and 1 or 0.6)
 			end
 		end
-		heading:SetText(names[index])
-		group:SetText(groups[index])
-		if pages[index].Refresh then pages[index].Refresh() end
+		local page = hub.pages[index]
+		heading:SetText(page.title)
+		group:SetText(hub.group)
+		if page.Refresh then page.Refresh() end
 	end
 
-	-- grupo e as suas abas: nome, construtor, chave do módulo (para o losango de estado)
-	-- a lista é maior que a janela: rola com a roda do mouse
-	local menu = ns.Flat(CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate"), "scroll")
-	menu:SetPoint("TOPLEFT", 0, -66)
-	menu:SetPoint("BOTTOMLEFT", 0, 8)
-	menu:SetWidth(186)
-	local list = CreateFrame("Frame", nil, menu)
-	list:SetSize(186, 1)
-	menu:SetScrollChild(list)
-	local y = 0
+	local function Page(entry)
+		local page = CreateFrame("Frame", nil, panel)
+		page:SetPoint("TOPLEFT", 220, -124)
+		page:SetPoint("BOTTOMRIGHT", -18, 56)
+		page.title, page.key = entry[1], entry[3]
+		entry[2](page)
+		pages[#pages + 1] = page
+		return page
+	end
+
+	--- Aba no topo da página, com o losango de estado do módulo.
+	local function Sub(hub, i, entry, width)
+		local sub = CreateFrame("Button", nil, panel)
+		sub:SetSize(width - 2, 22)
+		sub:SetPoint("TOPLEFT", 220 + (i - 1) * width, -88)
+		Fill(sub, "HIGHLIGHT", 1, 1, 1, 0.07):SetAllPoints()
+		sub.line = Fill(sub, "ARTWORK", accent[1], accent[2], accent[3])
+		sub.line:SetPoint("BOTTOMLEFT")
+		sub.line:SetPoint("BOTTOMRIGHT")
+		sub.line:SetHeight(2)
+		sub.text = sub:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		sub.text:SetPoint("LEFT", 4, 0)
+		sub.text:SetPoint("RIGHT", -12, 0)
+		sub.text:SetWordWrap(false)
+		sub.text:SetText(entry[1])
+		sub:SetScript("OnClick", function()
+			Show(hub, i)
+			-- só no clique; em combate o jogo não deixa abrir essas telas
+			if SCREENS[entry[3]] and not InCombatLockdown() then SCREENS[entry[3]]() end
+		end)
+		if entry[3] then
+			dots[entry[3]] = Mark(sub, 5)
+			dots[entry[3]]:SetPoint("RIGHT", -3, 0)
+			PaintDot(entry[3])
+		end
+		return sub
+	end
+
 	local extra = M.Extra()
-	for number, section in ipairs({
-		{ T("Geral"), { { T("Geral"), BuildGeneral }, { T("Identidade visual"), BuildStyle, "style" }, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Combat log"), BuildLog, "log" }, { T("Erros"), BuildBugs, "bugs" } } },
-		{ T("Arena"), { { T("Voz"), BuildVoice, "voice" }, { T("Healer"), BuildHealer, "healer" }, { T("Frames"), BuildFrames, "frames" }, { T("Retratos do jogo"), BuildGameFrames, "gameframes" },
-			{ T("Debuffs"), BuildDebuffs, "debuffs" }, { T("DR da arena"), BuildDR, "dr" }, { T("Tab"), BuildTab, "tab" },
-			{ T("Estatísticas"), BuildStats } } },
-		{ T("Interface"), { { T("Barras de ação"), BuildBars, "bars" }, { T("Nameplates"), BuildPlates, "plates" },
-			{ T("Cooldowns"), BuildPulse, "pulse" }, { T("Texto de combate"), BuildCombatText, "combattext" }, { T("Waypoints"), BuildWay, "way" }, { T("Personagem"), BuildCharacter, "character" }, { T("Barra de info"), BuildInfoBar, "infobar" } } },
-		{ T("Social e itens"), { { T("Mensagens"), BuildChat, "chat" }, { T("Amigos"), BuildFriends, "friends" },
-			{ T("Bolsas"), BuildBags, "bags" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" }, { T("Leilões"), BuildAuction, "auction" } } },
+	local y = -72
+	for _, section in ipairs({
+		{ T("Geral"), {
+			{ T("Addon"), { { T("Geral"), BuildGeneral }, extra.profiles, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Erros"), BuildBugs, "bugs" } } } } },
+		{ "PvP", {
+			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, { T("Voz"), BuildVoice, "voice" } } },
+			{ T("Partida"), { extra.queue, extra.talents, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats } } } } },
+		{ T("Na tela"), {
+			{ T("Interface"), { { T("Visual"), BuildStyle, "style" }, { T("Retratos"), BuildGameFrames, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
+			{ T("Aliados"), { extra.party, { T("Healer"), BuildHealer, "healer" } } },
+			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates } },
+			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" } } },
+			{ T("Mapa"), { { T("Waypoints"), BuildWay, "way" }, extra.gold } } } },
+		{ T("Social e itens"), {
+			{ T("Conversa e grupos"), { extra.chatbox, { T("Mensagens"), BuildChat, "chat" }, { T("Amigos"), BuildFriends, "friends" }, extra.lfg } },
+			{ T("Itens"), { { T("Bolsas"), BuildBags, "bags" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" }, { T("Leilões"), BuildAuction, "auction" }, extra.conv } } } },
 	}) do
-		for _, tab in ipairs(extra[number] or {}) do table.insert(section[2], tab) end
-		Text(list, "GameFontNormalSmall", 14, y - 8, section[1]):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
-		y = y - 24
-		for _, tab in ipairs(section[2]) do
-			local i = #tabs + 1
-			tabs[i] = Tab(list, tab[1], y, function()
-				Show(i)
-				-- só no clique da lista; em combate o jogo não deixa abrir essas telas
-				if SCREENS[tab[3]] and not InCombatLockdown() then SCREENS[tab[3]]() end
-			end)
-			names[i], groups[i] = tab[1], section[1]
-			y = y - 22
-			if tab[3] then
-				dots[tab[3]] = Mark(tabs[i], 6)
-				dots[tab[3]]:SetPoint("RIGHT", -12, 0)
-				PaintDot(tab[3])
+		Text(panel, "GameFontNormalSmall", 14, y - 8, section[1]):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
+		y = y - 26
+		for _, entry in ipairs(section[2]) do
+			local hub = { group = section[1], pages = {}, subs = {} }
+			hubs[#hubs + 1] = hub
+			hub.tab = Tab(panel, entry[1], y, function() Show(hub) end)
+			y = y - 24
+			local width = math.floor(532 / #entry[2])
+			for i, page in ipairs(entry[2]) do
+				hub.pages[i] = Page(page)
+				hub.subs[i] = Sub(hub, i, page, width)
 			end
-			pages[i] = CreateFrame("Frame", nil, panel)
-			pages[i]:SetPoint("TOPLEFT", 220, -96)
-			pages[i]:SetPoint("BOTTOMRIGHT", -18, 56)
-			pages[i].key = tab[3]
-			tab[2](pages[i])
 		end
 	end
-	list:SetHeight(-y + 8)
-	local modern = #pages + 1
-	pages[modern] = CreateFrame("Frame", nil, panel)
-	pages[modern]:SetPoint("TOPLEFT", 220, -96)
-	pages[modern]:SetPoint("BOTTOMRIGHT", -18, 56)
-	pages[modern].key = "modern"
-	names[modern], groups[modern] = T("Interface moderna"), T("Geral")
-	BuildModern(pages[modern])
+	-- a interface moderna abre pelo botão do topo, fora do menu lateral
+	local modern = { group = T("Geral"), pages = { Page({ T("Interface moderna"), BuildModern, "modern" }) }, subs = {} }
+	hubs[#hubs + 1] = modern
 	Button(panel, T("Interface moderna"), 140, function() Show(modern) end):SetPoint("TOPRIGHT", -148, -10)
-	panel.ShowFirst = function() Show(1) end
+	panel.ShowFirst = function() Show(hubs[1], 1) end
 	panel.ShowKey = function(key)
-		for i = 1, #pages do
-			if pages[i].key == key then Show(i) end
+		for _, hub in ipairs(hubs) do
+			for i, page in ipairs(hub.pages) do
+				if page.key == key then Show(hub, i) end
+			end
 		end
 	end
 	table.insert(UISpecialFrames, "MVSMPVPPanel") -- fecha com Esc

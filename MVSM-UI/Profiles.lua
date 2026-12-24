@@ -1,4 +1,4 @@
--- Perfis de um clique: ajustes de PvP do jogo e do addon para DPS ou healer, com volta ao que era.
+-- Perfis de um clique: ajustes do jogo e do addon para DPS ou healer (PvP) e tanque (PvE), com volta ao que era.
 local _, ns = ...
 
 local M = {}
@@ -24,35 +24,56 @@ M.GAME = {
 	{ "nameplateShowEnemyTotems", 1, "Totens inimigos à vista" },
 	{ "nameplateShowClassColor", 1, "Cor de classe nos inimigos" },
 }
+-- ajustes do jogo só do tanque: o que o próprio jogo já tem para masmorra, raide e Delve
+M.TANK = {
+	{ "encounterTimelineEnabled", 1, "Linha do tempo do chefe" },
+	{ "encounterWarningsEnabled", 1, "Avisos de chefe" },
+	{ "externalDefensivesEnabled", 1, "Defensivos recebidos dos aliados" },
+	{ "cooldownViewerEnabled", 1, "Gerenciador de recargas do jogo" },
+}
+-- cor e brilho de ameaça nas placas (é um campo de bits, um por efeito)
+local THREAT = "nameplateThreatDisplay"
 -- ajustes do addon por perfil
 M.OWN = {
 	dps = { partyPlace = "bottom", drPlates = true, drTarget = true, drSelf = false, plateClassIcon = true,
 		plateTotems = true, plateMinor = 50, platePointer = false, healer = true, tabAlways = false },
 	healer = { partyPlace = "top", drPlates = true, drTarget = false, drSelf = true, plateClassIcon = true,
 		plateTotems = true, plateMinor = 50, platePointer = true, tabAlways = false },
+	tank = { partyPlace = "game", plateTotems = false, plateMinor = 100, platePointer = false, tabAlways = false },
 }
 
 --- Aplica um perfil e guarda o estado anterior (só o de antes do primeiro).
 function M.Apply(name)
 	if InCombatLockdown() then return ns.Print(ns.T("saia do combate para aplicar o perfil.")) end
 	local db = ns.db
-	local first = not db.profileBackup
 	local backup = db.profileBackup or { game = {}, own = {} }
-	for _, entry in ipairs(M.GAME) do
-		local cvar, value = entry[1], entry[2]
+	--- Guarda o valor de antes, só na primeira vez que um perfil mexe nele.
+	local function Keep(cvar)
 		local old = C_CVar.GetCVar(cvar)
-		if old ~= nil then
-			if first then backup.game[cvar] = old end
-			if type(value) == "function" then value = value() end
-			C_CVar.SetCVar(cvar, tostring(value))
+		if old ~= nil and backup.game[cvar] == nil then backup.game[cvar] = old end
+		return old ~= nil
+	end
+	local function Set(list)
+		for _, entry in ipairs(list) do
+			local cvar, value = entry[1], entry[2]
+			if Keep(cvar) then
+				if type(value) == "function" then value = value() end
+				C_CVar.SetCVar(cvar, tostring(value))
+			end
 		end
 	end
-	if first then
-		for _, own in pairs(M.OWN) do
-			for key in pairs(own) do backup.own[key] = db[key] end
+	Set(M.GAME)
+	if name == "tank" then
+		Set(M.TANK)
+		if Keep(THREAT) then
+			C_CVar.SetCVarBitfield(THREAT, Enum.NamePlateThreatDisplay.Flash, true)
+			C_CVar.SetCVarBitfield(THREAT, Enum.NamePlateThreatDisplay.HealthBarColor, true)
 		end
 	end
-	for key, value in pairs(M.OWN[name]) do db[key] = value end
+	for key, value in pairs(M.OWN[name]) do
+		if backup.own[key] == nil then backup.own[key] = db[key] end
+		db[key] = value
+	end
 	db.profileBackup, db.profile = backup, name
 	C_UI.Reload()
 end
@@ -71,5 +92,8 @@ end
 function M.Describe()
 	local lines = {}
 	for i, entry in ipairs(M.GAME) do lines[i] = "- " .. ns.T(entry[3]) end
+	local tank = {}
+	for i, entry in ipairs(M.TANK) do tank[i] = ns.T(entry[3]) end
+	lines[#lines + 1] = "\n" .. ns.T("Só no tanque: %s"):format(table.concat(tank, ", ") .. ", " .. ns.T("ameaça nas placas"))
 	return table.concat(lines, "\n")
 end

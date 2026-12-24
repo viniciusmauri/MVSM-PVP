@@ -36,7 +36,7 @@ Autor: Mauri. Versão: 1.2.0.
 - Medidor de dano: o do próprio jogo, com a textura, a fonte e o fundo do addon.
 - Janela de chat: links clicáveis, copiar a conversa, esconder botões, histórico de 1000 linhas, horário e tamanho da letra.
 - Nameplates, extras: ícone nos totens importantes, ícone de classe, seta nos aliados, cast colorido, cor do foco, lacaios apagados e os ajustes de auras, cast, estilo e tamanho do jogo. Totem e lacaio dependem do que o jogo revela em cada lugar.
-- Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), pontos de plantas e minérios no mapa e rota da zona. Preços do Auctionator ou do TSM, se ligados; sem eles, do último preço visto na aba Leilões ou do vendedor.
+- Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), pontos de plantas e minérios no mapa e rota da zona. Preços de um addon de leilões, se houver um ligado; sem eles, do último preço visto na aba Leilões ou do vendedor.
 - Perfis de um clique para DPS e healer: acertam o jogo e o addon para PvP e guardam o que você tinha para voltar.
 - Mensagens: guarda até 30 conversas de sussurro (personagem e Battle.net) e responde pela janela. Textos que o jogo esconde dentro de instâncias não são guardados. Desliga sozinho com outro addon de mesma função ativo.
 - Amigos: lista por grupos, usando a anotação "texto#Grupo", com sussurrar, convidar e editar grupos. Desliga sozinho com outro addon de mesma função ativo.
