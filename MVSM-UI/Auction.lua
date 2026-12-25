@@ -11,13 +11,13 @@ local LISTS, TERMS, HISTORY = 20, 60, 8
 local DURATIONS = { "12 h", "24 h", "48 h" }
 local RED = "|cffe05545%s|r"
 -- primeira linha e quantidade de linhas de cada aba
-local LAYOUT = { { -176, 15 }, { -182, 15 }, { -122, 18 } }
+local LAYOUT = { { -204, 14 }, { -182, 15 }, { -122, 18 }, { -146, 17 } }
 local QUALITY = { [0] = "Qualquer raridade", "Incomum ou melhor", "Raro ou melhor", "Épico ou melhor" }
 local QUALITIES = { "UncommonQuality", "RareQuality", "EpicQuality", "LegendaryQuality", "ArtifactQuality" }
 local LIVE = { "AUCTION_HOUSE_BROWSE_RESULTS_UPDATED", "AUCTION_HOUSE_BROWSE_RESULTS_ADDED", "AUCTION_HOUSE_BROWSE_FAILURE",
 	"COMMODITY_SEARCH_RESULTS_UPDATED", "ITEM_SEARCH_RESULTS_UPDATED", "OWNED_AUCTIONS_UPDATED",
 	"AUCTION_HOUSE_THROTTLED_SYSTEM_READY", "ITEM_KEY_ITEM_INFO_RECEIVED", "AUCTION_HOUSE_AUCTION_CREATED", "AUCTION_CANCELED",
-	"BAG_UPDATE_DELAYED" }
+	"BAG_UPDATE_DELAYED", "AUCTION_HOUSE_SHOW_ERROR", "AUCTION_HOUSE_POST_ERROR" }
 
 local events = CreateFrame("Frame")
 local panel, rows, list, offset, visible, mode, sell, isOpen
@@ -25,7 +25,9 @@ local searched -- a busca na tela: { term, waiting, found }
 local sweep -- "Buscar tudo": { terms, index, waiting, hits }
 local check -- conferência dos meus leilões: { keys, index, waiting }
 local live, cancelled = {}, {} -- por ID de leilão: preço de quem está mais barato; cancelamento já pedido
-local quality = 0
+local quality, category = 0, nil
+local viewing -- o histórico de um item está na lista
+local sent -- o que foi postado e ainda não foi confirmado pela casa: { chave, preço }
 local SORTS, ITEMS
 
 --- Preço de venda: 1 prata abaixo do menor; se o menor já é seu, o mesmo. Sempre em pratas inteiras.
@@ -106,6 +108,7 @@ end
 --- A busca como texto: nome e filtros.
 local function Describe(term)
 	local text = term.text
+	if term.cat then text = (text ~= "" and text .. ", " or "") .. term.cat.name end
 	if term.level then text = text .. ns.T(", nível %d+"):format(term.level) end
 	if (term.quality or 0) > 0 then text = text .. ", " .. ns.T(QUALITY[term.quality]) end
 	return text
@@ -118,13 +121,15 @@ local function Restore(term)
 	panel.level:SetText(term.level and tostring(term.level) or "")
 	quality = term.quality or 0
 	panel.quality:SetText(ns.T(QUALITY[quality]))
+	category = term.cat
+	panel.category:SetText(category and category.name or ns.T("Todas as categorias"))
 end
 
---- Lê os campos; nil sem nome.
+--- Lê os campos; nil sem nome nem categoria.
 local function Read()
 	local text = strtrim(panel.search:GetText() or "")
-	if text == "" then return end
-	return { text = text, max = M.Parse(panel.max:GetText()), level = tonumber(panel.level:GetText()), quality = quality > 0 and quality or nil }
+	if text == "" and not category then return end
+	return { text = text, cat = category, max = M.Parse(panel.max:GetText()), level = tonumber(panel.level:GetText()), quality = quality > 0 and quality or nil }
 end
 
 --- Monta a consulta do jogo. Nome entre aspas procura o nome exato.
@@ -135,11 +140,48 @@ function M.Build(term)
 	if (term.quality or 0) > 0 then
 		for i = term.quality, #QUALITIES do filters[#filters + 1] = Enum.AuctionHouseFilter[QUALITIES[i]] end
 	end
-	return { searchString = exact or term.text, minLevel = term.level, sorts = SORTS, filters = filters, itemClassFilters = {} }
+	if term.cat and term.cat.implicit then filters[#filters + 1] = term.cat.implicit end
+	return { searchString = exact or term.text, minLevel = term.level, sorts = SORTS, filters = filters,
+		itemClassFilters = term.cat and term.cat.filters or {} }
+end
+
+--- Põe as categorias da casa no menu, com as subcategorias dentro de cada uma.
+local function Categories(root, list, path, pick)
+	for _, entry in ipairs(list) do
+		if not entry:HasFlag("WOW_TOKEN_FLAG") then
+			local name = path and path .. " > " .. entry.name or entry.name
+			local item = root:CreateButton(entry.name, function()
+				-- cópia: o que é do jogo não vai para o arquivo salvo nem é mudado aqui
+				local filters = {}
+				for i, filter in ipairs(entry.filters or {}) do
+					filters[i] = { classID = filter.classID, subClassID = filter.subClassID, inventoryType = filter.inventoryType }
+				end
+				pick({ name = name, filters = filters, implicit = entry.implicitFilter })
+				return MenuResponse and MenuResponse.CloseAll
+			end)
+			if entry.subCategories then
+				if #entry.subCategories > 18 then item:SetScrollMode(400) end
+				Categories(item, entry.subCategories, name, pick)
+			end
+		end
+	end
+end
+
+--- Menu de categorias: as mesmas da tela do jogo, que só existem depois de ela abrir.
+local function PickCategory(button)
+	if not AuctionCategories then return ns.Print(ns.T("abra a casa de leilões para ver as categorias.")) end
+	MenuUtil.CreateContextMenu(button, function(_, root)
+		local function Pick(value)
+			category = value
+			button:SetText(value and value.name or ns.T("Todas as categorias"))
+		end
+		root:CreateButton(ns.T("Todas as categorias"), function() Pick() end)
+		Categories(root, AuctionCategories, nil, Pick)
+	end)
 end
 
 local function Idle()
-	searched, sweep = nil, nil
+	searched, sweep, viewing = nil, nil, nil
 	P.Drop("browse")
 end
 
@@ -177,9 +219,44 @@ local function ShowSaved()
 	Fill(entries)
 end
 
+--- Histórico de um item na lista: preço por dia, o comum e o que você já postou. back refaz a lista de antes.
+function M.History(itemKey, name, back)
+	local key, entries = P.Key(itemKey), {}
+	local first = offset
+	viewing = true
+	entries[1] = { text = "< " .. ns.T("Voltar"), click = function()
+		viewing = nil
+		offset = first
+		back()
+	end }
+	entries[2] = { text = name, head = true }
+	local common, days = P.Common(key)
+	if common then entries[3] = { text = ns.T("Preço comum em %d dias"):format(days), note = Money(common) } end
+	local function Add(points, compare)
+		for _, point in ipairs(points) do
+			local note = Money(point[2])
+			if compare then note = ("%+d%%   "):format((point[2] / compare - 1) * 100 + 0.5) .. note end
+			entries[#entries + 1] = { text = date("%d/%m", point[1] * 86400 + 43200), note = note }
+		end
+	end
+	local seen, posts = P.History(key), P.Posts(key)
+	entries[#entries + 1] = { text = #seen > 0 and ns.T("Menor preço de cada dia") or ns.T("Nenhum preço guardado ainda."), head = true }
+	Add(seen, common)
+	if #posts > 0 then
+		entries[#entries + 1] = { text = ns.T("Você postou"), head = true }
+		Add(posts)
+	end
+	offset = 0
+	Fill(entries)
+end
+
 --- Linha de um resultado: clicar abre a compra na tela do jogo, com a confirmação dela.
 local function Result(result)
-	return { key = result.itemKey, note = result.totalQuantity .. "x  " .. Money(result.minPrice), click = function()
+	return { key = result.itemKey, note = result.totalQuantity .. "x  " .. Money(result.minPrice), click = function(button)
+		if button == "RightButton" then
+			local before = list
+			return M.History(result.itemKey, Name(result.itemKey), function() Fill(before) end)
+		end
 		if AuctionHouseFrame and AuctionHouseFrame:IsShown() and C_AuctionHouse.GetItemKeyInfo(result.itemKey) then
 			AuctionHouseFrame:SelectBrowseResult(result)
 		end
@@ -192,6 +269,7 @@ local function Fits(result, term)
 end
 
 local function ShowResults()
+	if viewing then return end
 	local entries, hidden = {}, 0
 	for _, result in ipairs(searched.found) do
 		if Fits(result, searched.term) then
@@ -200,7 +278,8 @@ local function ShowResults()
 			hidden = hidden + 1
 		end
 	end
-	panel.status:SetText(hidden > 0 and ns.T("%d acima do seu preço"):format(hidden) or "")
+	panel.status:SetText(hidden > 0 and ns.T("%d acima do seu preço"):format(hidden)
+		or #entries > 0 and ns.T("Clique direito num item: histórico de preço") or "")
 	Fill(entries, ns.T("Nada encontrado."))
 end
 
@@ -304,7 +383,7 @@ local function Browsed(added)
 end
 
 --- Itens das bolsas que a casa de leilões aceita; os empilháveis do mesmo item somam numa linha.
-local function ShowBags()
+function M.Bags()
 	local entries, seen = {}, {}
 	for bag = 0, 5 do
 		for slot = 1, C_Container.GetContainerNumSlots(bag) do
@@ -316,16 +395,26 @@ local function ShowBags()
 				if entry then
 					entry.count = entry.count + info.stackCount
 				else
-					entry = { text = info.hyperlink, count = info.stackCount, id = info.itemID }
-					entry.click = function() M.Pick(location, entry, commodity) end
+					entry = { text = info.hyperlink, count = info.stackCount, id = info.itemID, location = location,
+						commodity = commodity, key = C_AuctionHouse.GetItemKeyFromItem(location) }
 					if commodity then seen[info.itemID] = entry end
 					entries[#entries + 1] = entry
 				end
 			end
 		end
 	end
+	return entries
+end
+
+local function ShowBags()
+	if viewing then return end
+	local entries = M.Bags()
 	for _, entry in ipairs(entries) do
-		local price = P.Seen(entry.id)
+		entry.click = function(button)
+			if button == "RightButton" then return M.History(entry.key, entry.text, ShowBags) end
+			M.Pick(entry.location, entry, entry.commodity)
+		end
+		local price = P.Seen(P.Key(entry.key))
 		entry.note = (entry.count > 1 and entry.count .. "x  " or "") .. (price and Money(price) or "")
 	end
 	Fill(entries, ns.T("Nada nas bolsas que dê para leiloar."))
@@ -353,6 +442,12 @@ local function Total()
 	panel.total:SetText(text)
 end
 
+--- Último preço guardado deste item, se for recente. Equipamento usa o do mesmo nível.
+function M.Before(key)
+	local before, days = P.Seen(P.Key(key))
+	return before and days <= 14 and before or nil
+end
+
 --- Escolhe um item das bolsas e pergunta o preço atual à casa.
 function M.Pick(location, entry, commodity)
 	if not isOpen then return end
@@ -360,9 +455,8 @@ function M.Pick(location, entry, commodity)
 	local mine = { location = location, itemID = key.itemID, key = key, commodity = commodity }
 	sell = mine
 	mine.vendor = select(11, C_Item.GetItemInfo(entry.text)) or 0
-	-- o preço guardado é por item; em equipamento, o nível muda tudo e ele não serve de base
-	local before, days = P.Seen(key.itemID)
-	if before and days <= 14 and (key.itemLevel or 0) == 0 then mine.before = before end
+	mine.before = M.Before(key)
+	panel.history:SetEnabled(true)
 	mine.text = ns.T("Procurando...")
 	panel.item:SetText(entry.text)
 	panel.price:SetText("")
@@ -405,7 +499,7 @@ local function Priced(commodity, id)
 		if not lowest or price < lowest or price == lowest and own then lowest, mine = price, own end
 	end)
 	sell.priced, sell.lowest = true, lowest -- não apaga depois o preço que você digitar
-	if commodity then P.Put(sell.key, lowest) end
+	P.Put(sell.key, lowest)
 	sell.text = lowest and ns.T("Menor preço: %s"):format(Money(lowest)) or ns.T("Ninguém vendendo: escolha o preço.")
 	panel.lowest:SetText(sell.text)
 	-- sem ninguém vendendo, vale o último preço guardado
@@ -421,6 +515,19 @@ function M.Risk(price, vendor, lowest, before)
 	if before and price < before / 2 then return ns.T("Menos da metade do último preço visto: %s."):format(Money(before)) end
 end
 
+--- Envia uma postagem; precisa de um clique seu. confirm: a segunda etapa, quando o jogo pede. Devolve se ele pediu.
+function M.Send(item, quantity, price, confirm)
+	local house, days = C_AuctionHouse, ns.db.auctionDuration
+	local needs
+	if item.commodity then
+		needs = (confirm and house.ConfirmPostCommodity or house.PostCommodity)(item.location, days, quantity, price)
+	else
+		needs = (confirm and house.ConfirmPostItem or house.PostItem)(item.location, days, quantity, nil, price)
+	end
+	sent = not needs and { P.Key(item.key), price } or nil
+	return needs
+end
+
 --- Posta o item escolhido. Preço estranho ou pedido do jogo: o segundo clique confirma.
 function M.Post()
 	if not (sell and isOpen) then return end
@@ -431,11 +538,7 @@ function M.Post()
 	if not price or not quantity or quantity < 1 or quantity % 1 ~= 0 then return ns.Print(ns.T("preencha preço e quantidade.")) end
 	local args = sell.confirm
 	if args then
-		if sell.commodity then
-			C_AuctionHouse.ConfirmPostCommodity(args[1], args[2], args[3], args[4])
-		else
-			C_AuctionHouse.ConfirmPostItem(args[1], args[2], args[3], nil, args[4])
-		end
+		M.Send(sell, args[1], args[2], true)
 		sell.confirm = nil
 		panel.post:SetText(ns.T("Postar"))
 		return
@@ -447,15 +550,8 @@ function M.Post()
 		panel.post:SetText(ns.T("Postar assim"))
 		return
 	end
-	args = { sell.location, ns.db.auctionDuration, quantity, price }
-	local needs
-	if sell.commodity then
-		needs = C_AuctionHouse.PostCommodity(args[1], args[2], args[3], args[4])
-	else
-		needs = C_AuctionHouse.PostItem(args[1], args[2], args[3], nil, args[4])
-	end
-	if needs then
-		sell.confirm = args
+	if M.Send(sell, quantity, price) then
+		sell.confirm = { quantity, price }
 		panel.post:SetText(ns.T("Confirmar"))
 	end
 end
@@ -490,9 +586,9 @@ local function ShowOwned()
 		local note = Money(price)
 		if below then
 			note = RED:format(ns.T("superado")) .. " " .. Money(below) .. " / " .. note
-		elseif below == nil and price and (auction.itemKey.itemLevel or 0) == 0 then
+		elseif below == nil and price then
 			-- ainda não conferido: pista pelo preço guardado
-			local seen = P.Seen(auction.itemKey.itemID)
+			local seen = P.Seen(P.Key(auction.itemKey))
 			if seen and seen < price then note = ns.T("superado?") .. " " .. note end
 		end
 		local entry = { text = (auction.itemLink or Name(auction.itemKey)) .. (auction.quantity > 1 and " x" .. auction.quantity or ""), note = note }
@@ -618,7 +714,7 @@ function M.Scan()
 	P.Start()
 end
 
---- Troca de aba: 1 comprar, 2 vender, 3 meus leilões.
+--- Troca de aba: 1 comprar, 2 vender, 3 meus leilões, 4 vender em lote.
 function M.Show(tab)
 	mode, offset, sell, visible = tab, 0, nil, LAYOUT[tab][2]
 	Idle()
@@ -634,7 +730,10 @@ function M.Show(tab)
 		panel.item:SetText(ns.T("Clique num item abaixo."))
 		panel.lowest:SetText("")
 		panel.total:SetText("")
+		panel.history:SetEnabled(false)
 		ShowBags()
+	elseif tab == 4 then
+		ns.modules.auctionbatch.Show()
 	else
 		ShowOwned()
 		if isOpen then QueryOwned() end
@@ -673,7 +772,7 @@ function M.Save(term)
 	if not term then return end
 	local terms = M.List().terms
 	for i, saved in ipairs(terms) do
-		if saved.text == term.text then
+		if saved.text == term.text and (saved.cat and saved.cat.name) == (term.cat and term.cat.name) then
 			terms[i] = term
 			return ShowSaved()
 		end
@@ -725,14 +824,16 @@ local function CreateBuy()
 		self:SetText(T(QUALITY[quality]))
 	end)
 
+	panel.category = Button(panel, T("Todas as categorias"), 306, "TOPLEFT", 12, -122, PickCategory)
+
 	local function Turn(step)
 		return function()
 			ns.db.auctionListIndex = (ns.db.auctionListIndex - 1 + step) % #ns.db.auctionLists + 1
 			ShowSaved()
 		end
 	end
-	local back = Button(panel, "<", 22, "TOPLEFT", 12, -122, Turn(-1))
-	panel.name = Input(panel, 104, 42, -122)
+	local back = Button(panel, "<", 22, "TOPLEFT", 12, -150, Turn(-1))
+	panel.name = Input(panel, 104, 42, -150)
 	panel.name:SetMaxLetters(30)
 	panel.name:SetScript("OnEnterPressed", function(box)
 		local name = strtrim(box:GetText() or "")
@@ -740,8 +841,8 @@ local function CreateBuy()
 		box:SetText(M.List().name)
 		box:ClearFocus()
 	end)
-	local forward = Button(panel, ">", 22, "TOPLEFT", 150, -122, Turn(1))
-	local add = Button(panel, "+", 22, "TOPLEFT", 176, -122, function()
+	local forward = Button(panel, ">", 22, "TOPLEFT", 150, -150, Turn(1))
+	local add = Button(panel, "+", 22, "TOPLEFT", 176, -150, function()
 		if M.AddList() then
 			ShowSaved()
 			panel.name:SetFocus()
@@ -750,7 +851,7 @@ local function CreateBuy()
 	end)
 	-- apagar uma lista com itens pede o segundo clique
 	local armed
-	local remove = Button(panel, "x", 22, "TOPLEFT", 200, -122, function()
+	local remove = Button(panel, "x", 22, "TOPLEFT", 200, -150, function()
 		local current = M.List()
 		if #current.terms > 0 and armed ~= current then
 			armed = current
@@ -760,9 +861,9 @@ local function CreateBuy()
 		table.remove(ns.db.auctionLists, ns.db.auctionListIndex)
 		ShowSaved()
 	end)
-	local all = Button(panel, T("Buscar tudo"), 92, "TOPLEFT", 226, -122, M.Sweep)
-	panel.status = Label(panel, "GameFontDisableSmall", 14, -154)
-	return { panel.search, find, save, upTo, panel.max, from, panel.level, panel.quality, back, panel.name, forward, add, remove, all, panel.status }
+	local all = Button(panel, T("Buscar tudo"), 92, "TOPLEFT", 226, -150, M.Sweep)
+	panel.status = Label(panel, "GameFontDisableSmall", 14, -182)
+	return { panel.search, find, save, upTo, panel.max, from, panel.level, panel.quality, panel.category, back, panel.name, forward, add, remove, all, panel.status }
 end
 
 local function CreateSell()
@@ -781,9 +882,13 @@ local function CreateSell()
 		duration:SetText(DURATIONS[ns.db.auctionDuration])
 		Total()
 	end)
+	duration:SetScript("OnShow", function(self) self:SetText(DURATIONS[ns.db.auctionDuration]) end) -- a aba Lote também muda
+	panel.history = Button(panel, T("Histórico"), 90, "TOPLEFT", 78, -130, function()
+		if sell then M.History(sell.key, panel.item:GetText(), ShowBags) end
+	end)
 	panel.post = Button(panel, T("Postar"), 110, "TOPRIGHT", -12, -130, M.Post)
 	panel.total = Label(panel, "GameFontHighlightSmall", 12, -160)
-	return { panel.item, panel.lowest, priceName, panel.price, countName, panel.quantity, duration, panel.total, panel.post }
+	return { panel.item, panel.lowest, priceName, panel.price, countName, panel.quantity, duration, panel.history, panel.total, panel.post }
 end
 
 local function CreateOwned()
@@ -808,10 +913,10 @@ local function Create()
 	ns.Font(title, 16)
 
 	panel.tabs = {}
-	for i, label in ipairs({ T("Comprar"), T("Vender"), T("Meus") }) do
-		panel.tabs[i] = Button(panel, label, 100, "TOPLEFT", 12 + (i - 1) * 103, -36, function() M.Show(i) end)
+	for place, tab in ipairs({ { 1, T("Comprar") }, { 2, T("Vender") }, { 4, T("Lote") }, { 3, T("Meus") } }) do
+		panel.tabs[tab[1]] = Button(panel, tab[2], 75, "TOPLEFT", 12 + (place - 1) * 77, -36, function() M.Show(tab[1]) end)
 	end
-	panel.parts = { CreateBuy(), CreateSell(), CreateOwned() }
+	panel.parts = { CreateBuy(), CreateSell(), CreateOwned(), ns.modules.auctionbatch.Create(panel, Button, Label) }
 
 	panel.scan = Button(panel, T("Busca completa"), 110, "BOTTOMRIGHT", -12, 12, M.Scan)
 	panel.scanned = panel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
@@ -887,7 +992,8 @@ local function Opened()
 end
 
 local function Closed()
-	isOpen, sell, check = false, nil, nil
+	isOpen, sell, check, sent = false, nil, nil, nil
+	ns.modules.auctionbatch.Stop()
 	Idle()
 	P.Stop()
 	P.Drop()
@@ -914,11 +1020,19 @@ local function OnEvent(_, event, arg1)
 	if event == "COMMODITY_SEARCH_RESULTS_UPDATED" or event == "ITEM_SEARCH_RESULTS_UPDATED" then
 		local commodity = event == "COMMODITY_SEARCH_RESULTS_UPDATED"
 		Checked(commodity, arg1)
+		ns.modules.auctionbatch.Answer(commodity, arg1)
 		return Priced(commodity, arg1)
 	end
+	if event == "AUCTION_HOUSE_AUCTION_CREATED" and sent then
+		P.Posted(sent[1], sent[2])
+		sent = nil
+	elseif event == "AUCTION_HOUSE_SHOW_ERROR" or event == "AUCTION_HOUSE_POST_ERROR" then
+		sent = nil
+	end
+	ns.modules.auctionbatch.OnEvent(event)
 	if not panel:IsShown() then return end
 	if event == "ITEM_KEY_ITEM_INFO_RECEIVED" then
-		if mode ~= 2 then DrawSoon() end
+		if mode == 1 or mode == 3 then DrawSoon() end
 	elseif mode == 2 then
 		if event == "BAG_UPDATE_DELAYED" or event == "AUCTION_HOUSE_AUCTION_CREATED" then ShowBags() end
 	elseif mode == 3 then
@@ -972,18 +1086,52 @@ function M.Test()
 	M.Open()
 end
 
---- Preço guardado no tooltip e, se você tem mais de um nas bolsas, quanto vale tudo.
+--- O preço de hoje perto do comum: "12g (+20%)"; nil sem dias suficientes.
+local function Usual(key, price)
+	local common, days = P.Common(key)
+	if not common then return end
+	return ns.T("Preço comum em %d dias"):format(days), Money(common) .. (" (%+d%%)"):format((price / common - 1) * 100 + 0.5)
+end
+
+local function Age(days)
+	return days == 0 and ns.T("hoje") or ns.T("há %d dia(s)"):format(days)
+end
+
+--- Preço guardado no tooltip e, se você tem mais de um nas bolsas, quanto vale tudo. Equipamento usa o do nível dele.
 local function Tooltip(tooltip, data)
 	if not ns.db.auctionTooltip or not data or not data.id or issecretvalue(data.id) then return end
-	local price, days = P.Seen(data.id)
+	local key, label = data.id, ns.T("Leilão, menor preço visto")
+	local _, link = TooltipUtil.GetDisplayedItem(tooltip)
+	if link and not issecretvalue(link) and C_Item.IsEquippableItem(link) then
+		local level = C_Item.GetDetailedItemLevelInfo(link)
+		local exact = level and ("g:%d:%d"):format(data.id, level)
+		if exact and P.Seen(exact) then key, label = exact, ns.T("Leilão, menor preço no nível %d"):format(level) end
+	end
+	local price, days = P.Seen(key)
 	if not price then return end
-	local age = days == 0 and ns.T("hoje") or ns.T("há %d dia(s)"):format(days)
-	tooltip:AddDoubleLine(ns.T("Leilão, menor preço visto"), Money(price) .. " (" .. age .. ")", 0.6, 0.8, 1, 1, 1, 1)
+	tooltip:AddDoubleLine(label, Money(price) .. " (" .. Age(days) .. ")", 0.6, 0.8, 1, 1, 1, 1)
+	local name, usual = Usual(key, price)
+	if name then tooltip:AddDoubleLine(name, usual, 0.6, 0.8, 1, 1, 1, 1) end
 	local count = C_Item.GetItemCount(data.id)
-	if count and not issecretvalue(count) and count > 1 then
+	if count and not issecretvalue(count) and count > 1 and key == data.id then
 		tooltip:AddDoubleLine(ns.T("Os %d das bolsas"):format(count), Money(price * count), 0.6, 0.8, 1, 1, 1, 1)
 	end
 end
+
+--- Mascotes têm outro tooltip.
+local function PetTooltip(species)
+	if not ns.db.auctionTooltip or not species or issecretvalue(species) or species <= 0 then return end
+	local price, days = P.Seen("p:" .. species)
+	if price then
+		BattlePetTooltipTemplate_AddTextLine(BattlePetTooltip, ns.T("Leilão, menor preço visto") .. "  " .. Money(price) .. " (" .. Age(days) .. ")", 0.6, 0.8, 1)
+	end
+end
+
+-- peças que o lote usa
+M.kit = { Fill = Fill, Draw = Draw, Money = Money, Same = Same, Each = Each, DURATIONS = DURATIONS, RED = RED,
+	IsOpen = function() return isOpen end, Mode = function() return mode end,
+	Viewing = function() return viewing end,
+	Ask = function(key, commodity) C_AuctionHouse.SendSearchQuery(key, commodity and SORTS or ITEMS, true) end }
 
 --- Escuta a casa de leilões e mostra o preço guardado no tooltip.
 function M.Init()
@@ -997,4 +1145,5 @@ function M.Init()
 	P.Init(SORTS)
 	events:RegisterEvent("AUCTION_HOUSE_CLOSED")
 	TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, Tooltip)
+	if BattlePetToolTip_Show then hooksecurefunc("BattlePetToolTip_Show", PetTooltip) end
 end

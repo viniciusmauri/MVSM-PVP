@@ -48,6 +48,7 @@ AddonList.lua
 Wardrobe.lua
 AuctionPrices.lua
 Auction.lua
+AuctionBatch.lua
 AuctionCraft.lua
 Convenience.lua
 Dialogue.lua

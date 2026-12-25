@@ -295,12 +295,13 @@ local function BuildAuction(page)
 	Module(page, "auction", T("Casa de leilões"), T("Listas, venda e preços no tooltip"), T("Testar"),
 		function() ns.modules.auction.Test() end)
 	Toggle(page, "auctionTooltip", 0, -44, T("Último preço visto no tooltip"))
-	Toggle(page, "auctionCraft", 0, -84, T("Custo e lucro nas receitas"), T("Na janela de profissões; clique cria a lista"))
+	Toggle(page, "auctionCraft", 0, -84, T("Custo e lucro nas receitas e pedidos"), T("Clicar na linha cria a lista de compras"))
 	Toggle(page, "auctionAutoScan", 0, -124, T("Busca completa ao abrir"), T("Só com preços de mais de 6 horas"))
 	Toggle(page, "auctionSkin", 0, -164, T("Visual do addon no Auctionator"))
 	Note(page, 0, -212, T("O painel abre ao lado da casa de leilões. Comprar usa a tela do jogo; nada é postado ou cancelado sem o seu clique."))
 	Note(page, 0, -250, T("A busca completa lê a casa de leilões por páginas, no ritmo que o jogo libera. Ficam guardados até 30 mil itens por reino, em 3 reinos."))
-	Note(page, 0, -288, T("Na busca, um nome entre aspas procura o nome exato."))
+	Note(page, 0, -288, T("Na busca, um nome entre aspas procura o nome exato. Clique direito num item mostra o histórico: o menor preço de até 14 dias."))
+	Note(page, 0, -326, T("No lote, o jogo exige um clique para cada postagem: o botão fica no mesmo lugar até acabar."))
 end
 
 --- Aba do DR da arena.

@@ -33,7 +33,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	kicks = true, allytrinket = true, kicksX = 0, kicksY = -110, trinketsX = -300, trinketsY = -40,
 	burst = true, burstSound = true, burstSize = 40, burstCount = 3, burstX = 0, burstY = 215, burstOrder = {}, burstOff = {},
 	auction = true, auctionTooltip = true, auctionSkin = true, auctionLists = {}, auctionListIndex = 1, auctionHistory = {}, auctionDuration = 2, auctionCraft = true, auctionAutoScan = false,
-	auctionScan = {}, prices = {},
+	auctionScan = {}, prices = {}, auctionDays = {}, auctionPosts = {}, auctionBatch = {},
 	upgrade = true, upAlert = true, upTooltip = true, upBags = true, upMode = "pvp", upWeights = {}, upX = 0, upY = -230,
 	bags = true, bagTooltip = true, bagWindow = true, inventory = {}, warband = {},
 	era = true, eraTooltip = true, eraProfessions = true, eraTag = false, eraKey = "none", eraUses = {}, eraBuild = {},

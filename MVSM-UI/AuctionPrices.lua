@@ -1,4 +1,5 @@
 -- Preços da casa de leilões: guarda o menor preço visto de cada item e faz a busca completa, uma página por vez.
+-- De cada item também ficam os menores preços dos últimos dias em que ele foi visto.
 -- Aqui também fica a fila de consultas, para o addon nunca pedir mais do que o jogo libera.
 local _, ns = ...
 
@@ -7,6 +8,7 @@ ns.prices = P
 
 local CAP, REALMS, DAY, SCALE = 30000, 3, 86400, 100000
 local WAIT, PAUSE = 30, 300 -- segundos sem resposta até desistir; intervalo mínimo entre duas buscas completas
+local POINTS, WIDTH, POSTS = 14, 9, 8 -- dias guardados por item; letras de cada ponto; postagens suas guardadas por item
 P.CAP = CAP
 
 local queue, scan = {}, nil
@@ -17,34 +19,110 @@ local function Today()
 	return math.floor(time() / DAY)
 end
 
---- Preços deste reino: itemID -> um número só (pratas * 100000 + dia). Assim cabem dezenas de milhares sem pesar.
-local function Realm()
+--- Uma tabela guardada, na parte deste reino.
+local function Part(saved)
 	local realm = GetRealmName()
-	ns.db.prices[realm] = ns.db.prices[realm] or {}
-	return ns.db.prices[realm]
+	saved[realm] = saved[realm] or {}
+	return saved[realm]
+end
+
+--- Preços deste reino: item -> um número só (pratas * 100000 + dia). Assim cabem dezenas de milhares sem pesar.
+local function Realm()
+	return Part(ns.db.prices)
+end
+
+--- O item como fica guardado: o ID; "g:ID:nível" para equipamento de um nível; "p:espécie" para mascote.
+function P.Key(itemKey)
+	local species, level = itemKey.battlePetSpeciesID or 0, itemKey.itemLevel or 0
+	if species > 0 then return "p:" .. species end
+	return level > 0 and ("g:%d:%d"):format(itemKey.itemID, level) or itemKey.itemID
 end
 
 local function Pack(price, day)
 	return math.ceil(price / 100) * SCALE + day
 end
 
---- Menor preço guardado de um item, em cobre, e há quantos dias foi visto.
+-- Histórico: cada item é um texto só, com 3 letras de dia e 6 de pratas por ponto, do mais velho para o mais novo.
+local function Code(number, width)
+	local text = ""
+	for _ = 1, width do
+		text = string.char(48 + number % 64) .. text
+		number = math.floor(number / 64)
+	end
+	return text
+end
+
+local function Decode(text, first, last)
+	local number = 0
+	for i = first, last do number = number * 64 + text:byte(i) - 48 end
+	return number
+end
+
+--- Junta um ponto. No mesmo dia fica o menor preço, a não ser que each peça todos.
+local function Record(saved, key, price, limit, each)
+	local points, today, silver = Part(saved), Today(), math.min(math.ceil(price / 100), 64 ^ 6 - 1)
+	local text = points[key] or ""
+	if not each and text ~= "" and Decode(text, #text - 8, #text - 6) == today then
+		if Decode(text, #text - 5, #text) <= silver then return end
+		text = text:sub(1, -WIDTH - 1)
+	end
+	points[key] = (text .. Code(today, 3) .. Code(silver, 6)):sub(-limit * WIDTH)
+end
+
+--- Pontos de um item, do mais novo para o mais velho: { dia, preço em cobre }.
+local function Points(saved, key)
+	local text, list = Part(saved)[key] or "", {}
+	for i = #text - WIDTH + 1, 1, -WIDTH do
+		list[#list + 1] = { Decode(text, i, i + 2), Decode(text, i + 3, i + 8) * 100 }
+	end
+	return list
+end
+
+function P.History(key)
+	return Points(ns.db.auctionDays, key)
+end
+
+--- O que você postou, por unidade.
+function P.Posts(key)
+	return Points(ns.db.auctionPosts, key)
+end
+
+function P.Posted(key, price)
+	Record(ns.db.auctionPosts, key, price, POSTS, true)
+end
+
+--- Preço comum: o do meio entre os dias guardados, que um preço absurdo num dia não muda. Precisa de 3 dias.
+function P.Common(key)
+	local days, sorted = P.History(key), {}
+	if #days < 3 then return end
+	for i, point in ipairs(days) do sorted[i] = point[2] end
+	table.sort(sorted)
+	return sorted[math.ceil(#sorted / 2)], #days
+end
+
+--- Menor preço guardado, em cobre, e há quantos dias foi visto. Recebe o ID do item ou o que P.Key devolve.
 function P.Seen(itemID)
 	local value = itemID and Realm()[itemID]
 	if not value then return end
 	return math.floor(value / SCALE) * 100, math.max(0, Today() - value % SCALE)
 end
 
---- Guarda o preço de um item. Com seen (itens já vistos nesta mesma busca), fica o menor deles.
-function P.Put(itemKey, price, seen)
-	-- todos os mascotes dividem o mesmo itemID, então ficam fora
-	if not (itemKey and price and price > 0) or (itemKey.battlePetSpeciesID or 0) > 0 then return end
-	local id = itemKey.itemID
+local function Store(key, price, seen)
 	if seen then
-		if seen[id] and seen[id] <= price then return end
-		seen[id] = price
+		if seen[key] and seen[key] <= price then return end
+		seen[key] = price
 	end
-	Realm()[id] = Pack(price, Today())
+	Realm()[key] = Pack(price, Today())
+	Record(ns.db.auctionDays, key, price, POINTS)
+end
+
+--- Guarda o preço de um item. Com seen (itens já vistos nesta mesma busca), fica o menor deles.
+-- Equipamento guarda dois: o do nível dele e o menor entre todos os níveis.
+function P.Put(itemKey, price, seen)
+	if not (itemKey and price and price > 0) then return end
+	local key = P.Key(itemKey)
+	Store(key, price, seen)
+	if (itemKey.itemLevel or 0) > 0 and (itemKey.battlePetSpeciesID or 0) == 0 then Store(itemKey.itemID, price, seen) end
 end
 
 --- Uma página de resultados da busca por nome ou da busca completa.
@@ -63,23 +141,29 @@ function P.Migrate()
 	end
 end
 
---- Mantém o arquivo salvo pequeno: até CAP itens por reino (saem os mais velhos e, no mesmo dia, os mais baratos) e 3 reinos.
+--- Mantém o arquivo salvo pequeno: até CAP preços por reino e 3 reinos.
+-- Saem primeiro os de equipamento por nível, que são muitos; depois os mais velhos e, no mesmo dia, os mais baratos.
 function P.Trim()
 	local ranks = {}
-	local function Rank(value)
-		return value % SCALE * 1e10 + math.min(math.floor(value / SCALE), 1e10 - 1)
+	local function Rank(key, value)
+		local gear = type(key) == "string" and key:byte() == 103 -- "g"
+		return value % SCALE * 1e10 + math.min(math.floor(value / SCALE), 1e10 - 1) - (gear and 1e15 or 0)
 	end
 	local prices = Realm()
-	for _, value in pairs(prices) do ranks[#ranks + 1] = Rank(value) end
+	for key, value in pairs(prices) do ranks[#ranks + 1] = Rank(key, value) end
 	if #ranks > CAP then
 		table.sort(ranks)
 		local over, edge = #ranks - CAP, ranks[#ranks - CAP]
 		for id, value in pairs(prices) do
-			if over > 0 and Rank(value) <= edge then
+			if over > 0 and Rank(id, value) <= edge then
 				prices[id] = nil
 				over = over - 1
 			end
 		end
+	end
+	local days = Part(ns.db.auctionDays)
+	for key in pairs(days) do
+		if not prices[key] then days[key] = nil end
 	end
 	local realms = {}
 	for name, entries in pairs(ns.db.prices) do
@@ -89,8 +173,7 @@ function P.Trim()
 	end
 	table.sort(realms, function(a, b) return a[2] > b[2] end)
 	for i = REALMS, #realms do
-		ns.db.prices[realms[i][1]] = nil
-		ns.db.auctionScan[realms[i][1]] = nil
+		for _, saved in ipairs({ ns.db.prices, ns.db.auctionScan, ns.db.auctionDays, ns.db.auctionPosts }) do saved[realms[i][1]] = nil end
 	end
 end
 
