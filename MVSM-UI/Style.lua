@@ -212,6 +212,7 @@ end
 
 --- Redesenha todas as barras: textura, cor e moldura são uma escolha só para o addon inteiro.
 function M.Bars()
+	ns.modules.backdrop.Refresh() -- o fundo das janelas pode acompanhar a textura das barras
 	ns.modules.frames.Layout()
 	ns.modules.healframes.Layout()
 	ns.modules.gameframes.Refresh()
@@ -249,7 +250,10 @@ M.ART = { "PVEFrameBlueBg", "PVEFrameTLCorner", "PVEFrameTRCorner", "PVEFrameBRC
 	"PaperDollInnerBorderBottomRight", "PaperDollInnerBorderLeft", "PaperDollInnerBorderRight", "PaperDollInnerBorderTop",
 	"PaperDollInnerBorderBottom", "PaperDollInnerBorderBottom2", "CharacterModelFrameBackgroundTopLeft",
 	"CharacterModelFrameBackgroundTopRight", "CharacterModelFrameBackgroundBotLeft",
-	"CharacterModelFrameBackgroundBotRight", "CharacterStatsPane.ClassBackground" }
+	"CharacterModelFrameBackgroundBotRight", "CharacterStatsPane.ClassBackground",
+	"InspectModelFrameBackgroundTopLeft", "InspectModelFrameBackgroundTopRight", "InspectModelFrameBackgroundBotLeft",
+	"InspectModelFrameBackgroundBotRight" }
+M.SHADES = { "CharacterModelFrameBackgroundOverlay", "InspectModelFrameBackgroundOverlay" } -- véu preto atrás do modelo
 local SLOTS = { "Head", "Neck", "Shoulder", "Back", "Chest", "Shirt", "Tabard", "Wrist", "Hands", "Waist", "Legs",
 	"Feet", "Finger0", "Finger1", "Trinket0", "Trinket1", "MainHand", "SecondaryHand" }
 local CATEGORIES = { "ItemLevelCategory", "AttributesCategory", "EnhancementsCategory" }
@@ -424,6 +428,10 @@ function M.Modern()
 		end
 		for _, path in ipairs(M.ART) do
 			if not Off(path) then Hide(Find(path)) end
+		end
+		for _, name in ipairs(M.SHADES) do
+			-- cor, e não alfa: o jogo repõe o alfa a cada abertura
+			if _G[name] and not Off(name) then _G[name]:SetColorTexture(0, 0, 0, 0) end
 		end
 		if not Off("CharacterFrame") then Character() end
 	end

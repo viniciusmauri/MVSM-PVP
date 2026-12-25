@@ -64,7 +64,7 @@ function M.Off(name)
 	name = name:match("^[^.]+")
 	if group[name] then return off[group[name]] or false end
 	if name:find("^PVE") then return off.group or false end
-	if name:find("^PaperDoll") or name:find("^Character") then return off.character or false end
+	if name:find("^PaperDoll") or name:find("^Character") or name:find("^Inspect") then return off.character or false end
 	return off[name] or false
 end
 

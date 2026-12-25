@@ -950,7 +950,7 @@ local function BuildStyle(page)
 			style.Refresh()
 			ns.modules.gameframes.Refresh()
 		end)
-	Note(page, 0, -222, T("Cor de destaque e textura de fundo das janelas: Interface moderna, no topo."))
+	Note(page, 0, -222, T("A textura das barras também vai para o fundo das janelas. Para mudar isso ou a cor de destaque: Interface moderna, no topo."))
 	Section(page, 0, -288, T("COR DA VIDA (arena, retratos e nameplates)"))
 	Choice(page, 0, -306, 220, { { "game", T("do jogo") }, { "class", T("Classe (NPC vermelho)") }, { "custom", T("Cor própria") } },
 		"lifeColor", style.Bars)
@@ -983,11 +983,11 @@ local function Backdrops(page, top)
 	for i, entry in ipairs(backdrop.LIST) do
 		local swatch = CreateFrame("Button", nil, page)
 		swatch.key = entry[1]
-		swatch:SetSize(70, 46)
-		swatch:SetPoint("TOPLEFT", (i - 1) % 7 * 76, top - 54 - math.floor((i - 1) / 7) * 52)
+		swatch:SetSize(61, 46)
+		swatch:SetPoint("TOPLEFT", (i - 1) % 8 * 67, top - 54 - math.floor((i - 1) / 8) * 52)
 		Fill(swatch, "BACKGROUND", 0.04, 0.04, 0.045):SetAllPoints()
-		if entry[1] == "none" then
-			local text = Text(swatch, "GameFontDisableSmall", 0, 0, T("Nenhuma"))
+		if i <= 2 then
+			local text = Text(swatch, "GameFontDisableSmall", 0, 0, i == 1 and T("Barras") or T("Nenhuma"))
 			text:ClearAllPoints()
 			text:SetPoint("CENTER")
 		else
@@ -1010,8 +1010,9 @@ local function Backdrops(page, top)
 		end)
 		swatches[i] = swatch
 	end
+	page.Refresh = Mark
 	Mark()
-	Note(page, 0, top - 214, T("Vale na hora, em todas as janelas vestidas pelo MVSM UI, inclusive a do personagem (tecla C)."))
+	Note(page, 0, top - 214, T("Vale na hora em todas as janelas, inclusive a do personagem (tecla C). Barras acompanha a textura das barras, em Interface > Visual."))
 end
 
 --- Página da interface moderna, aberta pelo botão no topo da janela.
