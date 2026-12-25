@@ -233,13 +233,11 @@ local function AskReload()
 	if not ask then
 		ask = CreateFrame("Frame", "MVSMPVPReload", UIParent)
 		ask:SetSize(360, 100)
-		ask:SetPoint("TOP", 0, -140)
 		ask:SetFrameStrata("FULLSCREEN_DIALOG")
-		ask:EnableMouse(true)
 		ns.Skin(ask)
 		local text = ask:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 		text:SetPoint("TOP", 0, -18)
-		text:SetWidth(330)
+		text:SetWidth(300)
 		text:SetText(ns.T("Layout aplicado. Recarregue a interface para terminar."))
 		local function Add(label, x, onClick)
 			local button = ns.Flat(CreateFrame("Button", nil, ask, "UIPanelButtonTemplate"), "button")
@@ -250,6 +248,7 @@ local function AskReload()
 		end
 		Add(ns.T("Recarregar agora"), -80, function() C_UI.Reload() end)
 		Add(ns.T("Depois"), 80, function() ask:Hide() end)
+		ns.modules.own.Add(ask, { lock = { -6, -6 }, home = function() ask:SetPoint("TOP", 0, -140) end })
 	end
 	ask:Show()
 end

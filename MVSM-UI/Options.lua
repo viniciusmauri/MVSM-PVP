@@ -1131,14 +1131,7 @@ local function Build()
 
 	panel = CreateFrame("Frame", "MVSMPVPPanel", UIParent)
 	panel:SetSize(772, 746) -- 28 a mais: a faixa de abas não encolhe as páginas
-	panel:SetPoint("CENTER")
 	panel:SetFrameStrata("HIGH")
-	panel:SetClampedToScreen(true)
-	panel:EnableMouse(true)
-	panel:SetMovable(true)
-	panel:RegisterForDrag("LeftButton")
-	panel:SetScript("OnDragStart", panel.StartMoving)
-	panel:SetScript("OnDragStop", panel.StopMovingOrSizing)
 
 	ns.Skin(panel)
 	local look = ns.modules.themes.Get()
@@ -1172,7 +1165,7 @@ local function Build()
 		if InCombatLockdown() then return end
 		panel:Hide()
 		ns.modules.unlock.Open()
-	end):SetPoint("TOPRIGHT", -42, -10)
+	end):SetPoint("TOPRIGHT", -68, -10)
 	Button(panel, T("Aplicar (recarregar)"), 170, function() C_UI.Reload() end):SetPoint("BOTTOMLEFT", 220, 12)
 	Button(panel, T("Fechar"), 120, function() panel:Hide() end):SetPoint("BOTTOMRIGHT", -18, 12)
 
@@ -1274,7 +1267,7 @@ local function Build()
 	local modern = { group = T("Geral"), pages = { Page({ T("Interface moderna"), BuildModern, "modern" }) }, subs = {} }
 	hubs[#hubs + 1] = modern
 	modern.tab = Button(panel, T("Interface moderna"), 140, function() Show(modern) end)
-	modern.tab:SetPoint("TOPRIGHT", -148, -10)
+	modern.tab:SetPoint("TOPRIGHT", -174, -10)
 	panel.ShowFirst = function() Show(hubs[1], 1) end
 	panel.ShowKey = function(key)
 		for _, hub in ipairs(hubs) do
@@ -1285,6 +1278,7 @@ local function Build()
 	end
 	table.insert(UISpecialFrames, "MVSMPVPPanel") -- fecha com Esc
 	panel:Hide()
+	ns.modules.own.Add(panel, { lock = { -42, -13 }, home = function() panel:SetPoint("CENTER") end })
 end
 
 --- Abre a janela direto numa aba de módulo.

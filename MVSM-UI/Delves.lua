@@ -110,8 +110,6 @@ local function Create()
 	window = CreateFrame("Frame", "MVSMPVPDelves", UIParent)
 	window:SetSize(WIDTH, 150)
 	ns.Skin(window)
-	window:SetClampedToScreen(true)
-	window:EnableMouse(true)
 	local title = Label(window, "GameFontNormal", 14, "TOPLEFT", 10, -10)
 	ns.ClassText(title)
 	title:SetText("Delves")
@@ -137,6 +135,7 @@ local function Create()
 		hover:SetVertexColor(1, 1, 1, 0.08)
 		row.name = Label(row, "GameFontHighlight", 12, "LEFT", 4, 0)
 		row.zone = Label(row, "GameFontDisable", 11, "RIGHT", -4, 0, "RIGHT")
+		ns.modules.own.Grip(row, window)
 		row:SetScript("OnClick", function(self) if self.delve then M.Go(self.delve) end end)
 		window.rows[i] = row
 	end
@@ -155,18 +154,15 @@ local function Create()
 		end)
 	end)
 	window:Hide()
-	M.Move()
+	ns.modules.own.Add(window, { lock = { -32, -8 }, x = "delvesX", y = "delvesY", start = { 420, -120 }, half = 75,
+		dock = function() return onMap end,
+		home = function() window:SetPoint("TOPLEFT", WorldMapFrame, "TOPRIGHT", 4, 0) end,
+		after = function() ns.modules.worldquests.Move() end }) -- a lista de missões pode estar embaixo desta
 end
 
---- Posição: ao lado do mapa, quando aberto por ele, ou onde o Editar UI mandou.
+--- Posição: onde você a deixou; sem isso, ao lado do mapa, quando aberto por ele, ou onde o Editar UI mandou.
 function M.Move()
-	if not window then return end
-	window:ClearAllPoints()
-	if onMap then
-		window:SetPoint("TOPLEFT", WorldMapFrame, "TOPRIGHT", 4, 0)
-	else
-		window:SetPoint("CENTER", UIParent, "CENTER", ns.db.delvesX, ns.db.delvesY)
-	end
+	if window then ns.modules.own.Place(window) end
 end
 
 --- Abre ou fecha o painel.

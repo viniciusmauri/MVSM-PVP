@@ -39,6 +39,7 @@ Themes.lua
 Style.lua
 Windows.lua
 MoveWindows.lua
+OwnWindows.lua
 BgeMenu.lua
 Collections.lua
 Media.lua

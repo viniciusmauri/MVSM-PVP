@@ -209,8 +209,6 @@ local function Create()
 	window:SetSize(WIDTH, 120)
 	window:SetFrameStrata("HIGH")
 	ns.Skin(window)
-	window:SetClampedToScreen(true)
-	window:EnableMouse(true)
 	window:EnableMouseWheel(true)
 	window:SetScript("OnMouseWheel", function(_, delta)
 		offset = offset - delta
@@ -239,6 +237,7 @@ local function Create()
 		for c, column in ipairs(M.COLUMNS) do
 			row.cells[c] = Label(row, "GameFontHighlight", 12, column[2] - 4, -5, column[3])
 		end
+		ns.modules.own.Grip(row, window)
 		row:SetScript("OnEnter", Tooltip)
 		row:SetScript("OnLeave", function() GameTooltip:Hide() end)
 		row:SetScript("OnClick", function(self)
@@ -255,14 +254,12 @@ local function Create()
 	table.insert(UISpecialFrames, "MVSMPVPWeekly") -- fecha com Esc
 	window:SetScript("OnShow", M.Draw)
 	window:Hide()
-	M.Move()
+	ns.modules.own.Add(window, { lock = { -32, -8 }, x = "weeklyX", y = "weeklyY", start = { 0, 60 }, half = 100 })
 end
 
 --- Posição escolhida no Editar UI.
 function M.Move()
-	if not window then return end
-	window:ClearAllPoints()
-	window:SetPoint("CENTER", UIParent, "CENTER", ns.db.weeklyX, ns.db.weeklyY)
+	if window then ns.modules.own.Place(window) end
 end
 
 --- Abre ou fecha o painel.

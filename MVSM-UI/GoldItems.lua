@@ -84,6 +84,8 @@ function M.PlaceItems(window)
 		list.note = list:CreateFontString(nil, "OVERLAY", "GameFontDisable")
 		list.note:SetPoint("BOTTOMLEFT", 8, 8)
 		ns.Font(list.note, 12)
+		ns.modules.own.Grip(list, window) -- as duas andam juntas
+		for _, row in ipairs(list.rows) do ns.modules.own.Grip(row, window) end
 		list:EnableMouseWheel(true)
 		list:SetScript("OnMouseWheel", function(_, delta)
 			offset = offset - delta

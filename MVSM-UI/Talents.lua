@@ -118,11 +118,12 @@ end
 local function Create()
 	reminder = CreateFrame("Frame", "MVSMPVPBuild", UIParent)
 	reminder:SetSize(300, 78)
-	reminder:SetPoint("TOP", 0, -170)
 	reminder:SetFrameStrata("HIGH")
 	ns.Skin(reminder)
 	reminder.text = reminder:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	reminder.text:SetPoint("TOP", 0, -14)
+	reminder.text:SetWidth(240)
+	reminder.text:SetWordWrap(false)
 	ns.Font(reminder.text)
 	local function Button(label, x, onClick)
 		local button = ns.Flat(CreateFrame("Button", nil, reminder, "UIPanelButtonTemplate"), "button")
@@ -134,6 +135,7 @@ local function Create()
 	Button(ns.T("Aplicar"), -70, function() M.Apply(reminder.build) end)
 	Button(ns.T("Agora não"), 70, function() reminder:Hide() end)
 	reminder:Hide()
+	ns.modules.own.Add(reminder, { lock = { -6, -6 }, home = function() reminder:SetPoint("TOP", 0, -170) end })
 end
 
 --- Mostra o lembrete se o build do lugar não é o ativo.

@@ -801,8 +801,6 @@ local function Create()
 	ns.Skin(panel)
 	panel:SetSize(330, 538) -- a mesma altura da casa de leilões
 	panel:SetFrameStrata("HIGH")
-	panel:EnableMouse(true)
-	panel:SetClampedToScreen(true)
 	panel:Hide()
 	ns.Flat(CreateFrame("Button", nil, panel, "UIPanelCloseButton"), "close"):SetPoint("TOPRIGHT", -4, -4)
 	local title = Label(panel, "GameFontNormal", 12, -12, T("Leilões"))
@@ -837,6 +835,7 @@ local function Create()
 		row.left:SetPoint("RIGHT", row.right, "LEFT", -6, 0)
 		row.left:SetJustifyH("LEFT")
 		row.left:SetWordWrap(false)
+		ns.modules.own.Grip(row, panel)
 		row:SetScript("OnClick", function(self, button) if self.entry and self.entry.click then self.entry.click(button) end end)
 		rows[i] = row
 	end
@@ -847,6 +846,13 @@ local function Create()
 	end)
 	list, offset, visible = {}, 0, ROWS
 	P.onChange = Footer
+	ns.modules.own.Add(panel, { lock = { -32, -8 }, home = function()
+		if AuctionHouseFrame and AuctionHouseFrame:IsShown() then
+			panel:SetPoint("TOPLEFT", AuctionHouseFrame, "TOPRIGHT", 4, 0)
+		else
+			panel:SetPoint("CENTER")
+		end
+	end })
 	-- uma busca feita na tela do jogo troca os resultados: os da tela daqui ficam como estão
 	P.onForeign = function()
 		if searched then
@@ -860,15 +866,10 @@ local function Create()
 	end
 end
 
---- Mostra o painel ao lado da casa de leilões (ou no meio da tela, no teste).
+--- Mostra o painel onde você o deixou, ao lado da casa de leilões ou, no teste, no meio da tela.
 function M.Open()
 	if not panel then Create() end
-	panel:ClearAllPoints()
-	if AuctionHouseFrame and AuctionHouseFrame:IsShown() then
-		panel:SetPoint("TOPLEFT", AuctionHouseFrame, "TOPRIGHT", 4, 0)
-	else
-		panel:SetPoint("CENTER")
-	end
+	ns.modules.own.Place(panel)
 	panel:Show()
 	M.Show(mode or 1)
 end

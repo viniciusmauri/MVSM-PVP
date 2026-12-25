@@ -142,14 +142,7 @@ local function Build()
 	local T = ns.T
 	local era = ns.Enabled("era") and ns.modules.era -- com o filtro de expansão, os outros três encolhem
 	frame = CreateFrame("Frame", "MVSMPVPBags", UIParent)
-	frame:SetPoint("BOTTOMRIGHT", -80, 120)
 	frame:SetFrameStrata("HIGH")
-	frame:SetClampedToScreen(true)
-	frame:SetMovable(true)
-	frame:EnableMouse(true)
-	frame:RegisterForDrag("LeftButton")
-	frame:SetScript("OnDragStart", frame.StartMoving)
-	frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
 	ns.Skin(frame)
 	local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 	ns.ClassText(title)
@@ -194,6 +187,7 @@ local function Build()
 	end)
 	table.insert(UISpecialFrames, "MVSMPVPBags")
 	frame:Hide()
+	ns.modules.own.Add(frame, { lock = { -32, -7 }, home = function() frame:SetPoint("BOTTOMRIGHT", -80, 120) end })
 end
 
 --- Abre ou fecha a janela, sempre começando nas bolsas do personagem atual.

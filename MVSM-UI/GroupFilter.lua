@@ -129,9 +129,8 @@ local function Create()
 	local regions = ns.modules.regions.Running() and GetCurrentRegion() == 1 -- a lista de reinos é a das Américas
 	local extra = regions and 36 or 0
 	panel:SetSize(290, 396 + extra)
-	panel:SetPoint("TOPLEFT", PVEFrame, "TOPRIGHT", 4, 0)
-	panel:EnableMouse(true)
 	ns.Skin(panel)
+	ns.modules.own.Add(panel, { lock = { -10, -9 }, home = function() panel:SetPoint("TOPLEFT", PVEFrame, "TOPRIGHT", 4, 0) end })
 	kit.Section(panel, 14, -14, T("Filtro de grupos"))
 	kit.Stepper(panel, 14, -40, T("Rating do líder"), "lfgRating", 100, 0, 3000, M.Refresh)
 	kit.Stepper(panel, 14, -72, T("Pontos de M+"), "lfgScore", 250, 0, 4000, M.Refresh)

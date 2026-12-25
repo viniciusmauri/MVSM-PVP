@@ -4,6 +4,7 @@ local _, ns = ...
 local M = ns.modules.guide
 
 local ROWS, WIDTH, HEIGHT = 9, 360, 36
+local HALF = 150 -- a posição gravada é o centro de uma caixa de 300, a mesma do Editar UI
 local TABS = { { "level", "Level" }, { "craft", "Profissão" }, { "farm", "Farm" } }
 local TOP = { level = 104, craft = 136, farm = 104 } -- onde a lista começa em cada aba
 
@@ -286,6 +287,7 @@ local function Row(i)
 		View().Click(self.step, mouse)
 		M.Refresh()
 	end)
+	ns.modules.own.Grip(row, window)
 	row:SetScript("OnEnter", Tooltip)
 	row:SetScript("OnLeave", function() GameTooltip:Hide() end)
 	return row
@@ -321,8 +323,6 @@ local function Create()
 	window = CreateFrame("Frame", "MVSMPVPGuide", UIParent)
 	window:SetSize(WIDTH, 200)
 	ns.Skin(window)
-	window:SetClampedToScreen(true)
-	window:EnableMouse(true)
 	window:EnableMouseWheel(true)
 	window:SetScript("OnMouseWheel", function(_, delta)
 		offset = offset - delta * 3
@@ -331,7 +331,7 @@ local function Create()
 	local title = Label(window, "GameFontNormal", 14, "TOPLEFT", 10, -12)
 	ns.ClassText(title)
 	title:SetText(ns.T("Guia"))
-	window.count = Label(window, "GameFontDisable", 12, "TOPRIGHT", -36, -13, nil, "RIGHT")
+	window.count = Label(window, "GameFontDisable", 12, "TOPRIGHT", -60, -13, nil, "RIGHT")
 	local close = ns.Flat(CreateFrame("Button", nil, window, "UIPanelCloseButton"), "close")
 	close:SetPoint("TOPRIGHT", -4, -4)
 	close:SetScript("OnClick", function() window:Hide() end)
@@ -345,6 +345,7 @@ local function Create()
 		tab.line:SetPoint("BOTTOMLEFT")
 		tab.line:SetPoint("BOTTOMRIGHT")
 		tab.line:SetHeight(2)
+		ns.modules.own.Grip(tab, window)
 		tab:SetScript("OnClick", function() Switch(entry[1]) end)
 		window.tabs[i] = tab
 	end
@@ -402,7 +403,7 @@ local function Create()
 		end
 	end)
 	window:Hide()
-	M.Move()
+	ns.modules.own.Add(window, { lock = { -32, -8 }, x = "guideX", y = "guideY", start = { -420, -60 }, half = HALF })
 end
 
 --- Pede ao jogo as missões que a zona oferece; a resposta vem no QUESTLINE_UPDATE.
@@ -412,9 +413,7 @@ function M.AskZone()
 end
 
 function M.Move()
-	if not window then return end
-	window:ClearAllPoints()
-	window:SetPoint("CENTER", UIParent, "CENTER", ns.db.guideX, ns.db.guideY)
+	if window then ns.modules.own.Place(window) end
 end
 
 --- Abre ou fecha a janela.
@@ -423,7 +422,7 @@ function M.Toggle()
 	window:SetShown(not window:IsShown())
 end
 
-table.insert(ns.modules.unlock.ELEMENTS, { "Guia", WIDTH, 300, function() return ns.db.guideX, ns.db.guideY end,
+table.insert(ns.modules.unlock.ELEMENTS, { "Guia", WIDTH, HALF * 2, function() return ns.db.guideX, ns.db.guideY end,
 	function(x, y)
 		ns.db.guideX, ns.db.guideY = x, y
 		M.Move()

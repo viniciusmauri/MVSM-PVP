@@ -530,12 +530,6 @@ local function Create()
 	ns.modules.style.done[panel] = true -- já nasce no visual do addon: o das janelas do jogo não passa por aqui
 	panel.close = ns.Flat(CreateFrame("Button", nil, panel, "UIPanelCloseButton"), "close")
 	panel.close:SetPoint("TOPRIGHT", -4, -4)
-	panel:SetClampedToScreen(true)
-	panel:SetMovable(true)
-	panel:EnableMouse(true)
-	panel:RegisterForDrag("LeftButton")
-	panel:SetScript("OnDragStart", function() if not panel.docked then panel:StartMoving() end end)
-	panel:SetScript("OnDragStop", panel.StopMovingOrSizing)
 	panel:EnableMouseWheel(true)
 	panel:SetScript("OnMouseWheel", function(_, delta)
 		offset = offset - delta * 3
@@ -543,6 +537,11 @@ local function Create()
 	end)
 	panel:Hide()
 	table.insert(UISpecialFrames, "MVSMPVPWardrobe")
+	ns.modules.own.Add(panel, { lock = { -32, -8 }, fixed = function() return panel.docked end, home = function()
+		-- Ao lado da janela do jogo que estiver aberta, para não cobrir o botão de aplicar.
+		local host = (AtVendor() and TransmogFrame) or (CollectionsJournal and CollectionsJournal:IsShown() and CollectionsJournal)
+		if host then panel:SetPoint("TOPLEFT", host, "TOPRIGHT", 4, 0) else panel:SetPoint("CENTER") end
+	end })
 
 	local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 	ns.ClassText(title)
@@ -554,7 +553,7 @@ local function Create()
 	panel.back:SetPoint("TOPLEFT", 64, -8)
 
 	local classes = ns.Flat(CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate"), "dropdown")
-	classes:SetPoint("TOPRIGHT", -36, -7)
+	panel.classes = classes
 	classes:SetWidth(150)
 	classes:SetupMenu(function(_, root)
 		for i = 1, GetNumClasses() do
@@ -637,6 +636,8 @@ local function Dock(journal)
 	panel:ClearAllPoints()
 	panel.title:SetShown(not journal)
 	panel.close:SetShown(not journal)
+	panel.lock:SetShown(not journal)
+	panel.classes:SetPoint("TOPRIGHT", journal and -36 or -60, -7)
 	panel.back:SetShown(journal ~= nil)
 	if journal then
 		panel:SetFrameStrata(journal:GetFrameStrata())
@@ -700,9 +701,7 @@ function M.Toggle()
 	panel:SetShown(open)
 	if open then
 		Dock()
-		-- Ao lado da janela do jogo que estiver aberta, para não cobrir o botão de aplicar.
-		local host = (AtVendor() and TransmogFrame) or (CollectionsJournal and CollectionsJournal:IsShown() and CollectionsJournal)
-		if host then panel:SetPoint("TOPLEFT", host, "TOPRIGHT", 4, 0) else panel:SetPoint("CENTER") end
+		ns.modules.own.Place(panel)
 		LoadModel()
 		Refresh()
 	end

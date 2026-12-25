@@ -238,9 +238,7 @@ local function BuildKeys()
 	local T, style = ns.T, ns.modules.style
 	keys = CreateFrame("Frame", "MVSMPVPKeys", UIParent)
 	keys:SetSize(520, 128)
-	keys:SetPoint("TOP", 0, -120)
 	keys:SetFrameStrata("FULLSCREEN_DIALOG")
-	keys:EnableMouse(true)
 	style.Box(keys, 0, 0, 0, 0, 0.06, 0.06, 0.065, 0.97)
 	local function Line(font, y)
 		local text = keys:CreateFontString(nil, "OVERLAY", font)
@@ -267,6 +265,7 @@ local function BuildKeys()
 	keys:SetScript("OnEvent", function() CloseKeys(true) end) -- entrou em combate: o que já foi posto fica
 	keys:SetScript("OnHide", function() CloseKeys(false) end) -- Esc fora de um botão, como no jogo
 	table.insert(UISpecialFrames, "MVSMPVPKeys")
+	ns.modules.own.Add(keys, { lock = { -8, -8 }, home = function() keys:SetPoint("TOP", 0, -120) end })
 end
 
 --- Liga o modo de atalhos: capas sobre todos os botões à mostra, inclusive os vazios. Devolve true se abriu.

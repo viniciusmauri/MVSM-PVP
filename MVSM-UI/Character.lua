@@ -253,12 +253,11 @@ function M.Init()
 	if ns.db.characterModern ~= nil then ns.db.statPanel, ns.db.characterModern = false, nil end
 	if not ns.Enabled("character") or not PaperDollFrame then return end
 	panel = CreateFrame("Frame", "MVSMPVPStats", PaperDollFrame)
-	panel:SetPoint("TOPLEFT", CharacterFrame, "TOPRIGHT", 4, 0)
-	panel:SetPoint("BOTTOMLEFT", CharacterFrame, "BOTTOMRIGHT", 4, 0)
-	panel:SetWidth(240)
+	panel:SetSize(240, 424)
 	ns.Skin(panel)
+	ns.modules.own.Add(panel, { lock = { -6, -5 }, home = function() panel:SetPoint("TOPLEFT", CharacterFrame, "TOPRIGHT", 4, 0) end })
 	local scroll = ns.Flat(CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate"), "scroll")
-	scroll:SetPoint("TOPLEFT", 4, -8)
+	scroll:SetPoint("TOPLEFT", 4, -28) -- a faixa de cima é do cadeado
 	scroll:SetPoint("BOTTOMRIGHT", -26, 8)
 	content = CreateFrame("Frame", nil, scroll)
 	content:SetSize(208, 1)
@@ -272,7 +271,11 @@ function M.Init()
 		ns.db.statPanel = not ns.db.statPanel
 		M.Refresh()
 	end)
-	PaperDollFrame:HookScript("OnShow", M.Refresh)
+	PaperDollFrame:HookScript("OnShow", function()
+		panel:SetHeight(CharacterFrame:GetHeight())
+		ns.modules.own.Place(panel)
+		M.Refresh()
+	end)
 	local events = CreateFrame("Frame")
 	for _, event in ipairs({ "PLAYER_EQUIPMENT_CHANGED", "UPDATE_INVENTORY_DURABILITY", "UNIT_STATS",
 		"COMBAT_RATING_UPDATE", "PLAYER_SPECIALIZATION_CHANGED", "UNIT_MAXHEALTH", "PLAYER_REGEN_ENABLED" }) do

@@ -258,6 +258,7 @@ local function Row(i)
 	row.zone = Label(row, "GameFontDisable", 11, "BOTTOMLEFT", 38, 3, 196)
 	row.reward = Label(row, "GameFontHighlight", 12, "TOPRIGHT", -6, -3, 76, "RIGHT")
 	row.time = Label(row, "GameFontDisable", 11, "BOTTOMRIGHT", -6, 3, 76, "RIGHT")
+	ns.modules.own.Grip(row, window)
 	row:SetScript("OnClick", Click)
 	row:SetScript("OnEnter", Tooltip)
 	row:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -291,8 +292,6 @@ local function Create()
 	window = CreateFrame("Frame", "MVSMPVPWorldQuests", UIParent)
 	window:SetSize(WIDTH, 200)
 	ns.Skin(window)
-	window:SetClampedToScreen(true)
-	window:EnableMouse(true)
 	window:EnableMouseWheel(true)
 	window:SetScript("OnMouseWheel", function(_, delta)
 		offset = offset - delta * 3
@@ -301,7 +300,7 @@ local function Create()
 	local title = Label(window, "GameFontNormal", 14, "TOPLEFT", 10, -12)
 	ns.ClassText(title)
 	title:SetText(ns.T("Missões mundiais"))
-	window.count = Label(window, "GameFontDisable", 12, "TOPRIGHT", -36, -13, nil, "RIGHT")
+	window.count = Label(window, "GameFontDisable", 12, "TOPRIGHT", -60, -13, nil, "RIGHT")
 	local close = ns.Flat(CreateFrame("Button", nil, window, "UIPanelCloseButton"), "close")
 	close:SetPoint("TOPRIGHT", -4, -4)
 	close:SetScript("OnClick", function() window:Hide() end)
@@ -328,22 +327,21 @@ local function Create()
 	window:SetScript("OnHide", function(self) self:UnregisterAllEvents() end)
 	window:SetScript("OnEvent", function() window.Later(0.5) end)
 	window:Hide()
+	ns.modules.own.Add(window, { lock = { -32, -8 }, x = "wqX", y = "wqY", start = { 420, 120 }, half = 150,
+		dock = function() return onMap end,
+		home = function()
+			local delves = MVSMPVPDelves
+			if delves and delves:IsShown() and ns.db.delvesMap and not ns.db.windowSpots.MVSMPVPDelvesDock then
+				window:SetPoint("TOPLEFT", delves, "BOTTOMLEFT", 0, -4)
+			else
+				window:SetPoint("TOPLEFT", WorldMapFrame, "TOPRIGHT", 4, 0)
+			end
+		end })
 end
 
---- Posição: ao lado do mapa (abaixo do painel de Delves, se ele estiver ali) ou onde o Editar UI mandou.
+--- Posição: onde você a deixou; sem isso, ao lado do mapa (abaixo do painel de Delves, se ele estiver ali) ou onde o Editar UI mandou.
 function M.Move()
-	if not window then return end
-	window:ClearAllPoints()
-	if onMap then
-		local delves = MVSMPVPDelves
-		if delves and delves:IsShown() and ns.db.delvesMap then
-			window:SetPoint("TOPLEFT", delves, "BOTTOMLEFT", 0, -4)
-		else
-			window:SetPoint("TOPLEFT", WorldMapFrame, "TOPRIGHT", 4, 0)
-		end
-	else
-		window:SetPoint("CENTER", UIParent, "CENTER", ns.db.wqX, ns.db.wqY)
-	end
+	if window then ns.modules.own.Place(window) end
 end
 
 --- Abre ou fecha o painel solto, com as missões da zona do personagem.

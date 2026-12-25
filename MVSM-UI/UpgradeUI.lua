@@ -112,9 +112,7 @@ end
 
 --- Posição salva, a partir do centro da tela.
 function M.Move()
-	if not toast then return end
-	toast:ClearAllPoints()
-	toast:SetPoint("CENTER", UIParent, "CENTER", ns.db.upX, ns.db.upY)
+	if toast then ns.modules.own.Place(toast) end
 end
 
 --- Equipa pelo clique da pessoa; o jogo ainda pergunta se a peça for ficar vinculada.
@@ -134,7 +132,6 @@ local function Create()
 	toast = CreateFrame("Frame", "MVSMPVPUpgrade", UIParent)
 	toast:SetSize(WIDTH, HEIGHT)
 	toast:SetFrameStrata("HIGH")
-	toast:EnableMouse(true)
 	style.Box(toast, 0, 0, 0, 0)
 	toast.icon = toast:CreateTexture(nil, "ARTWORK")
 	toast.icon:SetSize(40, 40)
@@ -148,7 +145,7 @@ local function Create()
 		text:SetWordWrap(false)
 		return text
 	end
-	toast.title = Line("GameFontHighlight", 14, -10, 220)
+	toast.title = Line("GameFontHighlight", 14, -10, 208)
 	toast.title:SetTextColor(1, 1, 1)
 	toast.name = Line("GameFontHighlight", 13, -28, 240)
 	toast.note = Line("GameFontHighlightSmall", 11, -45, 160)
@@ -170,7 +167,7 @@ local function Create()
 	end)
 	toast:SetScript("OnLeave", function() GameTooltip:Hide() end)
 	toast:Hide()
-	M.Move()
+	ns.modules.own.Add(toast, { lock = { -26, -3 }, x = "upX", y = "upY", start = { 0, -230 }, half = HEIGHT / 2 })
 end
 
 --- Mostra o próximo aviso da fila, ou some.

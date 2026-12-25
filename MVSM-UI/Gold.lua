@@ -150,7 +150,6 @@ local function Create()
 	window = CreateFrame("Frame", "MVSMPVPGold", UIParent)
 	window:SetSize(210, 150)
 	ns.Skin(window)
-	window:SetClampedToScreen(true)
 	window.title = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 	window.title:SetPoint("TOPLEFT", 10, -10)
 	ns.ClassText(ns.Font(window.title, 14))
@@ -181,14 +180,12 @@ local function Create()
 	items:ClearAllPoints()
 	items:SetPoint("TOPRIGHT", -8, -6)
 	window:Hide()
-	M.Move()
+	ns.modules.own.Add(window, { lock = { -70, -7 }, x = "goldX", y = "goldY", start = { -420, 180 }, half = 75,
+		after = function() M.PlaceItems(window) end })
 end
 
 function M.Move()
-	if not window then return end
-	window:ClearAllPoints()
-	window:SetPoint("CENTER", UIParent, "CENTER", ns.db.goldX, ns.db.goldY)
-	M.PlaceItems(window)
+	if window then ns.modules.own.Place(window) end
 end
 
 --- Abre ou fecha a janela; abrir sem sessão começa uma.

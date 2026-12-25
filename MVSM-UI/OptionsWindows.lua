@@ -23,9 +23,13 @@ end
 function options.BuildMove(page)
 	local T = ns.T
 	kit.Module(page, "move", T("Mover janelas"), T("Arraste as janelas do jogo para onde quiser"), T("Devolver todas"),
-		function() ns.modules.move.ResetAll() end)
+		function()
+			ns.modules.move.ResetAll()
+			ns.modules.own.ResetAll()
+		end)
 	kit.Toggle(page, "moveSave", 0, -50, T("Guardar lugar e tamanho"), T("Desligado: vale até recarregar ou sair"))
 	kit.Toggle(page, "moveShift", 270, -50, T("Só mover com Shift"), T("Evita arrastar sem querer"))
 	kit.Note(page, 0, -100, T("Arraste pela barra do título. Ctrl + roda: tamanho. Ctrl + clique direito: volta ao original."))
 	kit.Note(page, 0, -134, T("Retratos, barras e minimapa ficam em Editar UI. O mapa muda de lugar, não de tamanho."))
+	kit.Note(page, 0, -168, T("As janelas do MVSM UI também se arrastam, mesmo com este módulo desligado. O cadeado, no topo de cada uma, trava e destrava."))
 end

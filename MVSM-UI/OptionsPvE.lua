@@ -37,4 +37,5 @@ function options.BuildGuide(page)
 	kit.Note(page, 0, -104, T("Level: ordena as missões que você tem e as que a zona oferece, e aponta o marcador do jogo para a próxima."))
 	kit.Note(page, 0, -148, T("Profissão: o que fabricar para subir gastando menos e onde aprender o resto. Farm: o que falta das receitas marcadas e onde você já coletou."))
 	kit.Note(page, 0, -192, T("Os passos saem dos dados do próprio jogo, não de um roteiro pronto. Também por /mvsm guide."))
+	kit.Note(page, 0, -236, T("Para mover, arraste a janela. O cadeado, no topo dela, trava e destrava."))
 end
