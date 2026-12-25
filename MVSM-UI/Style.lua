@@ -12,7 +12,8 @@ M.FONTS = {
 }
 M.FONT_OBJECTS = { "GameFontNormal", "GameFontNormalSmall", "GameFontNormalLarge", "GameFontNormalHuge", "GameFontHighlight",
 	"GameFontHighlightSmall", "GameFontDisable", "GameFontDisableSmall", "NumberFontNormal", "NumberFontNormalSmall",
-	"ChatFontNormal", "GameTooltipHeaderText", "GameTooltipText", "GameTooltipTextSmall", "SystemFont_Shadow_Med1" }
+	"ChatFontNormal", "GameTooltipHeaderText", "GameTooltipText", "GameTooltipTextSmall", "SystemFont_Shadow_Med1",
+	"GameFontHighlightMedium" }
 local BUTTONS = { "ActionButton", "MultiBarBottomLeftButton", "MultiBarBottomRightButton", "MultiBarRightButton",
 	"MultiBarLeftButton", "MultiBar5Button", "MultiBar6Button", "MultiBar7Button", "PetActionButton", "StanceButton" }
 
@@ -235,6 +236,8 @@ end
 M.WINDOWS = { "CharacterFrame", "PVEFrame", "CollectionsJournal", "FriendsFrame", "PlayerSpellsFrame", "MerchantFrame" }
 M.INSETS = { "CharacterFrameInset", "CharacterFrameInsetRight", "PVEFrameLeftInset", "HonorFrame", "ConquestFrame",
 	"PVPQueueFrame.HonorInset" }
+-- colunas destas janelas: o menu lateral leva a cor dele, e a folga entre as duas fica na lateral
+M.COLUMNS = { { "CharacterFrameInset", false, 0, 0, 0, 0 }, { "CharacterFrameInsetRight", true, 5, 0, 0, 0 }, { "PVEFrameLeftInset", true, 0, 0, -4, 0 } }
 M.MICRO = { "CharacterMicroButton", "ProfessionMicroButton", "PlayerSpellsMicroButton", "AchievementMicroButton",
 	"QuestLogMicroButton", "HousingMicroButton", "GuildMicroButton", "LFDMicroButton", "CollectionsMicroButton",
 	"EJMicroButton", "HelpMicroButton", "StoreMicroButton", "MainMenuMicroButton" }
@@ -335,11 +338,11 @@ end
 
 local titleLines = setmetatable({}, { __mode = "k" })
 
---- Faixa clara no lugar da arte de uma linha de atributo (o jogo já alterna quais linhas a mostram).
+--- Cada atributo no seu bloco, no lugar da faixa que o jogo põe linha sim, linha não.
 local function Stripe(row)
-	if not (row and row.Background) then return end
-	row.Background:SetColorTexture(1, 1, 1, 0.2)
-	row.Background:SetSize(187, 15)
+	if not row then return end
+	if row.Background then row.Background:SetColorTexture(0, 0, 0, 0) end
+	ns.modules.lines.Add(row, nil, 0, 0, 0, 0)
 end
 
 --- Veste a própria tela de personagem do jogo: peças sem moldura, títulos na cor de destaque.
@@ -425,6 +428,9 @@ function M.Modern()
 				Flatten(frame)
 				Flatten(frame.Inset)
 			end
+		end
+		for _, entry in ipairs(M.COLUMNS) do
+			if _G[entry[1]] and not Off(entry[1]) then ns.modules.lines.Column(_G[entry[1]], unpack(entry, 2)) end
 		end
 		for _, path in ipairs(M.ART) do
 			if not Off(path) then Hide(Find(path)) end
