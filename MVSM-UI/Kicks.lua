@@ -93,7 +93,12 @@ local function EnemyKick(class)
 	local specs = {}
 	for i = 1, 3 do
 		local spec = GetArenaOpponentSpec(i)
-		if spec and KICK[spec] and (not class or Secret(class) or select(6, GetSpecializationInfoByID(spec)) == class) then
+		if Secret(spec) then
+			-- sem saber a spec, valem todas as da classe (ou todas as que existem)
+			for id in pairs(KICK) do
+				if not class or Secret(class) or select(6, GetSpecializationInfoByID(id)) == class then specs[#specs + 1] = id end
+			end
+		elseif spec and KICK[spec] and (not class or Secret(class) or select(6, GetSpecializationInfoByID(spec)) == class) then
 			specs[#specs + 1] = spec
 		end
 	end

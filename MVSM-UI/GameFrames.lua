@@ -285,6 +285,24 @@ end
 
 local healers = setmetatable({}, { __mode = "k" }) -- dono -> ícones (um por inimigo da arena e um do grupo)
 
+local ROLE_SHEET = "Interface\\LFGFrame\\UI-LFG-ICON-PORTRAITROLES"
+local HEALER_ONLY = { HEALER = ROLE_SHEET, TANK = "", DAMAGER = "" }
+
+--- Desenha a marca do inimigo i da arena; devolve se ela deve ficar na tela. Com a spec secreta o jogo
+--- escolhe a arte (vazia para quem não é healer) e o addon não fica sabendo qual foi.
+local function ArenaMark(icon, i)
+	local spec = GetArenaOpponentSpec(i)
+	if issecretvalue(spec) then
+		icon:SetTexture(UnitFrameUtil.GetArenaOpponentSpecDisplayInfo(i, HEALER_ONLY).roleIconTexture)
+		icon:SetTexCoord(0.3125, 0.609375, 0.015625, 0.3125)
+		return true
+	end
+	if not spec or spec == 0 or select(5, GetSpecializationInfoByID(spec)) ~= "HEALER" then return false end
+	icon:SetAtlas("UI-LFG-RoleIcon-Healer")
+	icon:SetTexCoord(0, 1, 0, 1)
+	return true
+end
+
 --- Marca de healer numa unidade qualquer. Saber se a unidade é um inimigo da arena pode vir secreto:
 --- o resultado vai direto para a transparência, um ícone por inimigo healer, sem comparar nada.
 function M.Healer(parent, anchor, unit, size, point, relative, x, y, on)
@@ -302,8 +320,7 @@ function M.Healer(parent, anchor, unit, size, point, relative, x, y, on)
 	end
 	local exists = on and UnitExists(unit)
 	for i = 1, 3 do
-		local spec = exists and GetArenaOpponentSpec(i)
-		local healer = spec and spec ~= 0 and select(5, GetSpecializationInfoByID(spec)) == "HEALER"
+		local healer = exists and ArenaMark(icons[i], i)
 		icons[i]:SetSize(size, size)
 		icons[i]:SetShown(healer and true or false)
 		if healer then
@@ -314,7 +331,7 @@ function M.Healer(parent, anchor, unit, size, point, relative, x, y, on)
 	end
 	local role = exists and UnitGroupRolesAssigned(unit)
 	icons[4]:SetSize(size, size)
-	icons[4]:SetShown(role and not issecretvalue(role) and role == "HEALER" and true or false)
+	icons[4]:SetShown(not issecretvalue(role) and role == "HEALER")
 end
 
 -- raça -> magia racial (só o ícone)
