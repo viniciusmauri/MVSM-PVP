@@ -1,5 +1,6 @@
 -- Temas do visual do MVSM UI: o próprio, Quadrinhos (ideia do Supervillain UI) e Pixel (ideia do ElvUI).
--- Código e texturas próprios. Um tema só muda cor, contorno, fonte e textura das peças que a Style.lua,
+-- Código próprio; as texturas da pasta Supervillain são as originais do SuperVillain UI (licença MIT ao lado delas),
+-- as outras são nossas. Um tema só muda cor, contorno, fonte e textura das peças que a Style.lua,
 -- a Windows.lua e a Options.lua já desenham; nada roda por quadro. Vale depois de recarregar.
 local _, ns = ...
 
@@ -7,6 +8,7 @@ local M = {}
 ns.modules.themes = M
 
 local ROOT = "Interface\\AddOns\\MVSM-UI\\"
+local VILLAIN = ROOT .. "Textures\\Supervillain\\"
 local SIDES = { { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" }, { "TOPLEFT", "BOTTOMLEFT" }, { "TOPRIGHT", "BOTTOMRIGHT" } }
 
 M.LIST = { { "mvsm", "MVSM (padrão)" }, { "comic", "Quadrinhos" }, { "pixel", "Pixel (estilo ElvUI)" } }
@@ -18,7 +20,7 @@ M.LOOKS = {
 		ink = { 0.02, 0.02, 0.04 }, weight = { 1, 3, 1, 3 },
 		base = { 0.10, 0.11, 0.17 }, side = { 0.14, 0.15, 0.24 }, chip = { 0.24, 0.27, 0.42 },
 		paper = { 0.96, 0.94, 0.86 }, hover = { 1, 0.84, 0.15, 0.22 }, dots = true, bars = true,
-		heading = ROOT .. "Fonts\\Bangers-Regular.ttf", font = ROOT .. "Fonts\\ComicNeue-Bold.ttf", texture = "MVSM Retícula",
+		heading = ROOT .. "Fonts\\Bangers-Regular.ttf", font = ROOT .. "Fonts\\ComicNeue-Bold.ttf", texture = "SVUI Halftone",
 	},
 	pixel = {
 		ink = { 0, 0, 0 }, weight = { 1, 1, 1, 1 },
@@ -109,6 +111,7 @@ local function Outline(frame, around, layer, gap, color, weight)
 end
 
 local STRIP = 110 -- altura da faixa de retícula no pé da janela
+local RAYS = 64 -- altura dos raios atrás do título
 
 --- Acabamento de uma janela inteira. O filete e a tinta ficam por fora, para não cobrir nada dela.
 function M.Window(frame, state, accent)
@@ -132,8 +135,17 @@ function M.Window(frame, state, accent)
 		state.strip:SetHeight(STRIP)
 		state.strip:SetTexture(ROOT .. "Textures\\reticula-faixa.tga", "REPEAT", "CLAMP")
 		state.strip:SetHorizTile(true)
+		state.rays = frame:CreateTexture(nil, "BACKGROUND", nil, -7)
+		state.rays.ignoreInLayout = true
+		state.rays:SetPoint("TOPLEFT")
+		state.rays:SetPoint("TOPRIGHT")
+		state.rays:SetHeight(RAYS)
+		state.rays:SetTexture(VILLAIN .. "UNIT-BG2.blp")
 	end
-	if state.strip then state.strip:SetVertexColor(accent.r, accent.g, accent.b, 0.28) end
+	if state.strip then
+		state.strip:SetVertexColor(accent.r, accent.g, accent.b, 0.28)
+		state.rays:SetVertexColor(accent.r, accent.g, accent.b, 0.3)
+	end
 end
 
 --- Fonte de título do tema para textos grandes, ou nil.
@@ -148,6 +160,13 @@ function M.Title(text)
 	if not (look and look.heading) or NO_LATIN[GetLocale()] then return end
 	local _, size, flags = text:GetFont()
 	text:SetFont(look.heading, (size or 12) + 3, flags or "")
+end
+
+--- Quem já usava o Quadrinhos com a nossa retícula passa uma vez para a barra original do SuperVillain UI.
+function M.Migrate(db)
+	if db.comicOriginal then return end
+	db.comicOriginal = true
+	if db.theme == "comic" and db.styleTexture == "MVSM Retícula" then db.styleTexture = M.LOOKS.comic.texture end
 end
 
 --- Troca o tema. Guarda a fonte e a textura de antes e as devolve na volta; o que você mudou no meio fica.
@@ -181,9 +200,14 @@ function M.Pop()
 		burst:SetPoint("CENTER", 300, 110)
 		burst:SetFrameStrata("HIGH")
 		burst:Hide()
-		local art = burst:CreateTexture(nil, "ARTWORK")
-		art:SetAllPoints()
-		art:SetTexture(ROOT .. "Textures\\estouro.tga")
+		local rays = burst:CreateTexture(nil, "BACKGROUND")
+		rays:SetPoint("CENTER")
+		rays:SetSize(250, 250)
+		rays:SetTexture(VILLAIN .. "ALERT-BURST.blp")
+		local star = burst:CreateTexture(nil, "ARTWORK")
+		star:SetAllPoints()
+		star:SetTexture(VILLAIN .. "ALERT-ICON-BORDER.blp")
+		star:SetVertexColor(1, 0.82, 0.12) -- o miolo é branco; o contorno preto não muda
 		burst.text = burst:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
 		burst.text:SetPoint("CENTER")
 		burst.text:SetFont(M.LOOKS.comic.heading, 34, "OUTLINE")
@@ -226,7 +250,13 @@ local function Ink(look)
 			end
 		end
 	end
-	for _, b in ipairs(ns.modules.frames.Buttons()) do Outline(b, b.back, "BORDER", 0, look.ink, { 2, 4, 2, 4 }) end
+	for _, b in ipairs(ns.modules.frames.Buttons()) do
+		Outline(b, b.back, "BORDER", 0, look.ink, { 2, 4, 2, 4 })
+		local lost = b:CreateTexture(nil, "BACKGROUND", nil, 1) -- aparece onde a vida já caiu
+		lost:SetAllPoints(b.health)
+		lost:SetTexture(VILLAIN .. "UNIT-BG3.blp")
+		lost:SetVertexColor(0.8, 0.85, 1, 0.8)
+	end
 end
 
 function M.Init()

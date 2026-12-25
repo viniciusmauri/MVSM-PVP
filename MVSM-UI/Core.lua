@@ -197,6 +197,7 @@ events:SetScript("OnEvent", function(_, event, arg1)
 			for key, value in pairs(DEFAULTS) do
 				if MVSMPVPDB[key] == nil then MVSMPVPDB[key] = value end
 			end
+			ns.modules.themes.Migrate(MVSMPVPDB)
 			ns.db = MVSMPVPDB
 		end
 	elseif event == "PLAYER_LOGIN" then
