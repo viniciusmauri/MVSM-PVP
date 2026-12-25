@@ -226,7 +226,8 @@ local function BuildChatBox(page)
 	button = Button(page, "", 230, function() chat.Stamp(not chat.Stamp()) Label() end)
 	button:SetPoint("TOPLEFT", 280, -180)
 	Label()
-	Note(page, 0, -224, T("Dentro da arena o jogo esconde parte das mensagens dos addons: ali o texto fica como veio."))
+	Toggle(page, "chatShort", 0, -224, T("Nomes curtos de canal"), T("[2] no lugar de [2. Comércio]"), chat.ShortRefresh)
+	Note(page, 0, -270, T("Dentro da arena o jogo esconde parte das mensagens dos addons: ali o texto fica como veio."))
 end
 
 local function BuildGold(page)

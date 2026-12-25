@@ -52,7 +52,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	arenatime = true, arenaRemaining = true, arenaSight = true, arenatimeX = 0, arenatimeY = 290,
 	talents = true, talentRemind = true, builds = {}, talentCodes = {}, talentMode = "solo",
 	meter = true, meterFlat = true,
-	chatbox = true, chatUrl = true, chatCopy = true, chatClean = true, chatNoFade = false, chatLong = true, chatTop = false, chatFont = 0,
+	chatbox = true, chatUrl = true, chatCopy = true, chatClean = true, chatNoFade = false, chatLong = true, chatTop = false, chatShort = false, chatFont = 0,
 	lfg = true, regions = true, regionRealm = false, lfgRegions = {}, lfgRating = 0, lfgScore = 0, lfgAge = 0, lfgRole = false, lfgHealer = false, lfgTank = false, lfgClass = false, lfgHide = false,
 	party = true, partyPlace = "game",
 	healframes = true, healWidth = 150, healHeight = 52, healGap = 4, healSide = false, healIcon = 18, healText = "percent", healFade = 40,
