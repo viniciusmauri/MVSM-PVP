@@ -73,6 +73,9 @@ Gold.lua
 GoldItems.lua
 GoldMinimap.lua
 Profiles.lua
+Graphics.lua
+Weekly.lua
+GoldBank.lua
 Minimap.lua
 Options.lua
 OptionsExtra.lua

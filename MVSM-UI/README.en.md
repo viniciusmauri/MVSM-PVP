@@ -54,6 +54,9 @@ Author: Mauri. Version: 1.3.0.
 - Mythic+: timer with +2 and +3 cutoffs, each boss time compared to your best run, deaths and enemy forces, in place of the game's block; slots the keystone. Off while another addon with the same job is enabled.
 - Move windows: drag the game windows, resize with Ctrl + wheel and go back with Ctrl + right-click. The place is remembered. Leaves alone what Edit Mode already controls.
 - One-click profiles for DPS, healer (PvP) and tank (PvE): set up the game and the addon and keep what you had so you can go back.
+- Graphics by place: Light, Balanced and Pretty profiles in one click, or an automatic switch on entering an arena, BG, dungeon, raid, Delve or the world, and back to your own settings. Changes shadows, water, SSAO, depth, effects, distance and ground clutter, in both the normal and the raid and BG options of the game. Leaves ground effects, spells, particles, outline, textures and resolution alone. No place is set by default. Only tested in simulation. Off while another addon with the same job is enabled.
+- Characters' week: panel (/mvsm week) with one row per character: item level, Solo Shuffle rating and rounds this week, Honor, Conquest, Great Vault and Mythic+ key; other brackets show on hover. Each character has to log in once. Only tested in simulation. Off while another addon with the same job is enabled.
+- Gold target: when you open the bank, deposits what exceeds the chosen amount to the Warband Bank and withdraws what is missing, per character or for all. Acts once per opening; Shift skips; with no amount set it does nothing. Only tested in simulation. Off while another addon with the same job is enabled.
 - Messages: keeps up to 30 whisper conversations (character and Battle.net) and replies from the window. Text the game hides inside instances is not stored. Off while another addon with the same job is enabled.
 - Friends: list by groups using the "text#Group" friend note, with whisper, invite and group editing. Off while another addon with the same job is enabled.
 - Big debuffs: crowd control as a large icon on you, your party and the arena frames, plus the enemy's big defensive. Off while another addon with the same job is enabled.
@@ -142,6 +145,9 @@ The main command is /mvsm.
 | /mvsm era | Turns the item expansion module on or off. |
 | /mvsm delves | Opens the Delves panel. |
 | /mvsm wq | Opens the world quest list. |
+| /mvsm week | Opens the characters' week. |
+| /mvsm graphics | Turns graphics by place on or off. |
+| /mvsm goldbank | Turns the gold target on or off. |
 | /mvsm farm | Opens the gold farming session. |
 | /bge | Opens the MVSM BGE options. |
 | /gg | Surrenders the arena, when the game allows it. |

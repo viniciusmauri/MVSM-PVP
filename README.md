@@ -54,6 +54,9 @@ Autor: Mauri. Versão: 1.3.0.
 - Mítica+: cronômetro com cortes de +2 e +3, tempo de cada chefe comparado à sua melhor corrida, mortes e tropas inimigas, no lugar do bloco do jogo; põe a pedra no pedestal. Desliga sozinho com outro addon de mesma função ativo.
 - Mover janelas: arraste as janelas do jogo, mude o tamanho com Ctrl + roda e volte ao original com Ctrl + clique direito. O lugar fica guardado. Não mexe nas que o Modo de Edição já controla.
 - Perfis de um clique para DPS, healer (PvP) e tanque (PvE): acertam o jogo e o addon e guardam o que você tinha para voltar.
+- Gráficos por local: perfis Leve, Equilibrado e Bonito com um clique, ou troca automática ao entrar em arena, BG, dungeon, raide, Delve ou no mundo, com volta aos seus ajustes. Muda sombras, água, SSAO, profundidade, efeitos, distância e vegetação, nas opções normais e nas de raide e BG do jogo. Não mexe em efeitos no chão, magias, partículas, contorno, texturas nem resolução. Vem sem nenhum lugar escolhido. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
+- Semana dos personagens: painel (/mvsm semana) com uma linha por personagem: nível de item, rating e rounds da semana no Solo Shuffle, Honor, Conquest, Great Vault e chave de M+; as outras modalidades aparecem ao passar o mouse. Cada personagem precisa logar uma vez. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
+- Ouro alvo: ao abrir o banco, guarda no Banco da Brigada o que passa do valor escolhido e saca o que falta, por personagem ou para todos. Age uma vez por abertura; Shift pula; sem valor, não faz nada. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Mensagens: guarda até 30 conversas de sussurro (personagem e Battle.net) e responde pela janela. Textos que o jogo esconde dentro de instâncias não são guardados. Desliga sozinho com outro addon de mesma função ativo.
 - Amigos: lista por grupos, usando a anotação "texto#Grupo", com sussurrar, convidar e editar grupos. Desliga sozinho com outro addon de mesma função ativo.
 - Debuffs grandes: CC em ícone grande em você, no grupo e nos frames de arena, e o defensivo grande do inimigo. Desliga sozinho com outro addon de mesma função ativo.
@@ -142,6 +145,9 @@ O comando principal é /mvsm.
 | /mvsm era | Liga ou desliga a expansão dos itens. |
 | /mvsm delves | Abre o painel de Delves. |
 | /mvsm wq | Abre a lista de missões mundiais. |
+| /mvsm semana | Abre a semana dos personagens. |
+| /mvsm graphics | Liga ou desliga os gráficos por local. |
+| /mvsm goldbank | Liga ou desliga o ouro alvo. |
 | /mvsm farm | Abre a sessão de farm de gold. |
 | /bge | Abre as opções do MVSM BGE. |
 | /gg | Desiste da arena, quando o jogo permite. |

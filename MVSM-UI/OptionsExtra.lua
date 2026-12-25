@@ -451,11 +451,98 @@ local function BuildProfiles(page)
 	end
 end
 
+local function BuildGraphics(page)
+	local T, graphics = ns.T, ns.modules.graphics
+	local state, list
+	local function Use(profile)
+		if not ns.Enabled("graphics") then return ns.Print(T("ligue o módulo de gráficos primeiro.")) end
+		graphics.Apply(profile)
+		page.Refresh()
+	end
+	Module(page, "graphics", T("Gráficos por local"), T("Troca as opções pesadas e devolve as suas"))
+	Section(page, 0, -46, T("Trocar agora"))
+	for i, entry in ipairs(graphics.PROFILES) do
+		Button(page, T(entry[2]), 120, function() Use(entry[1]) end):SetPoint("TOPLEFT", (i - 1) * 128, -64)
+	end
+	Button(page, T("Voltar aos meus"), 140, function() Use("own") end):SetPoint("TOPLEFT", 384, -64)
+	state = Text(page, "GameFontNormal", 0, -96, "")
+	Section(page, 0, -122, T("Trocar sozinho ao entrar"))
+	local choices = { { "none", T("Não mexer") }, { "own", T("Os meus ajustes") } }
+	for _, entry in ipairs(graphics.PROFILES) do choices[#choices + 1] = { entry[1], T(entry[2]) } end
+	local drops = {}
+	for i, place in ipairs(graphics.PLACES) do
+		local x, y = (i - 1) % 2 * 270, -140 - math.floor((i - 1) / 2) * 30
+		Text(page, "GameFontHighlight", x, y - 6, T(place[2]))
+		drops[i] = kit.Dropdown(page, x + 116, y, 140, choices, function() return ns.db.gfxPlaces[place[1]] or "none" end, function(value)
+			graphics.SetPlace(place[1], value)
+			page.Refresh()
+		end)
+	end
+	Button(page, T("Usar a sugestão: leve em arena e BG, os meus no resto"), 400, function()
+		graphics.Suggest()
+		for _, drop in ipairs(drops) do drop:GenerateMenu() end
+		page.Refresh()
+	end):SetPoint("TOPLEFT", 0, -234)
+	Section(page, 0, -270, T("O que muda, em níveis"))
+	list = Text(page, "GameFontHighlightSmall", 0, -288, "")
+	list:SetWidth(530)
+	list:SetSpacing(3)
+	page.Refresh = function()
+		state:SetText(T("Em uso: %s"):format(graphics.Name(ns.db.gfxActive)))
+		list:SetText(graphics.Describe())
+	end
+end
+
+local function BuildWeekly(page)
+	local T = ns.T
+	Module(page, "weekly", T("Semana dos personagens"), T("Rating, Conquest, Great Vault e chave de todos"), T("Abrir o painel"),
+		function() ns.modules.weekly.Toggle() end)
+	Note(page, 0, -50, T("Cada personagem precisa logar uma vez. Os outros aparecem como estavam na última vez, e o que é da semana some no reset."))
+	Note(page, 0, -90, T("Passe o mouse numa linha para ver todas as modalidades. Também por /mvsm semana. Posição: Editar UI."))
+end
+
+local function BuildGoldBank(page)
+	local T, bank = ns.T, ns.modules.goldbank
+	Module(page, "goldbank", T("Ouro alvo"), T("Guarda ou saca do Banco da Brigada"))
+	local mine, all
+	--- Caixa de valor: Enter ou o botão grava; vazio desliga.
+	local function Value(y, label, save)
+		Text(page, "GameFontHighlight", 0, y - 6, label)
+		local box
+		local function Commit()
+			local value = bank.Read(box:GetText())
+			if value == nil then return ns.Print(T("digite um valor em ouro, só com números, até %d."):format(bank.MAX)) end
+			save(value)
+			box:ClearFocus()
+			page.Refresh()
+		end
+		box = kit.Input(page, 200, y, 120, Commit)
+		Button(page, T("Guardar"), 90, Commit):SetPoint("TOPLEFT", 330, y)
+		return box
+	end
+	Section(page, 0, -50, T("Quanto ouro deixar na bolsa"))
+	mine = Value(-70, T("Este personagem"), bank.SetMine)
+	all = Value(-102, T("Os outros, sem valor próprio"), function(value) ns.db.goldTargetAll = value end)
+	Text(page, "GameFontHighlight", 0, -140, T("O que fazer"))
+	local modes = {}
+	for i, mode in ipairs(bank.MODES) do modes[i] = { mode[1], T(mode[2]) } end
+	Choice(page, 200, -134, 160, modes, "goldbankMode")
+	Note(page, 0, -176, T("Age uma vez a cada vez que você abre o banco. Vazio: não mexe. Segure Shift ao abrir para pular."))
+	page.Refresh = function()
+		local own = ns.db.goldTargets[ns.modules.stats.Me()]
+		mine:SetText(own and tostring(own) or "")
+		all:SetText(ns.db.goldTargetAll and tostring(ns.db.goldTargetAll) or "")
+	end
+end
+
 --- Páginas deste arquivo, por nome; a Options.lua decide em que grupo cada uma entra.
 function options.Extra()
 	local T = ns.T
 	return {
 		profiles = { T("Perfis"), BuildProfiles },
+		graphics = { T("Gráficos"), BuildGraphics, "graphics" },
+		weekly = { T("Semana"), BuildWeekly, "weekly" },
+		goldbank = { T("Ouro alvo"), BuildGoldBank, "goldbank" },
 		conv = { T("Conveniências"), BuildConv, "conv" },
 		dialogue = { T("Conversa e missões"), BuildDialogue, "dialogue" },
 		queue = { T("Fila e tempo"), BuildQueue, "queue" },

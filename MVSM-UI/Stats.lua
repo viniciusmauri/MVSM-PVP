@@ -5,13 +5,15 @@ local M = {}
 ns.modules.stats = M
 
 -- index do GetPersonalRatedInfo; played/won são as posições dos retornos (Shuffle conta rounds).
+-- week é a posição das partidas da semana; as vitórias vêm logo depois.
 local BRACKETS = {
-	{ index = 1, name = "2v2", played = 4, won = 5 },
-	{ index = 2, name = "3v3", played = 4, won = 5 },
-	{ index = 7, name = "Solo Shuffle", played = 12, won = 13, perSpec = true },
-	{ index = 9, name = "Blitz", played = 4, won = 5, perSpec = true },
-	{ index = 4, name = "RBG", played = 4, won = 5 },
+	{ index = 1, name = "2v2", played = 4, won = 5, week = 6 },
+	{ index = 2, name = "3v3", played = 4, won = 5, week = 6 },
+	{ index = 7, name = "Solo Shuffle", played = 12, won = 13, week = 14, perSpec = true },
+	{ index = 9, name = "Blitz", played = 4, won = 5, week = 6, perSpec = true },
+	{ index = 4, name = "RBG", played = 4, won = 5, week = 6 },
 }
+M.BRACKETS = BRACKETS
 local HISTORY_LIMIT = 200
 
 local matchID = 0 -- muda a cada tela de carregamento: junta as atualizações de uma mesma partida
@@ -30,9 +32,14 @@ local function FullName(name, realm)
 	return name .. "-" .. ((realm and realm ~= "") and realm or GetNormalizedRealmName() or "?")
 end
 
+--- Chave do personagem logado no banco da conta.
+function M.Me()
+	return FullName(UnitFullName("player"))
+end
+
 --- Registro do personagem atual no banco da conta.
 local function Char()
-	local key = FullName(UnitFullName("player"))
+	local key = M.Me()
 	local char = ns.db.chars[key]
 	if not char then
 		char = { ratings = {}, history = {} }
@@ -42,16 +49,24 @@ local function Char()
 	return char
 end
 
+M.Char = Char
+
+--- Nome da modalidade no registro; as que têm rating por spec levam o nome da spec em uso.
+function M.Key(bracket)
+	if not bracket.perSpec then return bracket.name end
+	local index = C_SpecializationInfo.GetSpecialization() -- personagem sem spec escolhida
+	local spec = index and select(2, C_SpecializationInfo.GetSpecializationInfo(index)) or "?"
+	return bracket.name .. " " .. spec
+end
+
 --- Compara o rating atual com o último visto e grava uma linha no histórico quando houve partida.
 local function Snapshot()
 	local char = Char()
-	local index = C_SpecializationInfo.GetSpecialization() -- personagem sem spec escolhida
-	local spec = index and select(2, C_SpecializationInfo.GetSpecializationInfo(index)) or "?"
 	for _, bracket in ipairs(BRACKETS) do
 		local info = { GetPersonalRatedInfo(bracket.index) }
 		local rating, played, won = info[1], info[bracket.played], info[bracket.won]
 		if rating and played then
-			local key = bracket.perSpec and (bracket.name .. " " .. spec) or bracket.name
+			local key = M.Key(bracket)
 			local old = char.ratings[key]
 			char.ratings[key] = { rating = rating, played = played, won = won or 0, best = info[2] }
 			-- Mais de 6 rounds/partidas de uma vez não é uma partida só (dados atrasados do servidor): não registra.

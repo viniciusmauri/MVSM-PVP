@@ -1086,7 +1086,7 @@ end
 
 -- peças usadas pelas abas da OptionsExtra.lua e pelo filtro de grupos
 M.kit = { Text = Text, Button = Button, Toggle = Toggle, Stepper = Stepper, Dropdown = Dropdown, Choice = Choice,
-	Section = Section, Note = Note, Module = Module, ColorButton = ColorButton, Switcher = Switcher }
+	Section = Section, Note = Note, Module = Module, ColorButton = ColorButton, Switcher = Switcher, Input = Input }
 
 --- Botão do menu lateral: nome à esquerda e faixa de destaque quando aberto.
 local function Tab(parent, label, y, onClick)
@@ -1238,7 +1238,7 @@ local function Build()
 	local y = -72
 	for _, section in ipairs({
 		{ T("Geral"), {
-			{ T("Addon"), { { T("Geral"), BuildGeneral }, extra.profiles, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Erros"), BuildBugs, "bugs" } } },
+			{ T("Addon"), { { T("Geral"), BuildGeneral }, extra.profiles, extra.graphics, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Erros"), BuildBugs, "bugs" } } },
 			{ T("Janelas"), { { T("Visual das janelas"), M.BuildWindows }, { T("Mover janelas"), M.BuildMove, "move" } } } } },
 		{ "PvP", {
 			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, extra.burst, ns.modules.voice.HAS and { T("Voz"), BuildVoice, "voice" } or nil } },
@@ -1249,8 +1249,8 @@ local function Build()
 			{ T("Interface"), { { T("Visual"), BuildStyle, "style" },{ T("Retratos"), BuildGameFrames, "gameframes" }, { T("Extras"), BuildGameExtras, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
 			{ T("Aliados"), { extra.healframes, extra.party, { T("Healer"), BuildHealer, "healer" } } },
 			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates, extra.plateauras } },
-			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" }, extra.upgrade } },
-			{ T("Mapa"), { { T("Waypoints"), BuildWay, "way" }, extra.gold } } } },
+			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" }, extra.upgrade, extra.weekly } },
+			{ T("Mapa"), { { T("Waypoints"), BuildWay, "way" }, extra.gold, extra.goldbank } } } },
 		{ T("Social e itens"), {
 			{ T("Conversa e grupos"), { extra.chatbox, { T("Mensagens"), BuildChat, "chat" }, { T("Amigos"), BuildFriends, "friends" }, extra.lfg } },
 			{ T("Itens"), { { T("Bolsas"), BuildBags, "bags" }, { T("Coleções"), BuildCollections, "collections" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" }, { T("Leilões"), BuildAuction, "auction" }, extra.conv, extra.dialogue } } } },
