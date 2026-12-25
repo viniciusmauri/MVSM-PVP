@@ -306,7 +306,11 @@ function M.Healer(parent, anchor, unit, size, point, relative, x, y, on)
 		local healer = spec and spec ~= 0 and select(5, GetSpecializationInfoByID(spec)) == "HEALER"
 		icons[i]:SetSize(size, size)
 		icons[i]:SetShown(healer and true or false)
-		if healer then icons[i]:SetAlphaFromBoolean(UnitIsUnit(unit, "arena" .. i), 1, 0) end
+		if healer then
+			-- o jogo pode recusar a comparação com tokens da arena: sem resposta, sem marca
+			local ok, same = pcall(UnitIsUnit, unit, "arena" .. i)
+			if ok then icons[i]:SetAlphaFromBoolean(same, 1, 0) else icons[i]:Hide() end
+		end
 	end
 	local role = exists and UnitGroupRolesAssigned(unit)
 	icons[4]:SetSize(size, size)
