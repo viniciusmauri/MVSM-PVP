@@ -35,6 +35,7 @@ BagWindow.lua
 Character.lua
 GameFrames.lua
 InfoBar.lua
+Themes.lua
 Style.lua
 Windows.lua
 MoveWindows.lua

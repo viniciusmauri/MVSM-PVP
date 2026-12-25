@@ -9,6 +9,7 @@ local WHITE = "Interface\\Buttons\\WHITE8X8"
 local ON, OFF = { 0.36, 0.68, 0.34 }, { 0.74, 0.27, 0.22 } -- habilitado e desabilitado
 local BRASS, PARCHMENT, FADED = { 1, 1, 1 }, { 0.90, 0.90, 0.91 }, { 0.58, 0.58, 0.61 }
 local NEUTRAL = { 0, 0, 0 }
+local CHIP, LINE = { 0.17, 0.17, 0.19 }, { 0.38, 0.38, 0.42 } -- fundo e contorno do que se clica
 local accent, title = { 1, 1, 1 }, { 1, 1, 1 } -- cor da classe, preenchida ao criar a janela
 local TEXT_COLOR = { GameFontHighlight = PARCHMENT, GameFontDisable = FADED, GameFontDisableSmall = FADED,
 	GameFontNormal = title, GameFontNormalSmall = title }
@@ -65,6 +66,14 @@ local function Chip(button)
 	button.bg = Fill(button, "BACKGROUND", 0.17, 0.17, 0.19)
 	button.bg:SetAllPoints()
 	button.edge = Edge(button, "BORDER", 0.38, 0.38, 0.42)
+	local look = ns.modules.themes.Get()
+	if look then
+		ns.modules.themes.Chip(button.bg)
+		for i, line in ipairs(button.edge) do
+			line:SetVertexColor(look.ink[1], look.ink[2], look.ink[3], 1)
+			if i <= 2 then line:SetHeight(look.weight[i]) else line:SetWidth(look.weight[i]) end
+		end
+	end
 	Fill(button, "HIGHLIGHT", 1, 1, 1, 0.1):SetAllPoints()
 	Edge(button, "HIGHLIGHT", BRASS[1], BRASS[2], BRASS[3])
 end
@@ -73,13 +82,15 @@ end
 local function Choose(tab, on, color)
 	color = color or accent
 	local r, g, b = color[1], color[2], color[3]
+	local look = ns.modules.themes.Get()
+	local chip, edge = look and look.chip or CHIP, look and look.ink or LINE
 	if on then
 		tab.bg:SetVertexColor(0.1 + r * 0.25, 0.1 + g * 0.25, 0.1 + b * 0.25, 1)
 	else
-		tab.bg:SetVertexColor(0.17, 0.17, 0.19, 1)
+		tab.bg:SetVertexColor(chip[1], chip[2], chip[3], 1)
 	end
 	for _, line in ipairs(tab.edge) do
-		if on then line:SetVertexColor(r, g, b, 1) else line:SetVertexColor(0.38, 0.38, 0.42, 1) end
+		if on then line:SetVertexColor(r, g, b, 1) else line:SetVertexColor(edge[1], edge[2], edge[3], 1) end
 	end
 	if tab.line then tab.line:SetShown(on) end
 	tab.text:SetAlpha(on and 1 or 0.8)
@@ -916,6 +927,11 @@ local function BuildStyle(page)
 	local T = ns.T
 	local style = ns.modules.style
 	Module(page, "style", T("Identidade visual"), T("Vale para a interface toda"))
+	local themes, choices = ns.modules.themes, {}
+	for i, theme in ipairs(themes.LIST) do choices[i] = { theme[1], T(theme[2]) } end
+	Text(page, "GameFontHighlight", 290, -6, T("Tema"))
+	Dropdown(page, 340, 0, 190, choices, function() return ns.db.theme end, themes.Set)
+	Text(page, "GameFontDisableSmall", 340, -28, T("Vale depois de Aplicar (recarregar)"))
 	local function Label(y, value) Text(page, "GameFontHighlight", 0, y - 6, value) end
 	Section(page, 0, -46, T("ESTILOS PRONTOS (aplica em tudo)"))
 	for i, preset in ipairs(style.PRESETS) do
@@ -940,6 +956,9 @@ local function BuildStyle(page)
 	ColorButton(page, 240, -306, T("Escolher a cor própria"), "healthColor", style.Bars)
 	Note(page, 0, -346, T("A volta à fonte, textura ou cor do jogo pede Aplicar (recarregar)."))
 	Note(page, 0, -384, T("Nomes e escala ficam na aba de cada item; posições, em Editar UI."))
+	Section(page, 0, -424, T("Tema Quadrinhos"))
+	Toggle(page, "comicPop", 0, -442, T("Estouro a cada abate com honra"), T("POW! ao lado do personagem, por 1 segundo"))
+	Button(page, T("Testar"), 150, themes.Pop):SetPoint("TOPLEFT", 380, -446)
 end
 
 --- Página da interface moderna, aberta pelo botão no topo da janela.
@@ -1093,6 +1112,8 @@ local function Palette()
 	local c = ns.modules.style.Accent()
 	BRASS[1], BRASS[2], BRASS[3] = c.r * 0.85, c.g * 0.85, c.b * 0.85
 	title[1], title[2], title[3] = ns.modules.style.Light()
+	-- o fundo dos temas é mais claro ou mais neutro: a cor de destaque escura não se lê em letra pequena
+	if ns.modules.themes.Get() then BRASS[1], BRASS[2], BRASS[3] = title[1], title[2], title[3] end
 end
 
 --- Moldura comum das janelas do addon: fundo e borda na cor da classe.
@@ -1120,7 +1141,9 @@ local function Build()
 	panel:SetScript("OnDragStop", panel.StopMovingOrSizing)
 
 	ns.Skin(panel)
-	local side = Fill(panel, "BORDER", 0.09, 0.09, 0.1)
+	local look = ns.modules.themes.Get()
+	local tone = look and look.side or { 0.09, 0.09, 0.1 }
+	local side = Fill(panel, "BORDER", tone[1], tone[2], tone[3])
 	side:SetPoint("TOPLEFT", 1, -1)
 	side:SetPoint("BOTTOMLEFT", 1, 1)
 	side:SetWidth(199)

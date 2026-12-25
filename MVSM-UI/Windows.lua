@@ -562,7 +562,11 @@ local function Dress(frame, kind)
 		if over and not IsLayout(parent) then style.Box(parent, 0, 0, 0, 0, 0.06, 0.06, 0.065, ns.db.modernAlpha / 100) end
 		seen[frame.NineSlice] = true
 		local c, title = style.Accent(), frame.TitleText or frame.TitleContainer and frame.TitleContainer.TitleText
-		if title and title.SetTextColor then title:SetTextColor(c.r, c.g, c.b) end
+		if title and title.SetTextColor then
+			title:SetTextColor(c.r, c.g, c.b)
+			if ns.modules.themes.Get() then title:SetTextColor(style.Light()) end
+			ns.modules.themes.Title(title)
+		end
 	elseif IsNineSlice(frame) then
 		NineSlice(frame)
 	elseif IsTexture(frame.TopLeftCorner) and IsTexture(frame.TopBorder) then
@@ -685,7 +689,8 @@ local MENU = { ["common-dropdown-bg"] = true, ["common-dropdown-c-bg"] = true }
 local function Menu(menu)
 	for _, region in ipairs({ menu:GetRegions() }) do
 		if region:GetObjectType() == "Texture" and MENU[region:GetAtlas() or ""] then
-			region:SetColorTexture(0.06, 0.06, 0.065, 0.97)
+			local r, g, b = style.Base()
+			region:SetColorTexture(r, g, b, 0.97)
 		end
 	end
 end

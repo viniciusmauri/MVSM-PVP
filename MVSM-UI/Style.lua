@@ -56,7 +56,8 @@ function ns.Font(text, size)
 	local path = ns.db.styleFont
 	if path == 0 then path = "Interface\\AddOns\\MVSM-UI\\Fonts\\PTSansNarrow-Bold.ttf" end
 	local _, current, flags = text:GetFont()
-	text:SetFont(path, size or current or 12, flags or "")
+	size = size or current or 12
+	text:SetFont(ns.modules.themes.Heading(size) or path, size, flags or "")
 	return text
 end
 
@@ -65,14 +66,20 @@ local function Box(frame, x1, y1, x2, y2, r, g, b, alpha)
 	local back = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
 	back:SetPoint("TOPLEFT", x1, y1)
 	back:SetPoint("BOTTOMRIGHT", x2, y2)
-	back:SetColorTexture(r or 0.11, g or 0.11, b or 0.12, alpha or 1)
+	local look = ns.modules.themes.Get()
+	if look then
+		ns.modules.themes.Fill(back, r or 0.11, g or 0.11, b or 0.12, alpha or 1)
+	else
+		back:SetColorTexture(r or 0.11, g or 0.11, b or 0.12, alpha or 1)
+	end
 	local parts = { back }
 	for i, side in ipairs(BORDER) do
 		local line = frame:CreateTexture(nil, "BORDER")
 		line:SetPoint(side[1], back, side[1])
 		line:SetPoint(side[2], back, side[2])
-		line:SetColorTexture(1, 1, 1, 0.09)
-		if i <= 2 then PixelUtil.SetHeight(line, 1) else PixelUtil.SetWidth(line, 1) end
+		if look then line:SetColorTexture(look.ink[1], look.ink[2], look.ink[3], 1) else line:SetColorTexture(1, 1, 1, 0.09) end
+		local size = look and look.weight[i] or 1
+		if i <= 2 then PixelUtil.SetHeight(line, size) else PixelUtil.SetWidth(line, size) end
 		parts[i + 1] = line
 	end
 	return parts
@@ -88,7 +95,8 @@ local function Hover(frame, x1, y1, x2, y2)
 	local glow = frame:CreateTexture(nil, "HIGHLIGHT")
 	glow:SetPoint("TOPLEFT", x1, y1)
 	glow:SetPoint("BOTTOMRIGHT", x2, y2)
-	glow:SetColorTexture(1, 1, 1, 0.08)
+	local look = ns.modules.themes.Get()
+	if look then glow:SetColorTexture(unpack(look.hover)) else glow:SetColorTexture(1, 1, 1, 0.08) end
 	return glow
 end
 
@@ -269,6 +277,13 @@ local function Flatten(inset)
 	Hide(inset.NineSlice)
 end
 
+--- Cor de fundo das janelas no tema em uso.
+function M.Base()
+	local look = ns.modules.themes.Get()
+	if look then return look.base[1], look.base[2], look.base[3] end
+	return 0.06, 0.06, 0.065
+end
+
 --- Veste uma janela: apaga a arte do jogo e desenha o fundo liso com o filete em cima.
 function M.Theme(frame, over)
 	local t = themed[frame]
@@ -288,8 +303,10 @@ function M.Theme(frame, over)
 		t.over = over -- moldura acima do conteúdo: só o contorno
 		themed[frame] = t
 	end
-	t.back:SetColorTexture(0.06, 0.06, 0.065, t.over and 0 or ns.db.modernAlpha / 100)
+	local r, g, b = M.Base()
+	t.back:SetColorTexture(r, g, b, t.over and 0 or ns.db.modernAlpha / 100)
 	for _, line in ipairs(t.lines) do line:SetColorTexture(0, 0, 0, 1) end
+	if ns.modules.themes.Get() then ns.modules.themes.Window(frame, t, M.Accent()) end
 	for _, key in ipairs(PARTS) do Hide(frame[key]) end
 	Flatten(frame.Inset)
 end
