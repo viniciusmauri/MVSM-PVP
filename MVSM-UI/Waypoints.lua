@@ -101,6 +101,7 @@ local function QuestPoint()
 	for _, quest in ipairs(C_QuestLog.GetQuestsOnMap(mapID) or {}) do
 		if quest.questID == questID then return mapID, quest.x, quest.y end
 	end
+	return ns.route.Spot(questID)
 end
 
 --- Lê o destino: o pino do jogo (pode ter sido posto pelo mapa) ou a missão marcada.

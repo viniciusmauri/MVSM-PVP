@@ -38,7 +38,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	bags = true, bagTooltip = true, bagWindow = true, inventory = {}, warband = {},
 	era = true, eraTooltip = true, eraProfessions = true, eraTag = false, eraKey = "none", eraUses = {}, eraBuild = {},
 	guide = true, guideAuto = true, guideStory = true, guideTab = "level", guideX = -420, guideY = -60,
-	worldquests = true, wqMap = true, wqKinds = {}, wqSort = "time", wqX = 420, wqY = 120,
+	worldquests = true, wqMap = true, wqKinds = {}, wqSort = "time", wqRoute = {}, wqX = 420, wqY = 120,
 	dialogue = true, dialogueKeys = true, dialogueKey = "space", dialogueSize = 16, dialogueRewards = true,
 	delves = true, delvesKey = true, delvesMap = false, delvesX = 420, delvesY = -120,
 	keytimer = true, keyDock = true, keySlot = true, keyX = 420, keyY = 100, keyBest = {},

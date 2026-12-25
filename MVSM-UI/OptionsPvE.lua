@@ -43,6 +43,7 @@ function options.BuildWorldQuests(page)
 	kit.Toggle(page, "wqMap", 0, -50, T("Abrir junto com o mapa"), T("Com o mapa em janela"))
 	kit.Note(page, 0, -104, T("Mostra as missões da zona ou do continente aberto no mapa, com recompensa e tempo que falta. Filtro e ordem ficam no próprio painel."))
 	kit.Note(page, 0, -148, T("Clique para seguir no rastreador do jogo, clique direito para deixar de seguir e Shift+clique para pôr o marcador no mapa. Também por /mvsm wq."))
+	kit.Note(page, 0, -192, T("Rota: Ctrl+clique escolhe as missões, ou use a lista inteira. A ordem é a do caminho mais curto em linha reta, e o marcador passa para a próxima quando você termina uma. Pular deixa a parada para o fim."))
 end
 
 function options.BuildGuide(page)

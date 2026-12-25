@@ -12,7 +12,7 @@ local ROWS, WIDTH, HEIGHT = 12, 330, 34
 M.KINDS = { { "gear", "Equipamento" }, { "gold", "Ouro" }, { "rep", "Reputação" }, { "mats", "Materiais" }, { "coin", "Moedas" },
 	{ "pvp", "PvP" }, { "pet", "Batalha de mascotes" }, { "other", "Outras" } }
 
-local SORTS = { { "time", "Acaba antes" }, { "zone", "Por zona" }, { "kind", "Por recompensa" } }
+local SORTS = { { "time", "Acaba antes" }, { "zone", "Por zona" }, { "kind", "Por recompensa" }, { "route", "Pela rota" } }
 
 local window, onMap
 local offset = 0
@@ -121,6 +121,10 @@ function M.List(mapID)
 	local sort = ns.db.wqSort
 	table.sort(out, function(a, b)
 		if sort == "zone" and a.zone ~= b.zone then return a.zone < b.zone end
+		if sort == "route" then
+			local one, two = ns.route.Index(a.id) or math.huge, ns.route.Index(b.id) or math.huge
+			if one ~= two then return one < two end
+		end
 		if sort == "kind" and a.rank ~= b.rank then return a.rank < b.rank end
 		if a.minutes ~= b.minutes then return a.minutes < b.minutes end
 		return a.id < b.id
@@ -156,6 +160,16 @@ end
 
 -- Painel -------------------------------------------------------------------------------------------
 
+--- Rodapé: a próxima parada e os botões que cabem agora.
+local function Foot()
+	local left, stop = ns.route.Left()
+	window.next:SetText(stop and ns.T("Próxima: %s"):format(stop.name) or ns.T("Ctrl + clique põe uma missão na rota."))
+	window.all.text:SetText(left > 0 and ns.T("Juntar a lista") or ns.T("Rota com a lista"))
+	window.all:SetShown(#list > 0)
+	window.skip:SetShown(left > 1)
+	window.clear:SetShown(left > 0)
+end
+
 local function Rows()
 	offset = math.max(0, math.min(offset, #list - ROWS))
 	local c = ns.modules.style.Accent()
@@ -166,7 +180,8 @@ local function Rows()
 		if quest then
 			row.icon:SetTexture(quest.icon or 134400)
 			row.icon:SetDesaturated(quest.waiting)
-			row.name:SetText((quest.elite and "|cffffc733+|r " or "") .. quest.name)
+			local place = ns.route.Index(quest.id)
+			row.name:SetText((place and "|cffffffff" .. place .. ".|r " or "") .. (quest.elite and "|cffffc733+|r " or "") .. quest.name)
 			row.zone:SetText(quest.zone)
 			row.reward:SetText(quest.text)
 			row.time:SetText(M.Time(quest.minutes))
@@ -177,7 +192,8 @@ local function Rows()
 	end
 	window.count:SetText(#list > ROWS and ("%d-%d / %d"):format(offset + 1, offset + ROWS, #list) or tostring(#list))
 	window.empty:SetShown(#list == 0)
-	window:SetHeight(84 + math.max(1, math.min(ROWS, #list)) * HEIGHT)
+	window:SetHeight(84 + math.max(1, math.min(ROWS, #list)) * HEIGHT + 56)
+	Foot()
 end
 
 local tries = 0 -- voltas esperando recompensa; o jogo às vezes nunca responde
@@ -209,7 +225,7 @@ local function Tooltip(row)
 	GameTooltip:AddLine(quest.zone .. ", " .. M.Time(quest.minutes), 0.8, 0.8, 0.8)
 	for _, line in ipairs(quest.lines) do GameTooltip:AddLine(line, 1, 1, 1) end
 	if quest.waiting then GameTooltip:AddLine(ns.T("Carregando a recompensa..."), 0.6, 0.6, 0.6) end
-	GameTooltip:AddLine(ns.T("Clique: seguir. Direito: deixar de seguir. Shift: marcador no mapa."), 0.6, 0.6, 0.6, true)
+	GameTooltip:AddLine(ns.T("Clique: seguir. Direito: deixar de seguir. Shift: marcador no mapa. Ctrl: pôr ou tirar da rota."), 0.6, 0.6, 0.6, true)
 	GameTooltip:Show()
 end
 
@@ -218,6 +234,9 @@ local function Click(row, mouse)
 	if not quest then return end
 	if mouse == "RightButton" then
 		C_QuestLog.RemoveWorldQuestWatch(quest.id)
+	elseif IsControlKeyDown() then
+		ns.route.Toggle(quest)
+		if ns.db.wqSort == "route" then return M.Draw() end
 	elseif IsShiftKeyDown() then
 		M.Pin(quest)
 	else
@@ -285,6 +304,27 @@ local function Menus()
 	ns.modules.options.kit.Choice(window, 168, -38, 154, sorts, "wqSort", Reset)
 end
 
+--- Botões da rota, no pé do painel.
+local function RouteButtons()
+	local T, Button = ns.T, ns.modules.options.kit.Button
+	window.next = Label(window, "GameFontDisable", 12, "BOTTOMLEFT", 10, 38, WIDTH - 20)
+	window.all = Button(window, "", 130, function()
+		ns.route.AddAll(list)
+		M.Draw()
+	end)
+	window.all:SetPoint("BOTTOMLEFT", 8, 8)
+	window.skip = Button(window, T("Pular"), 80, function()
+		ns.route.Skip()
+		M.Draw()
+	end)
+	window.skip:SetPoint("BOTTOMRIGHT", -92, 8)
+	window.clear = Button(window, T("Limpar"), 80, function()
+		ns.route.Clear()
+		M.Draw()
+	end)
+	window.clear:SetPoint("BOTTOMRIGHT", -8, 8)
+end
+
 -- só escutados com o painel aberto
 local EVENTS = { "QUEST_LOG_UPDATE", "QUEST_WATCH_LIST_CHANGED", "QUEST_TURNED_IN", "ZONE_CHANGED_NEW_AREA" }
 
@@ -307,6 +347,7 @@ local function Create()
 	Menus()
 	window.empty = Label(window, "GameFontDisable", 12, "TOPLEFT", 10, -84, WIDTH - 20)
 	window.empty:SetText(ns.T("Nenhuma missão aqui. Abra o mapa de uma zona ou continente."))
+	RouteButtons()
 	window.rows = {}
 	for i = 1, ROWS do window.rows[i] = Row(i) end
 
@@ -325,7 +366,9 @@ local function Create()
 		Reset()
 	end)
 	window:SetScript("OnHide", function(self) self:UnregisterAllEvents() end)
-	window:SetScript("OnEvent", function() window.Later(0.5) end)
+	window:SetScript("OnEvent", function(_, event)
+		window.Later(event == "QUEST_TURNED_IN" and 1.2 or 0.5) -- a rota se refaz um segundo depois da entrega
+	end)
 	window:Hide()
 	ns.modules.own.Add(window, { lock = { -32, -8 }, x = "wqX", y = "wqY", start = { 420, 120 }, half = 150,
 		dock = function() return onMap end,
@@ -378,6 +421,7 @@ table.insert(ns.modules.unlock.ELEMENTS, { "Missões mundiais", WIDTH, 300, func
 
 function M.Init()
 	if not ns.Enabled("worldquests") or not WorldMapFrame then return end
+	ns.route.Init()
 	WorldMapFrame:HookScript("OnShow", FollowMap)
 	WorldMapFrame:HookScript("OnHide", FollowMap)
 	hooksecurefunc(WorldMapFrame, "SynchronizeDisplayState", FollowMap)

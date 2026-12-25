@@ -69,6 +69,7 @@ PartyOrder.lua
 HealFrames.lua
 Delves.lua
 WorldQuests.lua
+WorldRoute.lua
 KeyTimer.lua
 PlatesExtra.lua
 PlateAuras.lua
