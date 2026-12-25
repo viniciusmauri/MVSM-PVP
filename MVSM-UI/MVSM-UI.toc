@@ -35,6 +35,7 @@ Style.lua
 Windows.lua
 MoveWindows.lua
 BgeMenu.lua
+Collections.lua
 Media.lua
 CombatText.lua
 AddonList.lua

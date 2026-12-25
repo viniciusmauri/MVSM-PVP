@@ -6,8 +6,8 @@ local EN = {
 	[" ligado"] = " on",
 	[" desligado"] = " off",
 	[". Use /reload para aplicar."] = ". Type /reload to apply.",
-	["/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move, /mvsm farm"] =
-		"/mvsm (window), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y name, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move, /mvsm farm",
+	["/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections, /mvsm farm"] =
+		"/mvsm (window), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y name, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections, /mvsm farm",
 	["%s desligado porque %s está ativo."] = "%s is off because %s is enabled.",
 	["este cliente não tem AddAuraSound, avisos de voz desligados."] = "this client has no AddAuraSound, voice alerts are off.",
 	["HEALER FORA DE ALCANCE"] = "HEALER OUT OF RANGE",
@@ -26,6 +26,17 @@ local EN = {
 	["VOZ"] = "VOICE",
 	["FRAMES DE ARENA"] = "ARENA FRAMES",
 	["Idioma"] = "Language",
+	["Coleções"] = "Collections",
+	["Montarias de PvP e brinquedos favoritos"] = "PvP mounts and favorite toys",
+	["Brinquedos favoritos primeiro"] = "Favorite toys first",
+	["Em combate vale a ordem do jogo"] = "In combat the game's order applies",
+	["Em Montarias, a lista PvP mostra só as que você já tem: Vicious, Gladiator, honra e outras. Vale junto com a busca e o Filtrar do jogo."] =
+		"In Mounts, the PvP list shows only the ones you own: Vicious, Gladiator, honor and others. It works together with the game's search and Filter.",
+	["O visual liga e desliga em Janelas > Coleções e transmog."] = "The look is turned on and off in Windows > Collections and transmog.",
+	["Nenhuma montaria de PvP aqui. Confira a busca e o Filtrar do jogo."] = "No PvP mounts here. Check the game's search and Filter.",
+	["PvP: desligado"] = "PvP: off",
+	["PvP: todas"] = "PvP: all",
+	["PvP: honra e outras"] = "PvP: honor and others",
 	["Arraste pela barra do título. Ctrl + roda: tamanho. Ctrl + clique direito: volta ao original."] = "Drag by the title bar. Ctrl + wheel: size. Ctrl + right-click: back to the original.",
 	["Retratos, barras e minimapa ficam em Editar UI. O mapa muda de lugar, não de tamanho."] = "Unit frames, bars and minimap are under Edit UI. The map can be moved but not resized.",
 	["Visual das janelas"] = "Window look",

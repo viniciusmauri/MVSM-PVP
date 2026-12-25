@@ -41,6 +41,7 @@ M.list = {
 	{ "minimap", "Botão no minimapa", "Abre as opções do MVSM" },
 	{ "bag", "Ícones do minimapa juntos", "Recolhe os botões dos addons" },
 	{ "addonlist", "Lista de addons organizada", "Ligados em cima, sem categorias" },
+	{ "collections", "Coleções", "Montarias de PvP e brinquedos favoritos" },
 	{ "wardrobe", "Conjuntos de transmog", "Botão em Coleções e no transmog" },
 	{ "bugs", "Erros de addons", "Coletor e janela de erros" },
 	{ "auction", "Casa de leilões", "Listas, venda e preços no tooltip" },

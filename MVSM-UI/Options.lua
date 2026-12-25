@@ -267,6 +267,15 @@ local function BuildWardrobe(page)
 	Note(page, 0, -60, T("Lista os conjuntos do jogo por classe, com filtro de PvP, busca, favoritos e lista de coleta."))
 end
 
+--- Aba das Coleções: montarias e brinquedos.
+local function BuildCollections(page)
+	local T = ns.T
+	Module(page, "collections", T("Coleções"), T("Montarias de PvP e brinquedos favoritos"))
+	Toggle(page, "toyFavorites", 0, -50, T("Brinquedos favoritos primeiro"), T("Em combate vale a ordem do jogo"))
+	Note(page, 0, -100, T("Em Montarias, a lista PvP mostra só as que você já tem: Vicious, Gladiator, honra e outras. Vale junto com a busca e o Filtrar do jogo."))
+	Note(page, 0, -146, T("O visual liga e desliga em Janelas > Coleções e transmog."))
+end
+
 --- Aba da casa de leilões.
 local function BuildAuction(page)
 	local T = ns.T
@@ -1177,7 +1186,7 @@ local function Build()
 			{ T("Mapa"), { { T("Waypoints"), BuildWay, "way" }, extra.gold } } } },
 		{ T("Social e itens"), {
 			{ T("Conversa e grupos"), { extra.chatbox, { T("Mensagens"), BuildChat, "chat" }, { T("Amigos"), BuildFriends, "friends" }, extra.lfg } },
-			{ T("Itens"), { { T("Bolsas"), BuildBags, "bags" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" }, { T("Leilões"), BuildAuction, "auction" }, extra.conv } } } },
+			{ T("Itens"), { { T("Bolsas"), BuildBags, "bags" }, { T("Coleções"), BuildCollections, "collections" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" }, { T("Leilões"), BuildAuction, "auction" }, extra.conv } } } },
 	}) do
 		Text(panel, "GameFontNormalSmall", 14, y - 8, section[1]):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
 		y = y - 26

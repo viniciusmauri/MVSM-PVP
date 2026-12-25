@@ -13,6 +13,7 @@ Autor: Mauri. Versão: 1.2.0.
 - Não ligue junto com os originais. Eles não recebem atualização pelo CurseForge.
 - A lista de addons do jogo aparece ordenada.
 - Menu de instalação: no primeiro `/mvsm` você escolhe os módulos; depois, o botão "Escolher módulos" ou `/mvsm install`.
+- Coleções: montarias e brinquedos com visual limpo, lista das montarias de PvP que você já tem (Vicious, Gladiator, honra e outras) e brinquedos favoritos primeiro.
 - Conjuntos de transmog: botão "Conjuntos MVSM" em Coleções e no transmogrificador, ou Abrir conjuntos na aba Conjuntos. Filtros (PvP, PvE, coletados, favoritos), busca, ordem, lista de coleta com aviso (Shift+clique), favorito (botão direito) e modelo 3D com as peças. Só os conjuntos do próprio jogo.
 
 ## O que o addon faz
