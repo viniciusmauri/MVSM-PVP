@@ -6,7 +6,7 @@ local _, ns = ...
 
 local M = {}
 ns.modules.windows = M
-local style = ns.modules.style
+local style, backdrop = ns.modules.style, ns.modules.backdrop
 
 -- grupo (chave da opção), nome na opção e janelas. O que não está aqui e abre como janela do jogo cai em "other".
 M.GROUPS = {
@@ -231,7 +231,8 @@ local function NineSlice(frame)
 	if IsLayout(frame) then return end
 	local parent = frame:GetParent()
 	local over = parent and frame:GetFrameLevel() > parent:GetFrameLevel() + 1
-	style.Box(frame, 2, -2, -2, 2, 0.06, 0.06, 0.065, over and 0 or ns.db.modernAlpha / 100)
+	local back = style.Box(frame, 2, -2, -2, 2, 0.06, 0.06, 0.065, over and 0 or ns.db.modernAlpha / 100)[1]
+	if not over then backdrop.Panel(frame, back) end
 end
 
 local FONTS = { GameFontNormal = "GameFontHighlight", GameFontNormalSmall = "GameFontHighlightSmall", GameFontNormalLarge = "GameFontHighlightLarge" }
@@ -559,24 +560,23 @@ local function Dress(frame, kind)
 		local parent = frame:GetParent()
 		local over = parent and parent ~= UIParent and frame:GetFrameStrata() ~= parent:GetFrameStrata() or false
 		style.Theme(frame, over)
-		if over and not IsLayout(parent) then style.Box(parent, 0, 0, 0, 0, 0.06, 0.06, 0.065, ns.db.modernAlpha / 100) end
+		if over and not IsLayout(parent) then backdrop.Add(parent, style.Box(parent, 0, 0, 0, 0, 0.06, 0.06, 0.065, ns.db.modernAlpha / 100)[1]) end
 		seen[frame.NineSlice] = true
-		local c, title = style.Accent(), frame.TitleText or frame.TitleContainer and frame.TitleContainer.TitleText
+		local title = frame.TitleText or frame.TitleContainer and frame.TitleContainer.TitleText
 		if title and title.SetTextColor then
-			title:SetTextColor(c.r, c.g, c.b)
-			if ns.modules.themes.Get() then title:SetTextColor(style.Light()) end
+			backdrop.Title(title)
 			ns.modules.themes.Title(title)
 		end
 	elseif IsNineSlice(frame) then
 		NineSlice(frame)
 	elseif IsTexture(frame.TopLeftCorner) and IsTexture(frame.TopBorder) then
 		HideKeys(frame, unpack(THIN))
-		if not IsLayout(frame) then style.Box(frame, 0, 0, 0, 0, 0.06, 0.06, 0.065, ns.db.modernAlpha / 100) end
+		if not IsLayout(frame) then backdrop.Panel(frame, style.Box(frame, 0, 0, 0, 0, 0.06, 0.06, 0.065, ns.db.modernAlpha / 100)[1]) end
 	elseif IsTexture(frame.LeftBG) and IsTexture(frame.CenterBG) then
 		HideKeys(frame, "LeftBG", "CenterBG", "RightBG") -- título dos diálogos
 	elseif frame.Top and frame.Bottom and kind == "Frame" and IsTexture(frame.Bottom) and (Art(frame.Bottom) or ""):find("ui%-dialogbox") then
 		HideKeys(frame, "Top", "Bottom") -- fundo das janelas de aviso
-		style.Box(frame, 4, -4, -4, 4, 0.06, 0.06, 0.065, ns.db.modernAlpha / 100)
+		backdrop.Panel(frame, style.Box(frame, 4, -4, -4, 4, 0.06, 0.06, 0.065, ns.db.modernAlpha / 100)[1])
 	end
 	return true
 end

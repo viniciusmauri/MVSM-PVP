@@ -129,7 +129,7 @@ local SKIN = {
 	end,
 	inset = function(w)
 		Clear(w.NineSlice) Clear(w.Bg)
-		Box(w, 0, 0, 0, 0, 0.06, 0.06, 0.065)
+		ns.modules.backdrop.Cover(Box(w, 0, 0, 0, 0, 0.06, 0.06, 0.065)[1])
 	end,
 	input = function(w)
 		Clear(w.Left) Clear(w.Middle) Clear(w.Right)
@@ -307,6 +307,7 @@ function M.Theme(frame, over)
 	t.back:SetColorTexture(r, g, b, t.over and 0 or ns.db.modernAlpha / 100)
 	for _, line in ipairs(t.lines) do line:SetColorTexture(0, 0, 0, 1) end
 	if ns.modules.themes.Get() then ns.modules.themes.Window(frame, t, M.Accent()) end
+	if not t.over and frame ~= MicroMenu then ns.modules.backdrop.Add(frame, t.back) end
 	for _, key in ipairs(PARTS) do Hide(frame[key]) end
 	Flatten(frame.Inset)
 end
@@ -354,7 +355,7 @@ local function Character()
 		local category = pane[key]
 		if category then
 			Hide(category.Background)
-			category.Title:SetTextColor(c.r, c.g, c.b)
+			ns.modules.backdrop.Title(category.Title)
 			local line = titleLines[category]
 			if not line then
 				line = category:CreateTexture(nil, "ARTWORK")
@@ -407,6 +408,7 @@ end
 
 --- Aplica a interface moderna ao que já existe; janelas carregadas depois entram pelo ADDON_LOADED.
 function M.Modern()
+	ns.modules.backdrop.Refresh() -- a textura de fundo acompanha a cor de destaque
 	if not ns.Enabled("modern") then return end
 	for frame in pairs(themed) do M.Theme(frame) end -- cor e fundo novos nas janelas já vestidas
 	if ns.db.modernWindows then

@@ -143,6 +143,8 @@ function M.Window(frame, state, accent)
 	if state.strip then
 		state.strip:SetVertexColor(accent.r, accent.g, accent.b, 0.28)
 		state.rays:SetVertexColor(accent.r, accent.g, accent.b, 0.3)
+		ns.modules.backdrop.Extra(state.strip)
+		ns.modules.backdrop.Extra(state.rays)
 	end
 end
 

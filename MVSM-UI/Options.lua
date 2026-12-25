@@ -244,7 +244,7 @@ end
 
 --- Título de seção, com o losango na frente.
 local function Section(parent, x, y, label)
-	Text(parent, "GameFontNormalSmall", x, y, label):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
+	ns.modules.backdrop.Title(Text(parent, "GameFontNormalSmall", x, y, label), 0.85)
 end
 
 --- Texto explicativo com quebra de linha.
@@ -950,7 +950,7 @@ local function BuildStyle(page)
 			style.Refresh()
 			ns.modules.gameframes.Refresh()
 		end)
-	Note(page, 0, -222, T("A cor de destaque fica em Interface moderna, no topo da janela."))
+	Note(page, 0, -222, T("Cor de destaque e textura de fundo das janelas: Interface moderna, no topo."))
 	Section(page, 0, -288, T("COR DA VIDA (arena, retratos e nameplates)"))
 	Choice(page, 0, -306, 220, { { "game", T("do jogo") }, { "class", T("Classe (NPC vermelho)") }, { "custom", T("Cor própria") } },
 		"lifeColor", style.Bars)
@@ -962,12 +962,65 @@ local function BuildStyle(page)
 	Button(page, T("Testar"), 150, themes.Pop):SetPoint("TOPLEFT", 380, -446)
 end
 
+--- Escolha da textura de fundo das janelas: um quadradinho com cada uma; vale na hora.
+local function Backdrops(page, top)
+	local T, backdrop = ns.T, ns.modules.backdrop
+	Section(page, 0, top, T("TEXTURA DE FUNDO DAS JANELAS"))
+	local name = Text(page, "GameFontHighlight", 0, top - 24, "")
+	Text(page, "GameFontHighlight", 270, top - 24, T("Intensidade"))
+	Choice(page, 360, top - 18, 170, { { 12, T("Fraca") }, { 22, T("Média") }, { 35, T("Forte") } }, "windowArtAlpha", backdrop.Refresh)
+	local swatches = {}
+	local function Mark()
+		name:SetText(backdrop.Name())
+		for _, swatch in ipairs(swatches) do
+			local on = swatch.key == ns.db.windowArt
+			for _, line in ipairs(swatch.edge) do
+				if on then line:SetVertexColor(accent[1], accent[2], accent[3], 1) else line:SetVertexColor(LINE[1], LINE[2], LINE[3], 1) end
+			end
+			swatch.bar:SetShown(on)
+		end
+	end
+	for i, entry in ipairs(backdrop.LIST) do
+		local swatch = CreateFrame("Button", nil, page)
+		swatch.key = entry[1]
+		swatch:SetSize(70, 46)
+		swatch:SetPoint("TOPLEFT", (i - 1) % 7 * 76, top - 54 - math.floor((i - 1) / 7) * 52)
+		Fill(swatch, "BACKGROUND", 0.04, 0.04, 0.045):SetAllPoints()
+		if entry[1] == "none" then
+			local text = Text(swatch, "GameFontDisableSmall", 0, 0, T("Nenhuma"))
+			text:ClearAllPoints()
+			text:SetPoint("CENTER")
+		else
+			local art = swatch:CreateTexture(nil, "BORDER")
+			art:SetAllPoints()
+			backdrop.Paint(art, entry, 0.7)
+		end
+		swatch.edge = Edge(swatch, "ARTWORK", LINE[1], LINE[2], LINE[3])
+		swatch.bar = Fill(swatch, "ARTWORK", accent[1], accent[2], accent[3])
+		swatch.bar:SetPoint("BOTTOMLEFT")
+		swatch.bar:SetPoint("BOTTOMRIGHT")
+		swatch.bar:SetHeight(4)
+		Fill(swatch, "HIGHLIGHT", 1, 1, 1, 0.12):SetAllPoints()
+		swatch:SetScript("OnEnter", function() name:SetText(T(entry[2])) end)
+		swatch:SetScript("OnLeave", Mark)
+		swatch:SetScript("OnClick", function()
+			ns.db.windowArt = entry[1]
+			backdrop.Refresh()
+			Mark()
+		end)
+		swatches[i] = swatch
+	end
+	Mark()
+	Note(page, 0, top - 214, T("Vale na hora, em todas as janelas vestidas pelo MVSM UI, inclusive a do personagem (tecla C)."))
+end
+
 --- Página da interface moderna, aberta pelo botão no topo da janela.
 local function BuildModern(page)
 	local T = ns.T
 	local style = ns.modules.style
 	Module(page, "modern", T("Interface moderna"), T("Visual escuro e liso, com a cor de destaque"))
-	Note(page, 0, -58, T("As janelas do jogo têm aba própria: Geral > Janelas."))
+	Note(page, 0, -56, T("As janelas do jogo têm aba própria: Geral > Janelas."))
+	Note(page, 0, -72, T("Para ligar ou desligar o visual, use Aplicar (recarregar) depois."))
 	Toggle(page, "modernMicro", 0, -96, T("Menu do jogo"), T("Ícones em uma cor só, sobre fundo escuro"), style.Modern)
 	Toggle(page, "modernMenu", 280, -96, T("Menu do Esc"), T("Fundo e botões lisos"))
 	Text(page, "GameFontHighlight", 0, -150, T("Fundo"))
@@ -979,7 +1032,7 @@ local function BuildModern(page)
 		ns.modules.character.Refresh()
 		ns.modules.bagwindow.Refresh()
 	end)
-	Note(page, 0, -296, T("Para ligar ou desligar o visual, use Aplicar (recarregar) depois."))
+	Backdrops(page, -290)
 end
 
 --- Aba do texto de combate.
@@ -1141,6 +1194,7 @@ local function Build()
 	side:SetPoint("TOPLEFT", 1, -1)
 	side:SetPoint("BOTTOMLEFT", 1, 1)
 	side:SetWidth(199)
+	ns.modules.backdrop.Cover(side)
 	for _, line in ipairs({ { "TOPLEFT", -80 }, { "BOTTOMLEFT", 48 } }) do
 		local rule = Fill(panel, "ARTWORK", 0, 0, 0)
 		rule:SetPoint(line[1], 220, line[2])
@@ -1156,7 +1210,7 @@ local function Build()
 	Text(panel, "GameFontDisableSmall", 72, -40, "v" .. (C_AddOns.GetAddOnMetadata("MVSM-UI", "Version") or "?"))
 
 	local group = Text(panel, "GameFontNormalSmall", 220, -20, "")
-	group:SetTextColor(BRASS[1], BRASS[2], BRASS[3])
+	ns.modules.backdrop.Title(group, 0.85)
 	local heading = Text(panel, "GameFontNormalHuge", 220, -40, "")
 	ns.Font(heading, 24)
 	heading:SetTextColor(PARCHMENT[1], PARCHMENT[2], PARCHMENT[3])
@@ -1250,7 +1304,7 @@ local function Build()
 			{ T("Conversa e grupos"), { extra.chatbox, { T("Mensagens"), BuildChat, "chat" }, { T("Amigos"), BuildFriends, "friends" }, extra.lfg } },
 			{ T("Itens"), { { T("Bolsas"), BuildBags, "bags" }, { T("Coleções"), BuildCollections, "collections" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" }, { T("Leilões"), BuildAuction, "auction" }, extra.conv, extra.dialogue } } } },
 	}) do
-		Text(panel, "GameFontNormalSmall", 14, y - 8, section[1]):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
+		ns.modules.backdrop.Title(Text(panel, "GameFontNormalSmall", 14, y - 8, section[1]), 0.85)
 		y = y - 26
 		for _, entry in ipairs(section[2]) do
 			local hub = { group = section[1], pages = {}, subs = {} }

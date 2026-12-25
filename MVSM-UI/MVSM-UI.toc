@@ -36,6 +36,7 @@ Character.lua
 GameFrames.lua
 InfoBar.lua
 Themes.lua
+Backdrop.lua
 Style.lua
 Windows.lua
 MoveWindows.lua
