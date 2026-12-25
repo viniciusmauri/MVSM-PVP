@@ -12,14 +12,12 @@ M.MINE = {
 	{ "MVSM Degradê", "degrade" }, { "MVSM Brilho", "brilho" }, { "MVSM Vidro", "vidro" }, { "MVSM Listras", "listras" },
 	{ "MVSM Escovado", "escovado" }, { "MVSM Suave", "suave" }, { "MVSM Relevo", "relevo" }, { "MVSM Pontos", "pontos" },
 	{ "MVSM Retícula", "reticula" },
-	-- originais do SuperVillain UI, licença MIT em Textures\Supervillain\LICENSE.txt
-	{ "SVUI Halftone", "Supervillain\\HALFTONE.blp" }, { "SVUI Default", "Supervillain\\DEFAULT.blp" },
-	{ "SVUI Gloss", "Supervillain\\GLOSS.blp" }, { "SVUI Textured", "Supervillain\\TEXTURED.blp" },
+	{ "MVSM Gibi", "gibi" }, { "MVSM Gibi liso", "gibi-liso" }, { "MVSM Gibi brilho", "gibi-brilho" }, { "MVSM Gibi textura", "gibi-textura" },
 }
 
 local mine = {}
 for _, entry in ipairs(M.MINE) do
-	mine[entry[1]] = ROOT .. "Textures\\" .. entry[2] .. (entry[2]:find("%.") and "" or ".tga")
+	mine[entry[1]] = ROOT .. "Textures\\" .. entry[2] .. ".tga"
 	if LSM then LSM:Register("statusbar", entry[1], mine[entry[1]]) end
 end
 -- fontes livres (SIL OFL) que vêm no addon; licenças em Fonts\LICENCAS.txt

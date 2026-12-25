@@ -1,6 +1,5 @@
 -- Temas do visual do MVSM UI: o próprio, Quadrinhos (ideia do Supervillain UI) e Pixel (ideia do ElvUI).
--- Código próprio; as texturas da pasta Supervillain são as originais do SuperVillain UI (licença MIT ao lado delas),
--- as outras são nossas. Um tema só muda cor, contorno, fonte e textura das peças que a Style.lua,
+-- Código e texturas próprios. Um tema só muda cor, contorno, fonte e textura das peças que a Style.lua,
 -- a Windows.lua e a Options.lua já desenham; nada roda por quadro. Vale depois de recarregar.
 local _, ns = ...
 
@@ -8,7 +7,6 @@ local M = {}
 ns.modules.themes = M
 
 local ROOT = "Interface\\AddOns\\MVSM-UI\\"
-local VILLAIN = ROOT .. "Textures\\Supervillain\\"
 local SIDES = { { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" }, { "TOPLEFT", "BOTTOMLEFT" }, { "TOPRIGHT", "BOTTOMRIGHT" } }
 
 M.LIST = { { "mvsm", "MVSM (padrão)" }, { "comic", "Quadrinhos" }, { "pixel", "Pixel (estilo ElvUI)" } }
@@ -20,7 +18,7 @@ M.LOOKS = {
 		ink = { 0.02, 0.02, 0.04 }, weight = { 1, 3, 1, 3 },
 		base = { 0.10, 0.11, 0.17 }, side = { 0.14, 0.15, 0.24 }, chip = { 0.24, 0.27, 0.42 },
 		paper = { 0.96, 0.94, 0.86 }, hover = { 1, 0.84, 0.15, 0.22 }, dots = true, bars = true,
-		heading = ROOT .. "Fonts\\Bangers-Regular.ttf", font = ROOT .. "Fonts\\ComicNeue-Bold.ttf", texture = "SVUI Halftone",
+		heading = ROOT .. "Fonts\\Bangers-Regular.ttf", font = ROOT .. "Fonts\\ComicNeue-Bold.ttf", texture = "MVSM Gibi",
 	},
 	pixel = {
 		ink = { 0, 0, 0 }, weight = { 1, 1, 1, 1 },
@@ -140,7 +138,7 @@ function M.Window(frame, state, accent)
 		state.rays:SetPoint("TOPLEFT")
 		state.rays:SetPoint("TOPRIGHT")
 		state.rays:SetHeight(RAYS)
-		state.rays:SetTexture(VILLAIN .. "UNIT-BG2.blp")
+		state.rays:SetTexture(ROOT .. "Textures\\gibi-raios.tga")
 	end
 	if state.strip then
 		state.strip:SetVertexColor(accent.r, accent.g, accent.b, 0.28)
@@ -162,8 +160,11 @@ function M.Title(text)
 	text:SetFont(look.heading, (size or 12) + 3, flags or "")
 end
 
---- Quem já usava o Quadrinhos com a nossa retícula passa uma vez para a barra original do SuperVillain UI.
+--- Troca as barras antigas do tema pelas nossas do gibi (uma vez a retícula; sempre os nomes que saíram).
+local GONE = { ["SVUI Halftone"] = "MVSM Gibi", ["SVUI Default"] = "MVSM Gibi liso",
+	["SVUI Gloss"] = "MVSM Gibi brilho", ["SVUI Textured"] = "MVSM Gibi textura" }
 function M.Migrate(db)
+	db.styleTexture = GONE[db.styleTexture] or db.styleTexture
 	if db.comicOriginal then return end
 	db.comicOriginal = true
 	if db.theme == "comic" and db.styleTexture == "MVSM Retícula" then db.styleTexture = M.LOOKS.comic.texture end
@@ -203,10 +204,10 @@ function M.Pop()
 		local rays = burst:CreateTexture(nil, "BACKGROUND")
 		rays:SetPoint("CENTER")
 		rays:SetSize(250, 250)
-		rays:SetTexture(VILLAIN .. "ALERT-BURST.blp")
+		rays:SetTexture(ROOT .. "Textures\\gibi-estouro.tga")
 		local star = burst:CreateTexture(nil, "ARTWORK")
 		star:SetAllPoints()
-		star:SetTexture(VILLAIN .. "ALERT-ICON-BORDER.blp")
+		star:SetTexture(ROOT .. "Textures\\gibi-balao.tga")
 		star:SetVertexColor(1, 0.82, 0.12) -- o miolo é branco; o contorno preto não muda
 		burst.text = burst:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
 		burst.text:SetPoint("CENTER")
@@ -254,7 +255,7 @@ local function Ink(look)
 		Outline(b, b.back, "BORDER", 0, look.ink, { 2, 4, 2, 4 })
 		local lost = b:CreateTexture(nil, "BACKGROUND", nil, 1) -- aparece onde a vida já caiu
 		lost:SetAllPoints(b.health)
-		lost:SetTexture(VILLAIN .. "UNIT-BG3.blp")
+		lost:SetTexture(ROOT .. "Textures\\gibi-hachura.tga")
 		lost:SetVertexColor(0.8, 0.85, 1, 0.8)
 	end
 end
