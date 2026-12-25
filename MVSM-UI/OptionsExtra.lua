@@ -560,6 +560,7 @@ function options.Extra()
 		gold = { T("Farm de gold"), BuildGold, "gold" },
 		delves = { T("Delves"), options.BuildDelves, "delves" },
 		keytimer = { T("Cronômetro de M+"), options.BuildKeyTimer, "keytimer" },
+		guide = { T("Guia"), options.BuildGuide, "guide" },
 		worldquests = { T("Missões mundiais"), options.BuildWorldQuests, "worldquests" },
 	}
 end

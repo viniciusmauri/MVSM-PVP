@@ -48,6 +48,7 @@ Author: Mauri. Version: 1.3.0.
 - Chat window: clickable links, copy chat, hide buttons, 1000 lines of history, timestamps and font size.
 - Nameplates, extras: icon on important totems, class icon, arrow on party members, colored casts, focus color, dimmed minions and the game's aura, cast, style and size settings. Totems and minions depend on what the game reveals in each place.
 - Gold farming: session with gold, loot, repair and value per hour (/mvsm farm), a list of looted items with amount and value, herb and ore spots on the map and minimap, and a zone route. Prices from an auction addon if one is enabled; otherwise the last price saved by the auction module, or the vendor price.
+- Guide (/mvsm guide), in three tabs. Leveling: sorts the quests you have and the ones the zone offers, points the game's marker at the next one and moves on when it ends; shows the zone story and the time to the next level. Profession: recipes that still skill up, cheapest first (prices from the auction module; the chance on yellow and green ones is an estimate), first crafts, and where to learn the missing ones. Farm: materials the marked recipes still need and the zone where you have already gathered each one. Everything comes from the game's data, with no written route or drop list. Only tested in simulation. Off while Zygor is enabled.
 - World quests: list next to the windowed map (/mvsm wq) with reward, zone and time left, for the open continent or zone, with a reward filter and sorting. A click follows it in the game's tracker.
 - Dialogue and quests: in the game's NPC windows, numbered answers (1 to 9, 0), one key to accept and turn in (Space, Enter or interact), larger text, a flat background and rewards showing the best sale and the item levels gained. Ctrl + C copies the text.
 - Delves: panel (/mvsm delves) with keys and shards, the Great Vault row and today's remaining Bountiful Delves, with a click to mark the entrance; key reminder on the difficulty window. Off while another addon with the same job is enabled.
@@ -144,6 +145,7 @@ The main command is /mvsm.
 | /mvsm collections | Turns the collections module on or off. |
 | /mvsm era | Turns the item expansion module on or off. |
 | /mvsm delves | Opens the Delves panel. |
+| /mvsm guide | Opens the leveling, profession and farming guide. |
 | /mvsm wq | Opens the world quest list. |
 | /mvsm week | Opens the characters' week. |
 | /mvsm graphics | Turns graphics by place on or off. |

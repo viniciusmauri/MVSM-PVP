@@ -72,6 +72,8 @@ CastBars.lua
 Gold.lua
 GoldItems.lua
 GoldMinimap.lua
+Guide.lua
+GuideUI.lua
 Profiles.lua
 Graphics.lua
 Weekly.lua

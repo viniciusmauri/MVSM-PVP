@@ -38,6 +38,7 @@ M.list = {
 	{ "conv", "Conveniências", "Vende o lixo, repara e saca rápido" },
 	{ "dialogue", "Conversa e missões", "Janelas de NPC pelo teclado, com letra maior" },
 	{ "worldquests", "Missões mundiais", "Lista ao lado do mapa, com filtros" },
+	{ "guide", "Guia", "Próximo passo de level, profissão e farm" },
 	{ "delves", "Painel de Delves", "Chaves, Great Vault e Bountiful do dia" },
 	{ "keytimer", "Cronômetro de M+", "Cortes de +2 e +3, chefes e tropas" },
 	{ "gold", "Farm de gold", "Sessão, pontos de coleta e rota" },

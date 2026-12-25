@@ -229,14 +229,17 @@ end
 
 -- Pontos de coleta -------------------------------------------------------------------------------
 
---- Guarda um ponto, a não ser que já exista um do mesmo tipo encostado nele.
-function M.AddNode(map, x, y, kind)
+--- Guarda um ponto, a não ser que já exista um do mesmo tipo encostado nele. O item serve ao guia de farm.
+function M.AddNode(map, x, y, kind, item)
 	local nodes = ns.db.goldNodes[map] or {}
 	ns.db.goldNodes[map] = nodes
 	for _, node in ipairs(nodes) do
-		if node[3] == kind and (node[1] - x) ^ 2 + (node[2] - y) ^ 2 < 0.004 ^ 2 then return false end
+		if node[3] == kind and (node[1] - x) ^ 2 + (node[2] - y) ^ 2 < 0.004 ^ 2 then
+			node[4] = item or node[4]
+			return false
+		end
 	end
-	nodes[#nodes + 1] = { x, y, kind }
+	nodes[#nodes + 1] = { x, y, kind, item }
 	if #nodes > 500 then table.remove(nodes, 1) end
 	return true
 end
@@ -248,13 +251,13 @@ local function OnNode()
 		local guid = GetLootSourceInfo(slot)
 		local link = GetLootSlotLink(slot)
 		if guid and link and not issecretvalue(guid) and not issecretvalue(link) and guid:find("^GameObject") then
-			local _, _, _, _, _, class, kind = C_Item.GetItemInfoInstant(link)
+			local item, _, _, _, _, class, kind = C_Item.GetItemInfoInstant(link)
 			if class == Enum.ItemClass.Tradegoods and COLOR[kind] then
 				local map = C_Map.GetBestMapForUnit("player")
 				local position = map and C_Map.GetPlayerMapPosition(map, "player")
 				if not position then return end
 				local x, y = position:GetXY()
-				if M.AddNode(map, x, y, kind) then
+				if M.AddNode(map, x, y, kind, item) then
 					M.DrawMap()
 					M.MiniRefresh()
 				end
