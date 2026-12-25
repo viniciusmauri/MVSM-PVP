@@ -561,6 +561,8 @@ function options.Extra()
 		delves = { T("Delves"), options.BuildDelves, "delves" },
 		keytimer = { T("Cronômetro de M+"), options.BuildKeyTimer, "keytimer" },
 		guide = { T("Guia"), options.BuildGuide, "guide" },
+		travel = { T("Viagem rápida"), options.BuildTravel, "travel" },
+		reputation = { T("Reputação"), options.BuildReputation, "reputation" },
 		worldquests = { T("Missões mundiais"), options.BuildWorldQuests, "worldquests" },
 	}
 end

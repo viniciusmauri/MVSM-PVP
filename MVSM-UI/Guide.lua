@@ -20,6 +20,7 @@ end
 
 local GROUP_TAGS = { "Group", "PvP", "Raid", "Dungeon", "Heroic", "Raid10", "Raid25", "Scenario", "Delve" }
 local groupTags
+local OFTEN = { [Enum.QuestFrequency.Daily] = "daily", [Enum.QuestFrequency.Weekly] = "weekly" }
 
 --- Missão que não se faz andando pelo mundo sozinho.
 local function NeedsGroup(questID)
@@ -50,7 +51,7 @@ local function FromLog(out)
 			local square, near = C_QuestLog.GetDistanceSqToQuest(id)
 			local ready = C_QuestLog.ReadyForTurnIn(id) or false
 			out[#out + 1] = { id = id, name = info.title, zone = header or "", ready = ready, story = (info.campaignID or 0) > 0,
-				group = NeedsGroup(id), trivial = C_QuestLog.IsQuestTrivial(id), yards = near and square and math.sqrt(square) or nil,
+				often = OFTEN[info.frequency], group = NeedsGroup(id), trivial = C_QuestLog.IsQuestTrivial(id), yards = near and square and math.sqrt(square) or nil,
 				text = ready and ns.T("Entregar") or Objective(id) or ns.T("Fazer o objetivo") }
 		end
 	end
@@ -72,7 +73,7 @@ local function FromZone(out, zone)
 				yards = math.sqrt((x1 - x2) ^ 2 + (y1 - y2) ^ 2)
 			end
 			out[#out + 1] = { id = line.questID, offer = true, name = line.questName or "?", zone = zone.name, yards = yards,
-				story = line.isCampaign or false, daily = line.isDaily or false, text = ns.T("Pegar a missão") }
+				story = line.isCampaign or false, daily = line.isDaily or false, often = line.isDaily and "daily" or nil, text = ns.T("Pegar a missão") }
 		end
 	end
 end

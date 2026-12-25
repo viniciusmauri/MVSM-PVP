@@ -39,6 +39,8 @@ M.list = {
 	{ "dialogue", "Conversa e missões", "Janelas de NPC pelo teclado, com letra maior" },
 	{ "worldquests", "Missões mundiais", "Lista ao lado do mapa, com filtros" },
 	{ "guide", "Guia", "Próximo passo de level, profissão e farm" },
+	{ "travel", "Viagem rápida", "Pedra de regresso, casa, teleportes e portais" },
+	{ "reputation", "Reputação e diárias", "Quanto falta em cada facção e o que há para fazer" },
 	{ "delves", "Painel de Delves", "Chaves, Great Vault e Bountiful do dia" },
 	{ "keytimer", "Cronômetro de M+", "Cortes de +2 e +3, chefes e tropas" },
 	{ "gold", "Farm de gold", "Sessão, pontos de coleta e rota" },

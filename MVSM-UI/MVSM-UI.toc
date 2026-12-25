@@ -75,6 +75,9 @@ GoldItems.lua
 GoldMinimap.lua
 Guide.lua
 GuideUI.lua
+ListWindow.lua
+Travel.lua
+Reputation.lua
 Profiles.lua
 Graphics.lua
 Weekly.lua

@@ -4,6 +4,22 @@ local _, ns = ...
 local options = ns.modules.options
 local kit = options.kit
 
+function options.BuildTravel(page)
+	local T, travel = ns.T, ns.modules.travel
+	kit.Module(page, "travel", T("Viagem rápida"), T("Pedra de regresso, casa, teleportes e portais"), T("Abrir o painel"), function() travel.Toggle() end)
+	kit.Note(page, 0, -50, T("Só aparece o que o personagem já tem, com a recarga. Clique para usar, fora de combate. Também por /mvsm viagem."))
+	kit.Note(page, 0, -90, T("As masmorras de Mítica+ da temporada ficam no topo. Botão direito na pedra troca por outra das suas."))
+end
+
+function options.BuildReputation(page)
+	local T, reputation = ns.T, ns.modules.reputation
+	kit.Module(page, "reputation", T("Reputação e diárias"), T("Quanto falta em cada facção e o que há para fazer"), T("Abrir o painel"), function() reputation.Toggle() end)
+	kit.Toggle(page, "repAll", 0, -50, T("Todas as expansões na lista"), T("Desligado: só a atual"), reputation.Refresh)
+	kit.Toggle(page, "repDone", 270, -50, T("Mostrar as completas"), nil, reputation.Refresh)
+	kit.Note(page, 0, -104, T("Baú para pegar vem primeiro, depois quem está mais perto do próximo nível. Também por /mvsm rep."))
+	kit.Note(page, 0, -148, T("Lê a tela de reputação do jogo: um grupo que estiver fechado lá não aparece aqui. As missões mundiais ficam no painel delas."))
+end
+
 function options.BuildDelves(page)
 	local T, delves = ns.T, ns.modules.delves
 	kit.Module(page, "delves", T("Painel de Delves"), T("Chaves, Great Vault e Bountiful do dia"), T("Abrir o painel"), function() delves.Toggle() end)

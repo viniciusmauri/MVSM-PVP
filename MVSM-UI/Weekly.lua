@@ -140,7 +140,7 @@ end
 
 local function Tooltip(row)
 	local entry = row.entry
-	if not entry then return end
+	if not entry or not entry.char.week then return end -- linha de um personagem já removido
 	local week, fresh = entry.char.week, M.Fresh(entry.char.week)
 	GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
 	GameTooltip:AddLine(entry.name)

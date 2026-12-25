@@ -43,6 +43,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	delves = true, delvesKey = true, delvesMap = false, delvesX = 420, delvesY = -120,
 	keytimer = true, keyDock = true, keySlot = true, keyX = 420, keyY = 100, keyBest = {},
 	windowsOff = {}, windowsQuest = true,
+	travel = true, travelTab = "home", reputation = true, repTab = "factions", repAll = false, repDone = false,
 	move = true, moveSave = true, moveShift = false, moveSpots = {}, windowSpots = {}, windowLocks = {},
 	bars = true, barSkin = true, barAlpha = 1, barModes = {}, barCombat = true, hideHotkeys = false, hideNames = false,
 	minimap = true, minimapAngle = 200, bag = true, bagRow = 6, tabAlways = false, scale = 1,
@@ -71,7 +72,7 @@ local ORIGINAL = { auction = "Auctionator", healer = "MiniHealerRange", trinketg
 	guide = "ZygorGuidesViewer", worldquests = "WorldQuestTracker", dialogue = "DialogueUI", upgrade = "Pawn", delves = "DelveCompanion", keytimer = "WarpDeplete", healframes = "DandersFrames", move = "BlizzMove", collections = "MountJournalEnhanced", era = "ItemEra",
 	conv = "Leatrix_Plus", queue = "BetterBlizzQueue", arenatime = "Capping", talents = "TalentLoadoutEx", meter = "BetterDamageMeter",
 	chatbox = "Chattynator", lfg = "PremadeGroupsFilter", regions = "PremadeRegions", party = "FrameSort", gold = "MoneyLooter",
-	graphics = "PeaversPerformance", weekly = "WarbandNexus", goldbank = "WarbandNexus" }
+	graphics = "PeaversPerformance", weekly = "WarbandNexus", goldbank = "WarbandNexus", travel = "TeleportMenu" }
 
 --- Escreve uma linha no chat com o prefixo do addon.
 function ns.Print(msg)
@@ -141,6 +142,10 @@ local function Command(input)
 		ns.modules.worldquests.Toggle()
 	elseif cmd == "guide" or cmd == "guia" then
 		ns.modules.guide.Toggle()
+	elseif cmd == "viagem" or cmd == "travel" then
+		ns.modules.travel.Toggle()
+	elseif cmd == "rep" then
+		ns.modules.reputation.Toggle()
 	elseif cmd == "delves" then
 		ns.modules.delves.Toggle()
 	elseif cmd == "semana" or cmd == "week" or cmd == "weekly" then
@@ -153,7 +158,7 @@ local function Command(input)
 		ns.db[cmd] = not ns.db[cmd]
 		ns.Print(cmd .. (ns.db[cmd] and ns.T(" ligado") or ns.T(" desligado")) .. ns.T(". Use /reload para aplicar."))
 	else
-		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide"))
+		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep"))
 	end
 end
 

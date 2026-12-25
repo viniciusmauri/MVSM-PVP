@@ -35,7 +35,7 @@ Autor: Mauri. Versão: 1.3.0.
 - Combat log de arena: se a opção log estiver ligada, liga o combat log ao entrar na arena e, ao sair, desliga o que o próprio addon ligou. A opção advancedCombatLogging do jogo continua ativada depois.
 - Ícone no minimapa: clique abre a janela, botão direito abre a bolsa que junta os botões de minimapa dos outros addons (fica desligada sozinha com outro addon de mesma função). O ícone pode ser arrastado.
 - Nameplates: ajustes do jogo (placas, cor de classe, pets, totens, escalas) e, por cima das placas, textura, cor, vida, número de arena e marca de alvo e foco. Dá para destacar ou esconder debuffs dos inimigos pelo ID da magia; o jogo não permite isso para os buffs deles. Desliga sozinho com outro addon de nameplates conhecido ativo.
-- Waypoints: /way x y nome, /way clear, até 8 locais salvos, seta com distância e coordenadas. Fica desligado sozinho com outro addon de mesma função ativo.
+- Waypoints: /way x y nome, /way clear, até 8 locais salvos, seta com distância e coordenadas. A seta também segue a missão marcada, como a do Guia; com o pacote Waypoint ligado, vale a seta dele. Fica desligado sozinho com outro addon de mesma função ativo.
 - Aviso de cooldown pronto: o ícone da habilidade pisca no meio da tela quando volta do cooldown, inclusive as do pet. Tamanho, duração, opacidade, posição, nome e lista de ignoradas. Trinkets e itens não são acompanhados.
 - Conveniências: vende o lixo e repara ao falar com o vendedor, saque rápido e, se você ligar, reparo pela guilda, quests, recusa de duelos e soltar o espírito em BG. Shift pula a automação da vez.
 - Fila de PvP: tempo de espera na tela, contagem para aceitar e som ao abrir e perto do fim.
@@ -49,6 +49,8 @@ Autor: Mauri. Versão: 1.3.0.
 - Nameplates, extras: ícone nos totens importantes, ícone de classe, seta nos aliados, cast colorido, cor do foco, lacaios apagados e os ajustes de auras, cast, estilo e tamanho do jogo. Totem e lacaio dependem do que o jogo revela em cada lugar.
 - Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), lista dos itens saqueados com quantidade e valor, pontos de plantas e minérios no mapa e no minimapa e rota da zona. Preços de um addon de leilões, se houver um ligado; sem eles, do último preço guardado pelo módulo de leilões ou do vendedor.
 - Guia (/mvsm guide), em três abas. Level: ordena as missões que você tem e as que a zona oferece, aponta o marcador do jogo para a próxima e, quando ela termina, segue para a seguinte; mostra a história da zona e o tempo até o próximo nível. Profissão: as receitas que ainda sobem, da mais barata para a mais cara (preços do módulo de leilões; a chance das amarelas e verdes é estimada), as de primeira vez e onde aprender as que faltam. Farm: materiais que faltam das receitas marcadas e a zona em que você já coletou cada um. Tudo vem dos dados do jogo, sem roteiro pronto nem lista de drops. Só testado em simulação. Desliga sozinho com o Zygor ativo.
+- Viagem rápida (/mvsm viagem): pedra de regresso, casa, brinquedos, feitiços de classe e raça, teleportes e portais de mago e os de masmorra, em uma janela, com a recarga. Mostra só o que o personagem já tem, com as masmorras da temporada no topo. Funciona fora de combate. Só testado em simulação. Desliga sozinho com o TeleportMenu ativo.
+- Reputação e diárias (/mvsm rep): quanto falta em cada facção da expansão atual (ou de todas), com o baú pronto em primeiro, e as missões diárias e semanais em aberto, com a reputação que dão. Só testado em simulação.
 - Missões mundiais: lista ao lado do mapa em janela (/mvsm wq) com recompensa, zona e tempo que falta, do continente ou da zona aberta, com filtro por recompensa e ordem. Clique segue no rastreador do jogo.
 - Conversa e missões: nas janelas de NPC do jogo, respostas numeradas (1 a 9, 0), uma tecla para aceitar e entregar (Espaço, Enter ou a de interagir), letra maior, fundo liso e recompensas com a melhor venda e os níveis que sobem. Ctrl + C copia o texto.
 - Delves: painel (/mvsm delves) com chaves e fragmentos, linha do Great Vault e as Bountiful que faltam hoje, com clique para marcar a entrada; aviso de chaves na janela de dificuldade. Desliga sozinho com outro addon de mesma função ativo.
@@ -147,6 +149,8 @@ O comando principal é /mvsm.
 | /mvsm era | Liga ou desliga a expansão dos itens. |
 | /mvsm delves | Abre o painel de Delves. |
 | /mvsm guide | Abre o guia de level, profissão e farm. |
+| /mvsm viagem | Abre a viagem rápida. |
+| /mvsm rep | Abre a reputação e as diárias. |
 | /mvsm wq | Abre a lista de missões mundiais. |
 | /mvsm semana | Abre a semana dos personagens. |
 | /mvsm graphics | Liga ou desliga os gráficos por local. |
