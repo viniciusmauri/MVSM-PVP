@@ -1,3 +1,5 @@
+<p align="center"><img src="MVSM-UI/Logo.png" width="256" alt="MVSM UI"></p>
+
 # MVSM UI
 
 All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interface 120107): arena (voice alerts, frames, DR, healer out of range and rating), a flat interface look, bags, friends, messages and the auction house.

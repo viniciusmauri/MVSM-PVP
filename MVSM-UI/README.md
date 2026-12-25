@@ -1,3 +1,5 @@
+<p align="center"><img src="Logo.png" width="256" alt="MVSM UI"></p>
+
 # MVSM UI
 
 Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Interface 120107): arena (avisos por voz, frames, DR, healer fora de alcance e rating), interface com visual plano, bolsas, amigos, mensagens e casa de leilões.
