@@ -39,6 +39,7 @@ GameFrames.lua
 InfoBar.lua
 Themes.lua
 Backdrop.lua
+Borders.lua
 Lines.lua
 Style.lua
 Windows.lua

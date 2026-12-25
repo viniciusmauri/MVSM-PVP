@@ -108,6 +108,15 @@ local function Outline(frame, around, layer, gap, color, weight)
 	return lines
 end
 
+local rims = setmetatable({}, { __mode = "k" }) -- janela -> linhas do contorno
+
+--- Mostra ou esconde o contorno do tema numa janela.
+function M.Rim(frame, on)
+	for _, lines in ipairs(rims[frame] or {}) do
+		for _, line in ipairs(lines) do line:SetShown(on) end
+	end
+end
+
 local STRIP = 110 -- altura da faixa de retícula no pé da janela
 local RAYS = 64 -- altura dos raios atrás do título
 
@@ -117,11 +126,11 @@ function M.Window(frame, state, accent)
 	if not state.dressed then
 		state.dressed = true
 		if look.paper then
-			Outline(frame, frame, "BORDER", 0, look.paper, { 2, 2, 2, 2 })
-			Outline(frame, frame, "BORDER", 2, look.ink, { 2, 4, 2, 4 })
+			rims[frame] = { Outline(frame, frame, "BORDER", 0, look.paper, { 2, 2, 2, 2 }),
+				Outline(frame, frame, "BORDER", 2, look.ink, { 2, 4, 2, 4 }) }
 		else
-			Outline(frame, frame, "BORDER", 0, look.rim, { 1, 1, 1, 1 })
-			Outline(frame, frame, "BORDER", 1, look.ink, { 1, 1, 1, 1 })
+			rims[frame] = { Outline(frame, frame, "BORDER", 0, look.rim, { 1, 1, 1, 1 }),
+				Outline(frame, frame, "BORDER", 1, look.ink, { 1, 1, 1, 1 }) }
 		end
 	end
 	if not look.dots or state.over then return end

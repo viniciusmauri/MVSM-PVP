@@ -962,38 +962,36 @@ local function BuildStyle(page)
 	Button(page, T("Testar"), 150, themes.Pop):SetPoint("TOPLEFT", 380, -446)
 end
 
---- Escolha da textura de fundo das janelas: um quadradinho com cada uma; vale na hora.
-local function Backdrops(page, top)
-	local T, backdrop = ns.T, ns.modules.backdrop
-	Section(page, 0, top, T("TEXTURA DE FUNDO DAS JANELAS"))
-	local name = Text(page, "GameFontHighlight", 0, top - 24, "")
-	Text(page, "GameFontHighlight", 270, top - 24, T("Intensidade"))
-	Choice(page, 360, top - 18, 170, { { 12, T("Fraca") }, { 22, T("Média") }, { 35, T("Forte") } }, "windowArtAlpha", backdrop.Refresh)
+--- Grade de miniaturas ligada a uma opção salva. list tem { chave, nome }; plain diz o que escrever nas que não têm
+--- desenho, a função Name e o cinza do fundo; paint desenha as outras. Devolve a função que remarca a escolhida.
+local function Swatches(page, x, y, across, width, height, list, key, name, plain, paint, onChange)
+	local T = ns.T
 	local swatches = {}
 	local function Mark()
-		name:SetText(backdrop.Name())
+		name:SetText(plain.Name())
 		for _, swatch in ipairs(swatches) do
-			local on = swatch.key == ns.db.windowArt
+			local on = swatch.key == ns.db[key]
 			for _, line in ipairs(swatch.edge) do
 				if on then line:SetVertexColor(accent[1], accent[2], accent[3], 1) else line:SetVertexColor(LINE[1], LINE[2], LINE[3], 1) end
 			end
 			swatch.bar:SetShown(on)
+			if swatch.art then paint(swatch.art, swatch.entry) end
 		end
 	end
-	for i, entry in ipairs(backdrop.LIST) do
+	for i, entry in ipairs(list) do
 		local swatch = CreateFrame("Button", nil, page)
-		swatch.key = entry[1]
-		swatch:SetSize(61, 46)
-		swatch:SetPoint("TOPLEFT", (i - 1) % 8 * 67, top - 54 - math.floor((i - 1) / 8) * 52)
-		Fill(swatch, "BACKGROUND", 0.04, 0.04, 0.045):SetAllPoints()
-		if i <= 2 then
-			local text = Text(swatch, "GameFontDisableSmall", 0, 0, i == 1 and T("Barras") or T("Nenhuma"))
+		swatch.key, swatch.entry = entry[1], entry
+		swatch:SetSize(width, height)
+		swatch:SetPoint("TOPLEFT", x + (i - 1) % across * (width + 6), y - math.floor((i - 1) / across) * (height + 6))
+		local tone = plain.tone or 0.04
+		Fill(swatch, "BACKGROUND", tone, tone, tone + 0.005):SetAllPoints()
+		if plain[entry[1]] then
+			local text = Text(swatch, "GameFontDisableSmall", 0, 0, plain[entry[1]])
 			text:ClearAllPoints()
 			text:SetPoint("CENTER")
 		else
-			local art = swatch:CreateTexture(nil, "BORDER")
-			art:SetAllPoints()
-			backdrop.Paint(art, entry, 0.7)
+			swatch.art = swatch:CreateTexture(nil, "BORDER")
+			swatch.art:SetAllPoints()
 		end
 		swatch.edge = Edge(swatch, "ARTWORK", LINE[1], LINE[2], LINE[3])
 		swatch.bar = Fill(swatch, "ARTWORK", accent[1], accent[2], accent[3])
@@ -1004,15 +1002,55 @@ local function Backdrops(page, top)
 		swatch:SetScript("OnEnter", function() name:SetText(T(entry[2])) end)
 		swatch:SetScript("OnLeave", Mark)
 		swatch:SetScript("OnClick", function()
-			ns.db.windowArt = entry[1]
-			backdrop.Refresh()
+			ns.db[key] = entry[1]
+			onChange()
 			Mark()
 		end)
 		swatches[i] = swatch
 	end
-	page.Refresh = Mark
 	Mark()
+	return Mark
+end
+
+--- Escolha da textura de fundo das janelas: um quadradinho com cada uma; vale na hora.
+local function Backdrops(page, top)
+	local T, backdrop = ns.T, ns.modules.backdrop
+	Section(page, 0, top, T("TEXTURA DE FUNDO DAS JANELAS"))
+	local name = Text(page, "GameFontHighlight", 0, top - 24, "")
+	Text(page, "GameFontHighlight", 270, top - 24, T("Intensidade"))
+	Choice(page, 360, top - 18, 170, { { 12, T("Fraca") }, { 22, T("Média") }, { 35, T("Forte") } }, "windowArtAlpha", backdrop.Refresh)
+	page.Refresh = Swatches(page, 0, top - 54, 8, 61, 46, backdrop.LIST, "windowArt", name,
+		{ bars = T("Barras"), none = T("Nenhuma"), Name = backdrop.Name }, function(art, entry) backdrop.Paint(art, entry, 0.7) end, backdrop.Refresh)
 	Note(page, 0, top - 214, T("Vale na hora em todas as janelas, inclusive a do personagem (tecla C). Barras acompanha a textura das barras, em Interface > Visual."))
+end
+
+--- Página das molduras, ao lado da interface moderna.
+local function BuildBorders(page)
+	local T, borders = ns.T, ns.modules.borders
+	local marks = {}
+	local function Refresh()
+		for _, mark in ipairs(marks) do mark() end
+	end
+	local function Grid(top, title, key, portrait)
+		Section(page, 0, top, title)
+		local name = Text(page, "GameFontHighlight", 0, top - 22, "")
+		local function Name()
+			for _, entry in ipairs(borders.LIST) do
+				if entry[1] == ns.db[key] then return T(entry[2]) end
+			end
+		end
+		marks[#marks + 1] = Swatches(page, 0, top - 44, 5, 88, 88, borders.LIST, key, name, { none = T("Nenhuma"), Name = Name, tone = 0.24 }, -- claro o bastante para a moldura preta aparecer
+			function(art, entry) borders.Paint(art, entry, portrait) end, borders.Refresh)
+	end
+	Grid(0, T("MOLDURA DAS JANELAS"), "windowBorder")
+	Grid(-242, T("MOLDURA DOS RETRATOS (jogador, alvo e foco)"), "portraitBorder", true)
+	Text(page, "GameFontHighlight", 0, -492, T("Cor das molduras"))
+	Choice(page, 150, -486, 200, { { "own", T("Original") }, { "accent", T("Cor de destaque") } }, "borderColor", function()
+		borders.Refresh()
+		Refresh()
+	end)
+	Note(page, 0, -522, T("Vale na hora. As janelas pedem a Interface moderna ligada; os retratos, o módulo Retratos do jogo. O Neon usa sempre a cor de destaque."))
+	page.Refresh = Refresh
 end
 
 --- Página da interface moderna, aberta pelo botão no topo da janela.
@@ -1320,8 +1358,12 @@ local function Build()
 		end
 	end
 	-- a interface moderna abre pelo botão do topo, fora do menu lateral
-	local modern = { group = T("Geral"), pages = { Page({ T("Interface moderna"), BuildModern, "modern" }) }, subs = {} }
+	local modern = { group = T("Geral"), pages = {}, subs = {} }
 	hubs[#hubs + 1] = modern
+	for i, entry in ipairs({ { T("Interface moderna"), BuildModern, "modern" }, { T("Molduras"), BuildBorders } }) do
+		modern.pages[i] = Page(entry)
+		modern.subs[i] = Sub(modern, i, entry, 180)
+	end
 	modern.tab = Button(panel, T("Interface moderna"), 140, function() Show(modern) end)
 	modern.tab:SetPoint("TOPRIGHT", -174, -10)
 	panel.ShowFirst = function() Show(hubs[1], 1) end

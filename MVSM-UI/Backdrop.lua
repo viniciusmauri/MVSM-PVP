@@ -81,6 +81,7 @@ function M.Add(frame, back)
 	local root = roots[frame] or { back = back }
 	roots[frame], root.gone = root, nil
 	Draw(frame, root)
+	ns.modules.borders.Add(frame, back)
 end
 
 --- Tira a textura de uma janela que deixou de ser nossa (peças divididas entre addons).
@@ -89,6 +90,7 @@ function M.Remove(frame)
 	if not root then return end
 	root.gone = true
 	Draw(frame, root)
+	ns.modules.borders.Remove(frame)
 end
 
 --- Fundo liso de um painel dentro de uma janela: fica translúcido enquanto há textura.

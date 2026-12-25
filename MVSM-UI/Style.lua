@@ -416,6 +416,7 @@ end
 --- Aplica a interface moderna ao que já existe; janelas carregadas depois entram pelo ADDON_LOADED.
 function M.Modern()
 	ns.modules.backdrop.Refresh() -- a textura de fundo acompanha a cor de destaque
+	ns.modules.borders.Refresh() -- e a moldura também
 	if not ns.Enabled("modern") then return end
 	for frame in pairs(themed) do M.Theme(frame) end -- cor e fundo novos nas janelas já vestidas
 	if ns.db.modernWindows then
