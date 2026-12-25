@@ -1038,9 +1038,6 @@ local function OnEvent(_, event, arg1)
 	elseif mode == 3 then
 		if event == "OWNED_AUCTIONS_UPDATED" then
 			ShowOwned()
-			if not C_AuctionHouse.HasFullOwnedAuctionResults() then
-				P.Query("owned", function() C_AuctionHouse.RequestMoreOwnedAuctionResults() end)
-			end
 		elseif event == "AUCTION_CANCELED" then
 			QueryOwned()
 		end
