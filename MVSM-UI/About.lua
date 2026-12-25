@@ -16,6 +16,15 @@ M.IDEA = {
 }
 
 M.NEWS = {
+	{ "1.5.0", {
+		"Copiar barras: guarde barras, teclas e macros e aplique em outro personagem. Entre classes, kick, defensivos e outras funções vão para os mesmos botões.",
+		"Análise das partidas (/mvsm partidas): Solo Shuffle, 2v2 e 3v3 por spec inimiga, comp, aliado e mapa, e o rating de todos os personagens.",
+		"Barra de recurso da classe, a do próprio jogo com o visual do addon.",
+		"Botões das barras mudam de cor fora de alcance ou sem recurso.",
+		"Anel no cursor com o global cooldown e a sua conjuração.",
+		"Exemplos de talentos: guarde o build de um jogador que você inspecionar.",
+		"Menu novo: Barras de ação, com tudo o que é das barras.",
+	} },
 	{ "1.4.1", {
 		"Botão Sobre no topo da janela, também por /mvsm sobre: a ideia do projeto, quem fez, o que há na versão e os créditos.",
 	} },

@@ -2,7 +2,7 @@
 ## Title: MVSM UI
 ## Notes: Interface modular para PvP e PvE: avisos por voz, frames de arena, frames de cura, bolsas, mapa e mais. /mvsm
 ## Author: Mauri
-## Version: 1.4.1
+## Version: 1.5.0
 #@debug@
 ## X-Voices: 1
 #@end-debug@
@@ -85,6 +85,11 @@ GuideUI.lua
 ListWindow.lua
 Travel.lua
 Reputation.lua
+BarSets.lua
+BarColors.lua
+Resource.lua
+CursorRing.lua
+Matches.lua
 Profiles.lua
 Graphics.lua
 Weekly.lua
@@ -93,6 +98,7 @@ Minimap.lua
 Options.lua
 OptionsExtra.lua
 OptionsPvE.lua
+OptionsBars.lua
 OptionsWindows.lua
 About.lua
 Install.lua

@@ -14,6 +14,7 @@ local KICK = {
 	[265] = { 132409, 24 }, [266] = { 132409, 30 }, [267] = { 132409, 24 }, [262] = { 57994, 12 }, [263] = { 57994, 12 }, [264] = { 57994, 30 },
 	[258] = { 15487, 45 }, [259] = { 1766, 15 }, [260] = { 1766, 15 }, [261] = { 1766, 15 }, [1467] = { 351338, 20 },
 }
+M.KICK = KICK -- as barras entre classes também usam
 local OWN = { [119910] = true, [19647] = true } -- kick do Warlock pelo pet
 for _, kick in pairs(KICK) do OWN[kick[1]] = true end
 

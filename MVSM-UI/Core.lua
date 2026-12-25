@@ -63,6 +63,11 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	graphics = true, gfxPlaces = {},
 	weekly = true, weeklyX = 0, weeklyY = 60,
 	goldbank = true, goldTargets = {}, goldTargetAll = false, goldbankMode = "both",
+	barsets = true, barSets = {}, barUndo = {}, barSetKeys = true, barSetMacros = true,
+	barcolor = true, barColorRange = { 0.9, 0.2, 0.15 }, barColorPower = { 0.3, 0.45, 1 },
+	resource = true, resStarted = false, resSize = 100, resWidth = 100, resHeight = 15, resHealth = true, resText = true, resCombat = false, resPlayer = true,
+	ring = true, ringWhere = "combat", ringSize = 56, ringBase = true, ringGcd = true, ringCast = true,
+	matches = true, matchLog = {}, matchTab = "summary", matchBracket = "shuffle", matchScope = "spec",
 	healerCC = true, trinketglow = true, trinketGlowCombat = true, healerText = "", healerSize = 24, healerY = 140, healerColor = 1 }
 -- Idioma do primeiro uso segue o do cliente.
 DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
@@ -72,7 +77,8 @@ local ORIGINAL = { auction = "Auctionator", healer = "MiniHealerRange", trinketg
 	guide = "ZygorGuidesViewer", worldquests = "WorldQuestTracker", dialogue = "DialogueUI", upgrade = "Pawn", delves = "DelveCompanion", keytimer = "WarpDeplete", healframes = "DandersFrames", move = "BlizzMove", collections = "MountJournalEnhanced", era = "ItemEra",
 	conv = "Leatrix_Plus", queue = "BetterBlizzQueue", arenatime = "Capping", talents = "TalentLoadoutEx", meter = "BetterDamageMeter",
 	chatbox = "Chattynator", lfg = "PremadeGroupsFilter", regions = "PremadeRegions", party = "FrameSort", gold = "MoneyLooter",
-	graphics = "PeaversPerformance", weekly = "WarbandNexus", goldbank = "WarbandNexus", travel = "TeleportMenu" }
+	graphics = "PeaversPerformance", weekly = "WarbandNexus", goldbank = "WarbandNexus", travel = "TeleportMenu",
+	barcolor = "tullaRange", resource = "SenseiClassResourceBar", ring = "UltimateMouseCursor", matches = "ArenaAnalytics" }
 
 --- Escreve uma linha no chat com o prefixo do addon.
 function ns.Print(msg)
@@ -146,6 +152,8 @@ local function Command(input)
 		ns.modules.travel.Toggle()
 	elseif cmd == "rep" then
 		ns.modules.reputation.Toggle()
+	elseif cmd == "partidas" or cmd == "matches" then
+		ns.modules.matches.Toggle()
 	elseif cmd == "delves" then
 		ns.modules.delves.Toggle()
 	elseif cmd == "semana" or cmd == "week" or cmd == "weekly" then
@@ -160,7 +168,7 @@ local function Command(input)
 		ns.db[cmd] = not ns.db[cmd]
 		ns.Print(cmd .. (ns.db[cmd] and ns.T(" ligado") or ns.T(" desligado")) .. ns.T(". Use /reload para aplicar."))
 	else
-		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep, /mvsm sobre"))
+		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank|barsets|barcolor|resource|ring, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep, /mvsm partidas, /mvsm sobre"))
 	end
 end
 

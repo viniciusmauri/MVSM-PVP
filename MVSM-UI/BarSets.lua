@@ -1,0 +1,442 @@
+-- Barras, teclas e macros guardadas por personagem e spec, para levar a outro personagem.
+-- Mesma classe: cópia exata. Outra classe: o kick, os defensivos, o stun e as outras funções vão para os mesmos
+-- botões, trocando de lugar com o que estava lá. Tudo parte de um clique, fora de combate, e guarda antes o que
+-- havia, para o Desfazer.
+local _, ns = ...
+
+local M = {}
+ns.modules.barsets = M
+
+-- As barras de possessão, de veículo e de luta de mascote (121 a 144) não são da pessoa.
+local SLOTS = {}
+for slot = 1, 180 do
+	if slot <= 120 or slot > 144 then SLOTS[#SLOTS + 1] = slot end
+end
+
+-- Primeiro espaço de cada barra, na ordem do jogo; a 1 muda com a forma.
+local BARS = { 1, 61, 49, 25, 37, 145, 157, 169 }
+local FORM = { [102] = 109, [103] = 73, [104] = 97 } -- Druid: a barra da forma cobre a barra 1
+
+-- Função -> classe -> magias, da mais comum para a menos. Só entra a que o personagem tem.
+local ROLE_ORDER = { "kick", "stun", "cc", "burst", "move", "dispel", "purge" }
+local ROLES = {
+	stun = { WARRIOR = { 107570, 46968 }, PALADIN = { 853 }, DEATHKNIGHT = { 221562 }, DEMONHUNTER = { 179057 }, DRUID = { 5211, 22570 },
+		MONK = { 119381 }, HUNTER = { 19577 }, SHAMAN = { 192058 }, WARLOCK = { 30283 }, PRIEST = { 64044 }, ROGUE = { 408 } },
+	cc = { MAGE = { 118 }, HUNTER = { 187650 }, DRUID = { 33786 }, WARLOCK = { 5782 }, PRIEST = { 8122 }, SHAMAN = { 51514 },
+		PALADIN = { 20066, 115750 }, MONK = { 115078 }, DEMONHUNTER = { 217832 }, WARRIOR = { 5246 }, DEATHKNIGHT = { 207167 },
+		ROGUE = { 2094 }, EVOKER = { 360806 } },
+	burst = { DRUID = { 106951, 102543 }, HUNTER = { 288613 }, PALADIN = { 31884 }, WARRIOR = { 1719, 107574, 227847 },
+		WARLOCK = { 205180, 1122 }, DEATHKNIGHT = { 51271 }, MONK = { 123904 }, DEMONHUNTER = { 191427 }, MAGE = { 365350, 190319, 12472 } },
+	move = { WARRIOR = { 100 }, PALADIN = { 190784 }, DEATHKNIGHT = { 48265, 49576 }, DEMONHUNTER = { 195072, 189110 }, DRUID = { 102401, 1850 },
+		MONK = { 109132, 115008 }, HUNTER = { 781 }, SHAMAN = { 2645 }, WARLOCK = { 48020 }, MAGE = { 1953, 212653 },
+		PRIEST = { 121536, 73325 }, EVOKER = { 358267 }, ROGUE = { 36554 } },
+	dispel = { PRIEST = { 527, 213634 }, SHAMAN = { 77130, 51886 }, PALADIN = { 4987, 213644 }, DRUID = { 88423, 2782 },
+		MONK = { 115450, 218164 }, MAGE = { 475 }, EVOKER = { 360823, 365585 }, WARLOCK = { 89808 } },
+	purge = { PRIEST = { 528 }, SHAMAN = { 370 }, MAGE = { 30449 }, HUNTER = { 19801 }, DEMONHUNTER = { 278326 } },
+}
+local DEFENSIVES = 4
+
+local function Known(id)
+	return C_SpellBook.IsSpellKnown(id) or C_SpellBook.IsSpellInSpellBook(id)
+end
+
+local function Base(id)
+	return C_Spell.GetBaseSpell(id) or id
+end
+
+--- Magias de cada função que o personagem tem na spec atual: { kick = { ids }, def1 = { id }, ... } e a ordem.
+local function MyRoles()
+	local spec, _, class = PlayerUtil.GetCurrentSpecID(), UnitClass("player")
+	local mine, order = {}, {}
+	local function Add(role, ids)
+		local list = {}
+		for _, id in ipairs(ids or {}) do
+			if Known(id) then list[#list + 1] = id end
+		end
+		if #list > 0 then mine[role], order[#order + 1] = list, role end
+	end
+	local kick = ns.modules.kicks.KICK[spec]
+	for _, role in ipairs(ROLE_ORDER) do
+		if role == "kick" then
+			Add(role, class == "WARLOCK" and { 119898, 132409, 19647 } or kick and { kick[1] })
+		else
+			Add(role, ROLES[role][class])
+		end
+	end
+	local count = 0
+	for _, id in ipairs(ns.modules.burst.SPELLS[spec] or {}) do
+		if count < DEFENSIVES and not ns.modules.burst.ALLY[id] and Known(id) then
+			count = count + 1
+			Add("def" .. count, { id })
+		end
+	end
+	return mine, order
+end
+
+--- Tabela magia -> função, com a magia de base junto.
+local function RoleIndex(mine)
+	local index = {}
+	for role, ids in pairs(mine) do
+		for _, id in ipairs(ids) do
+			index[id] = index[id] or role
+			index[Base(id)] = index[Base(id)] or role
+		end
+	end
+	return index
+end
+
+--- Posição da macro que está num botão. O jogo pode devolver a magia dela no lugar da posição; o nome confere.
+local function MacroIndex(slot, id)
+	local name = C_ActionBar.GetActionText(slot)
+	if type(id) == "number" and id > 0 and GetMacroInfo(id) == name then return id end
+	local index = name and GetMacroIndexByName(name) or 0
+	return index > 0 and index or nil
+end
+
+--- O que há num botão, num formato que serve para outro personagem. nil se vazio.
+-- k = tipo, id, n = nome para o relatório, r = função (kick, stun, def1...).
+local function Read(slot, roles)
+	local kind, id = GetActionInfo(slot)
+	if not kind then return end
+	local action = { k = kind, id = id }
+	if C_ActionBar.IsAssistedCombatAction(slot) then
+		return { k = "assist" }
+	elseif kind == "macro" then
+		local index = MacroIndex(slot, id)
+		if not index then return { k = "?" } end
+		local name, _, body = GetMacroInfo(index)
+		action.id, action.n, action.b = nil, name, body
+		action.i = C_Macro.GetSelectedMacroIcon(index)
+		action.c = index > Constants.MacroConsts.MAX_ACCOUNT_MACROS or nil -- só do personagem
+		local spell = GetMacroSpell(index)
+		action.r = spell and (roles[spell] or roles[Base(spell)])
+	elseif kind == "spell" then
+		action.id = Base(id)
+		action.n = C_Spell.GetSpellName(id)
+		action.r = roles[action.id] or roles[id]
+	elseif kind == "item" then
+		-- trinket equipado: vale o que estiver no mesmo lugar do outro personagem
+		for equip = 13, 14 do
+			if GetInventoryItemID("player", equip) == id then action.k, action.id = "trinket", equip end
+		end
+		action.n = C_Item.GetItemNameByID(id)
+	elseif kind == "equipmentset" then
+		action.n, action.id = type(id) == "string" and id or C_EquipmentSet.GetEquipmentSetInfo(id), nil
+	elseif kind == "summonmount" then
+		action.n = C_MountJournal.GetMountInfoByID(id)
+	elseif kind == "flyout" then
+		action.n = GetFlyoutInfo(id)
+	end
+	return action
+end
+
+local function Same(a, b)
+	if not a or not b then return a == b end
+	return a.k == b.k and a.id == b.id and (a.k ~= "macro" or a.n == b.n and a.b == b.b) and (a.k ~= "equipmentset" or a.n == b.n)
+end
+
+-- Macros --------------------------------------------------------------------------------------------
+
+--- Macro igual (nome e texto) que já existe aqui.
+local function FindMacro(action)
+	local account, own = GetNumMacros()
+	local base = Constants.MacroConsts.MAX_ACCOUNT_MACROS
+	for _, range in ipairs({ { 1, account }, { base + 1, base + own } }) do
+		for index = range[1], range[2] do
+			local name, _, body = GetMacroInfo(index)
+			if name == action.n and body == action.b then return index end
+		end
+	end
+end
+
+--- Cria a macro que falta, sem mexer nas que existem. nil se a lista estiver cheia.
+local function MakeMacro(action, report)
+	local account, own = GetNumMacros()
+	local room = own < Constants.MacroConsts.MAX_CHARACTER_MACROS
+	local shared = account < Constants.MacroConsts.MAX_ACCOUNT_MACROS
+	if not room and not shared then return end
+	local index = CreateMacro(action.n, action.i or 134400, action.b, action.c and room or not shared)
+	if index then report.macros = report.macros + 1 end
+	return index
+end
+
+-- Pôr no botão --------------------------------------------------------------------------------------
+
+--- Posição de um grupo de magias (portais, pets...) no livro.
+local function FlyoutSlot(id)
+	for line = 1, C_SpellBook.GetNumSpellBookSkillLines() do
+		local info = C_SpellBook.GetSpellBookSkillLineInfo(line)
+		for slot = info.itemIndexOffset + 1, info.itemIndexOffset + info.numSpellBookItems do
+			local item = C_SpellBook.GetSpellBookItemInfo(slot, Enum.SpellBookSpellBank.Player)
+			if item and item.itemType == Enum.SpellBookItemType.Flyout and item.actionID == id then return slot end
+		end
+	end
+end
+
+--- Põe a ação no cursor, com as funções do próprio jogo. true se pegou.
+local function Take(action, report)
+	local kind, id = action.k, action.id
+	ClearCursor()
+	if kind == "spell" then
+		if Known(id) then C_Spell.PickupSpell(id) end
+	elseif kind == "macro" then
+		local index = FindMacro(action) or (ns.db.barSetMacros and MakeMacro(action, report))
+		if index then PickupMacro(index) end
+	elseif kind == "trinket" then
+		local item = GetInventoryItemID("player", id)
+		if item then C_Item.PickupItem(item) end
+	elseif kind == "item" then
+		C_Item.PickupItem(id)
+	elseif kind == "summonmount" then
+		local _, spell = C_MountJournal.GetMountInfoByID(id)
+		if spell then C_Spell.PickupSpell(spell) else C_MountJournal.Pickup(0) end -- sem montaria: a favorita ao acaso
+	elseif kind == "summonpet" then
+		C_PetJournal.PickupPet(id)
+	elseif kind == "flyout" then
+		local slot = FlyoutSlot(id)
+		if slot then C_SpellBook.PickupSpellBookItem(slot, Enum.SpellBookSpellBank.Player) end
+	elseif kind == "equipmentset" then
+		local set = action.n and C_EquipmentSet.GetEquipmentSetID(action.n)
+		if set then C_EquipmentSet.PickupEquipmentSet(set) end
+	elseif kind == "outfit" then
+		C_TransmogOutfitInfo.PickupOutfit(id)
+	elseif kind == "assist" then
+		local spell = C_AssistedCombat.GetActionSpell()
+		if spell then C_Spell.PickupSpell(spell) end
+	end
+	return GetCursorInfo() ~= nil
+end
+
+--- Troca dois botões de lugar; o segundo pode estar vazio.
+local function Swap(from, to)
+	ClearCursor()
+	PickupAction(from)
+	PlaceAction(to)
+	if GetCursorInfo() then PlaceAction(from) end
+	ClearCursor()
+end
+
+--- Cópia exata: cada botão fica como no guardado. O que o personagem não tem fica como está e entra no relatório.
+local function Exact(slots, report)
+	local roles = RoleIndex((MyRoles()))
+	for _, slot in ipairs(SLOTS) do
+		local want, now = slots[slot], Read(slot, roles)
+		if not Same(want, now) then
+			if not want then
+				ClearCursor()
+				PickupAction(slot)
+				ClearCursor()
+				report.cleared = report.cleared + 1
+			elseif Take(want, report) then
+				PlaceAction(slot)
+				ClearCursor()
+				report.placed = report.placed + 1
+			else
+				report.missing[#report.missing + 1] = want.n or want.k
+			end
+		end
+	end
+end
+
+--- Os botões das barras à mostra, na ordem das barras: { número lógico, espaço do jogo }.
+-- O número lógico não muda com a forma do Druid, então serve entre classes.
+local function Buttons(spec)
+	local list, shown = {}, { GetActionBarToggles() }
+	for bar, first in ipairs(BARS) do
+		if bar == 1 or shown[bar - 1] then
+			local start = bar == 1 and FORM[spec] or first
+			for i = 0, 11 do list[#list + 1] = { first + i, start + i } end
+		end
+	end
+	return list
+end
+
+--- Outra classe: cada função vai para o botão que ela ocupa no guardado. Nada se perde: o que estava lá troca de
+-- lugar ou vai para um botão vazio.
+local function ByRole(set, report)
+	local spec = PlayerUtil.GetCurrentSpecID()
+	local mine = MyRoles()
+	local roles = RoleIndex(mine)
+	local buttons = Buttons(spec)
+	local start = FORM[set.spec]
+	local function Saved(logical)
+		return set.slots[start and logical <= 12 and start + logical - 1 or logical]
+	end
+	for _, button in ipairs(buttons) do
+		local want, target = Saved(button[1]), button[2]
+		if want then
+			local function Fits(action)
+				if want.r then return action and action.r == want.r end
+				return Same(action, want)
+			end
+			local here = Read(target, roles)
+			if not Fits(here) then
+				local from, free, elsewhere
+				for _, other in ipairs(buttons) do
+					local action = Read(other[2], roles)
+					if not action then
+						if not Saved(other[1]) then free = free or other[2] end
+					elseif Fits(action) then
+						elsewhere = true
+						-- outro botão desta mesma função no guardado fica onde está
+						local kept = Saved(other[1])
+						if not (kept and (want.r and kept.r == want.r or Same(kept, want))) then from = from or other[2] end
+					end
+				end
+				if from then
+					Swap(from, target)
+					report.placed = report.placed + 1
+				elseif not elsewhere then
+					local action = want
+					if want.r then
+						action = mine[want.r] and { k = "spell", id = mine[want.r][1] }
+					elseif want.k == "macro" and not FindMacro(want) then
+						action = nil -- texto de macro de outra classe não serve aqui
+					end
+					if action and (not here or free) then
+						if here then Swap(target, free) end
+						if Take(action, report) then
+							PlaceAction(target)
+							ClearCursor()
+							report.placed = report.placed + 1
+						elseif here then
+							Swap(free, target)
+						end
+					elseif action then
+						report.missing[#report.missing + 1] = C_Spell.GetSpellName(action.id) or want.n or want.k
+					end
+				end
+			end
+		end
+	end
+end
+
+-- Teclas ---------------------------------------------------------------------------------------------
+
+--- Teclas de todos os comandos: { comando = { teclas } }.
+local function ReadKeys()
+	local keys = {}
+	for i = 1, GetNumBindings() do
+		local command, _, first, second = GetBinding(i)
+		if first and not command:find("^HEADER_") then keys[command] = { first, second } end
+	end
+	return keys
+end
+
+--- Deixa as teclas como no guardado. Devolve quantos comandos mudaram.
+local function WriteKeys(keys)
+	local now, changed = ReadKeys(), {}
+	for command, list in pairs(now) do
+		local want = keys[command]
+		if not want or want[1] ~= list[1] or want[2] ~= list[2] then changed[command] = true end
+	end
+	for command in pairs(keys) do
+		if not now[command] then changed[command] = true end
+	end
+	-- primeiro solta todas, para uma tecla que trocou de comando não derrubar a outra
+	for command in pairs(changed) do
+		for _, key in pairs(now[command] or {}) do SetBinding(key, nil, C_KeyBindings.GetBindingContextForAction(command)) end
+	end
+	local count = 0
+	for command in pairs(changed) do
+		count = count + 1
+		for i = 1, 2 do
+			local key = keys[command] and keys[command][i]
+			if key then SetBinding(key, command, C_KeyBindings.GetBindingContextForAction(command)) end
+		end
+	end
+	if count > 0 then
+		-- teclas valiam para a conta toda: passam a ser deste personagem, e os outros ficam como estão
+		SaveBindings(Enum.BindingSet.Character)
+	end
+	return count
+end
+
+-- Guardar e aplicar ------------------------------------------------------------------------------------
+
+local function Me()
+	return ns.modules.stats.Me() .. " " .. (PlayerUtil.GetCurrentSpecID() or 0)
+end
+
+--- Fotografa as barras e teclas de agora.
+local function Snapshot()
+	local set = { slots = {}, keys = ReadKeys(), time = time(), spec = PlayerUtil.GetCurrentSpecID() }
+	set.class = select(2, UnitClass("player"))
+	set.name = ns.modules.stats.Me()
+	local roles = RoleIndex((MyRoles()))
+	for _, slot in ipairs(SLOTS) do set.slots[slot] = Read(slot, roles) end
+	return set
+end
+
+--- Guarda as barras do personagem e da spec de agora, no lugar das que havia dele.
+function M.Save()
+	if not PlayerUtil.GetCurrentSpecID() then return end
+	ns.db.barSets[Me()] = Snapshot()
+	ns.Print(ns.T("barras, teclas e macros guardadas."))
+	return true
+end
+
+function M.Delete(key)
+	ns.db.barSets[key] = nil
+end
+
+--- Guardados, com os da sua classe primeiro e depois por nome: { chave, dados }.
+function M.List()
+	local _, class = UnitClass("player")
+	local list = {}
+	for key, set in pairs(ns.db.barSets) do list[#list + 1] = { key, set } end
+	table.sort(list, function(a, b)
+		local mine, other = a[2].class == class, b[2].class == class
+		if mine ~= other then return mine end
+		return a[1] < b[1]
+	end)
+	return list
+end
+
+--- Há o que desfazer neste personagem e spec?
+function M.CanUndo()
+	return ns.db.barUndo[Me()] ~= nil
+end
+
+local function Finish(report, keys)
+	ClearCursor()
+	ns.Print(ns.T("barras prontas: %d botões postos, %d limpos, %d macros criadas, %d teclas mudadas."):format(
+		report.placed, report.cleared, report.macros, keys))
+	if #report.missing > 0 then
+		local names, seen = {}, {}
+		for _, name in ipairs(report.missing) do
+			if not seen[name] and #names < 12 then names[#names + 1] = name end
+			seen[name] = true
+		end
+		ns.Print(ns.T("ficou de fora, porque este personagem não tem ou não há botão livre: %s."):format(table.concat(names, ", ")))
+	end
+	return report
+end
+
+local function Report()
+	return { placed = 0, cleared = 0, macros = 0, missing = {} }
+end
+
+--- Aplica um guardado. Sempre por clique.
+function M.Apply(key)
+	local set = ns.db.barSets[key]
+	if not set or not ns.Enabled("barsets") then return end
+	if InCombatLockdown() then return ns.Print(ns.T("saia do combate para mudar as barras.")) end
+	ns.db.barUndo[Me()] = Snapshot()
+	local report, keys = Report(), 0
+	if set.class == select(2, UnitClass("player")) then Exact(set.slots, report) else ByRole(set, report) end
+	if ns.db.barSetKeys then keys = WriteKeys(set.keys) end
+	return Finish(report, keys)
+end
+
+--- Volta ao que havia antes do último Aplicar. As macros criadas ficam.
+function M.Undo()
+	local old = ns.db.barUndo[Me()]
+	if not old then return end
+	if InCombatLockdown() then return ns.Print(ns.T("saia do combate para mudar as barras.")) end
+	local report = Report()
+	Exact(old.slots, report)
+	local keys = WriteKeys(old.keys)
+	ns.db.barUndo[Me()] = nil
+	return Finish(report, keys)
+end

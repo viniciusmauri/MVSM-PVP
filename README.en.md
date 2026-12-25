@@ -6,7 +6,7 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 [Português](README.md) | **English**
 
-Author: Mauri. Version: 1.4.1.
+Author: Mauri. Version: 1.5.0.
 
 ## Screenshots
 
@@ -18,6 +18,16 @@ Author: Mauri. Version: 1.4.1.
 | ![Theme, font and textures](media/04-visual.jpg)<br>Theme, font and textures | ![Character and stat panel](media/05-personagem.jpg)<br>Character and stat panel |
 | ![Transmog sets](media/06-conjuntos.jpg)<br>Transmog sets | ![Bags](media/07-bolsas.jpg)<br>Bags |
 | ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
+## New in 1.5.0
+
+- Copy bars: save bars, keys and macros and apply them on another character. Across classes, the kick, defensives and other roles go to the same buttons.
+- Match analysis (`/mvsm matches`): Solo Shuffle, 2v2 and 3v3 by enemy spec, comp, ally and map, plus the rating of all your characters.
+- Class resource bar: the game's own, with the addon's look.
+- Bar buttons change color when out of range or out of resource.
+- Cursor ring with the global cooldown and your cast.
+- Talent examples: save the build of a player you inspect.
+- New menu: Action Bars, with everything about the bars.
 
 ## New in 1.4.1
 
@@ -53,7 +63,12 @@ Author: Mauri. Version: 1.4.1.
 - Healer out of range: writes HEALER OUT OF RANGE (HEALER FORA DE ALCANCE when the addon is set to Portuguese) in the center of the screen when the arena group healer is out of range. It only works in the arena and only if you are not the healer. It stays off automatically if another addon with the same job is active.
 - Healing frames: for groups of up to 5, only on a healer spec unless you choose otherwise. Health, incoming heals, shields, your HoTs, what you can dispel and range. To heal by clicking, use the game's own Click Casting. Off while another addon with the same job is enabled.
 - Action bars: when each bar shows, texts, and keybinds set by hovering a button. Position, size and rows stay in the game's Edit Mode.
+- Copy bars: saves the bars, the keys and the macros used on them, per character and spec, and applies them on another one with a click, out of combat. Within the same class it is an exact copy, and it creates missing macros without touching yours. On another class, kick, defensives, stun, CC, mobility, dispel, purge and burst go to the same buttons, swapping places with what was there. The keys become specific to the receiving character. Undo restores what was there before. Tested only in simulation.
+- Button colors: the icon turns red when out of range and blue when out of resource, on bars 1 to 8, with colors of your choice. Tested only in simulation. Turns itself off when another addon with the same function is active.
+- Resource bar: the game's own personal bar (health, resource and combo points, runes, Holy Power, Chi, essence or soul shards), with the addon's texture and font. It is switched on once; after that your choice stands. Size and when it shows live in the MVSM UI layout in Edit Mode. Tested only in simulation. Turns itself off when another addon with the same function is active.
+- Cursor ring: a circle to find the mouse in a fight, with the global cooldown and your cast around it. In combat, also in arena and BG, or always. Tested only in simulation. Turns itself off when another addon with the same function is active.
 - Rating and MMR panel: rating, MMR and match history (2v2, 3v3, Solo Shuffle, Blitz, RBG) per character, plus the last rating seen for players on your match scoreboards (allies and enemies) or players you inspected. Opens with /mvsm with no arguments.
+- Match analysis (/mvsm matches): keeps your rated Solo Shuffle, 2v2 and 3v3 matches (up to 500) and shows how often you win against each spec and comp, with each ally and on each map, plus the rating, MMR and streak of all your characters. The scoreboard is read only at the end, when the game allows it; each Shuffle round's result is deduced from every player's total, and doubtful ones are left out. Counting starts when you install it. Tested only in simulation. Turns itself off when another addon with the same function is active.
 - Arena frames: health, spec, cast and trinket of the three enemies. Left click targets, right click sets focus. Test with /mvsm test and lock with /mvsm lock. It stays off automatically if another addon with the same job is active.
 - Restricted Tab: in the arena, battlegrounds and open-world PvP combat, Tab and Shift-Tab target only players; otherwise they target any enemy. It does not save anything to your keybinds. It stays off automatically if another addon with the same job is active.
 - Arena combat log: if the log option is on, turns the combat log on when you enter the arena and, when you leave, turns off what the addon itself turned on. The game's advancedCombatLogging setting stays enabled afterwards.
@@ -64,7 +79,7 @@ Author: Mauri. Version: 1.4.1.
 - Conveniences: sells junk and repairs at the vendor, fast loot and, if you turn them on, guild repair, quests, declining duels and releasing in BGs. Shift skips the automation once.
 - PvP queue: wait time on screen, accept countdown and a sound on pop and near the end.
 - Arena time: how long until the match ends and when Shadow Sight appears (about 90 seconds).
-- Talents: applies the game's saved loadouts together with the PvP talents saved with them, and reminds you of the build chosen for arena, BG, dungeon or world. Under Examples, by spec and content (Solo Shuffle, 2v2, 3v3, Rated Battleground and PvE): a link to look up, and codes you paste, with date and patch, become new loadouts in the game with one click.
+- Talents: applies the game's saved loadouts together with the PvP talents saved with them, and reminds you of the build chosen for arena, BG, dungeon or world. Under Examples, by spec and content (Solo Shuffle, 2v2, 3v3, Rated Battleground and PvE): a link to look up, and codes you paste, with date and patch, become new loadouts in the game with one click. You can also copy the build of a player near you, with their PvP talents noted. No ready-made builds are included: the sources checked do not allow distributing them in an addon.
 - Party order: you on top, in the middle or at the bottom of the game's raid-style party frames, with keybinds to target each position. The order changes out of combat only.
 - Group filter: panel next to the group search, by leader rating, M+ score, age, spot for your role, healer, tank and class.
 - Group region: Brazil, Latin America, US Central, US West or Oceania in the group search and on applicants to yours, with a region filter (Americas realms).
@@ -179,6 +194,7 @@ The main command is /mvsm.
 | /mvsm guide | Opens the leveling, profession and farming guide. |
 | /mvsm viagem | Opens quick travel. |
 | /mvsm rep | Opens reputation and dailies. |
+| /mvsm matches | Opens the match analysis. |
 | /mvsm wq | Opens the world quest list. |
 | /mvsm week | Opens the characters' week. |
 | /mvsm graphics | Turns graphics by place on or off. |
@@ -197,6 +213,7 @@ The panel shows, per character: current rating, best rating, wins and matches, w
 - Modules stay off while a known addon with the same job is active. An addon we do not know about is not detected.
 - Voice (Portuguese or English) only announces buffs (applied auras); it does not announce casts, kicks or trinkets.
 - Item upgrades add up stats with estimated weights; this is not a simulation, and trinket effects and set bonuses are left out. In PvP, stats are estimated at the PvP item level. Specs without a verified guide start neutral.
+- The spells for each role in Copy bars were written by hand and not yet checked in the game: a wrong one is simply not moved.
 - The burst alert shows the buffs the game classifies as important, minus the defensives: the addon cannot read which buff it is, so one that is not a burst may appear. Not seen in a real arena yet.
 - In Midnight the game hides part of the combat data from addons. Some information depends on what the game reveals.
 - No data on players you never met: it only records ratings of players who appeared on the scoreboard of matches you played or whom you inspected with /mvsm inspect, and ratings/MMR only of your own characters.

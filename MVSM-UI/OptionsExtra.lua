@@ -101,7 +101,7 @@ local function BuildExamples(page)
 	local spec = PlayerUtil.GetCurrentSpecID()
 	if not codes.SPECS[spec] then spec = 71 end -- personagem sem spec ainda
 	Section(page, 0, 0, T("Spec e conteúdo"))
-	kit.Dropdown(page, 0, -18, 250, codes.Specs(), function() return spec end, function(id) spec = id page.Refresh() end)
+	local choose = kit.Dropdown(page, 0, -18, 250, codes.Specs(), function() return spec end, function(id) spec = id page.Refresh() end)
 	Choice(page, 270, -18, 200, codes.MODES, "talentMode", function() page.Refresh() end)
 	Section(page, 0, -60, T("Consultar"))
 	local link = Input(page, -78, 460)
@@ -109,6 +109,13 @@ local function BuildExamples(page)
 	link:SetScript("OnEditFocusGained", link.HighlightText)
 	Note(page, 0, -106, T("Clique no link, copie com Ctrl+C e abra no navegador. O addon não baixa nada do site."))
 	Section(page, 0, -146, T("Guardar um código"))
+	Button(page, T("Copiar o build do alvo"), 200, function()
+		codes.FromTarget(ns.db.talentMode, function(found)
+			spec = found
+			choose:GenerateMenu()
+			page.Refresh()
+		end)
+	end):SetPoint("TOPLEFT", 270, -136)
 	local paste = Input(page, -164, 360)
 	local function Save()
 		local ok, reason = codes.Save(spec, ns.db.talentMode, paste:GetText())
@@ -119,7 +126,7 @@ local function BuildExamples(page)
 	end
 	paste:SetScript("OnEnterPressed", Save)
 	Button(page, T("Guardar"), 90, Save):SetPoint("TOPLEFT", 380, -163)
-	Note(page, 0, -192, T("Cole aqui o código de talentos da spec e do conteúdo escolhidos acima."))
+	Note(page, 0, -192, T("Cole aqui o código da spec e do conteúdo escolhidos acima, ou inspecione um jogador com o build que você quer."))
 	Section(page, 0, -226, T("Guardados"))
 	local empty = Text(page, "GameFontDisable", 0, -246, T("Nenhum build guardado para este conteúdo."))
 	local rows = {}
@@ -128,6 +135,8 @@ local function BuildExamples(page)
 		row:SetSize(530, 26)
 		row:SetPoint("TOPLEFT", 0, -244 - (i - 1) * 30)
 		row.text = Text(row, "GameFontHighlight", 0, -6, "")
+		row.text:SetWidth(292)
+		row.text:SetWordWrap(false)
 		Button(row, T("Criar build"), 110, function() codes.Create(ns.db.talentMode, codes.List(spec, ns.db.talentMode)[i]) end):SetPoint("TOPLEFT", 300, 0)
 		Button(row, T("Apagar"), 90, function()
 			codes.Delete(spec, ns.db.talentMode, i)
@@ -144,7 +153,7 @@ local function BuildExamples(page)
 			local saved = list[i]
 			row:SetShown(saved ~= nil)
 			if saved then
-				row.text:SetText(T("%s, patch %s"):format(saved.day, saved.patch) .. (saved.patch ~= patch and " |cffffaa33" .. T("(patch antigo)") .. "|r" or ""))
+				row.text:SetText((saved.who and saved.who .. ", " or "") .. T("%s, patch %s"):format(saved.day, saved.patch) .. (saved.patch ~= patch and " |cffffaa33" .. T("(patch antigo)") .. "|r" or ""))
 			end
 		end
 	end
@@ -562,6 +571,10 @@ function options.Extra()
 		delves = { T("Delves"), options.BuildDelves, "delves" },
 		keytimer = { T("Cronômetro de M+"), options.BuildKeyTimer, "keytimer" },
 		guide = { T("Guia"), options.BuildGuide, "guide" },
+		barsets = { T("Copiar barras"), options.BuildBarSets, "barsets" },
+		barcolor = { T("Cores"), options.BuildBarColors, "barcolor" },
+		resource = { T("Recurso"), options.BuildResource, "resource" },
+		ring = { T("Cursor"), options.BuildRing, "ring" },
 		travel = { T("Viagem rápida"), options.BuildTravel, "travel" },
 		reputation = { T("Reputação"), options.BuildReputation, "reputation" },
 		worldquests = { T("Missões mundiais"), options.BuildWorldQuests, "worldquests" },

@@ -1160,10 +1160,12 @@ local function BuildLog(page)
 	Note(page, 0, -50, T("Grava o arquivo da partida em Logs. O teste mostra no chat se está gravando agora."))
 end
 
---- Aba de estatísticas.
+--- Aba de estatísticas: a análise das partidas numa janela própria e, embaixo, o rating de cada personagem.
 local function BuildStats(page)
+	Module(page, "matches", ns.T("Análise das partidas"), ns.T("Solo Shuffle por spec, comp, aliado e mapa"), ns.T("Abrir a análise"),
+		function() ns.modules.matches.Toggle() end)
 	local scroll = ns.Flat(CreateFrame("ScrollFrame", nil, page, "UIPanelScrollFrameTemplate"), "scroll")
-	scroll:SetPoint("TOPLEFT", 0, 0)
+	scroll:SetPoint("TOPLEFT", 0, -50)
 	scroll:SetPoint("BOTTOMRIGHT", -26, 0)
 	local content = CreateFrame("Frame", nil, scroll)
 	content:SetSize(500, 1)
@@ -1330,12 +1332,13 @@ local function Build()
 			{ T("Janelas"), { { T("Visual das janelas"), M.BuildWindows }, { T("Mover janelas"), M.BuildMove, "move" } } } } },
 		{ "PvP", {
 			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, extra.burst, ns.modules.voice.HAS and { T("Voz"), BuildVoice, "voice" } or nil } },
-			{ T("Partida"), { extra.queue, extra.talents, extra.talentcodes, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats } } } } },
+			{ T("Partida"), { extra.queue, extra.talents, extra.talentcodes, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats, "matches" } } } } },
 		{ "PvE", {
 			{ T("Guia"), { extra.guide, extra.travel, extra.reputation } },
 			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer, extra.worldquests } } } },
 		{ T("Na tela"), {
-			{ T("Interface"), { { T("Visual"), BuildStyle, "style" },{ T("Retratos"), BuildGameFrames, "gameframes" }, { T("Extras"), BuildGameExtras, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
+			{ T("Interface"), { { T("Visual"), BuildStyle, "style" },{ T("Retratos"), BuildGameFrames, "gameframes" }, { T("Extras"), BuildGameExtras, "gameframes" }, { T("Combate"), BuildCombatText, "combattext" }, extra.ring } },
+			{ T("Barras de ação"), { { T("Barras"), BuildBars, "bars" }, extra.barsets, extra.barcolor, extra.resource, { T("Cooldowns"), BuildPulse, "pulse" } } },
 			{ T("Aliados"), { extra.healframes, extra.party, { T("Healer"), BuildHealer, "healer" } } },
 			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates, extra.plateauras } },
 			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" }, extra.upgrade, extra.weekly } },

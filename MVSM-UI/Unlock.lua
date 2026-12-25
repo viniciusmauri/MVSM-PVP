@@ -131,9 +131,8 @@ local function Find(layouts, name)
 	end
 end
 
---- Grava o que foi arrastado no layout MVSM UI (cria a partir do atual) e o ativa. true se gravou.
-function M.SaveGame()
-	if InCombatLockdown() or not next(pending) then return end
+--- Layouts do jogo e a posição do MVSM UI entre eles, criado a partir do atual se preciso. nil se não couber.
+local function Own()
 	local info, presets = Layouts()
 	local index = Find(info.layouts, LAYOUT)
 	local active = info.layouts[info.activeLayout]
@@ -151,23 +150,57 @@ function M.SaveGame()
 		layout.layoutName, layout.layoutType, index = LAYOUT, Enum.EditModeLayoutType.Account, last + 1
 		table.insert(info.layouts, index, layout)
 	end
-	for name, pos in pairs(pending) do
-		local frame = _G[name]
-		for _, system in ipairs(info.layouts[index].systems) do
-			if system.system == frame.system and system.systemIndex == frame.systemIndex then
-				-- o deslocamento é medido na escala do próprio frame
-				local ratio = frame:GetEffectiveScale() / UIParent:GetEffectiveScale()
-				system.isInDefaultPosition = false
-				system.anchorInfo = { point = "CENTER", relativeTo = "UIParent", relativePoint = "CENTER",
-					offsetX = pos[1] / ratio, offsetY = pos[2] / ratio }
-			end
-		end
+	return info, index
+end
+
+--- Peça do layout que corresponde a um frame do jogo.
+local function System(info, index, frame)
+	for _, system in ipairs(info.layouts[index].systems) do
+		if system.system == frame.system and system.systemIndex == frame.systemIndex then return system end
 	end
+end
+
+local function Activate(info, index)
 	info.activeLayout = index
 	C_EditMode.SaveLayouts(info)
 	C_EditMode.SetActiveLayout(index)
-	wipe(pending)
 	return true
+end
+
+--- Grava o que foi arrastado no layout MVSM UI (cria a partir do atual) e o ativa. true se gravou.
+function M.SaveGame()
+	if InCombatLockdown() or not next(pending) then return end
+	local info, index = Own()
+	if not info then return end
+	for name, pos in pairs(pending) do
+		local frame = _G[name]
+		local system = System(info, index, frame)
+		if system then
+			-- o deslocamento é medido na escala do próprio frame
+			local ratio = frame:GetEffectiveScale() / UIParent:GetEffectiveScale()
+			system.isInDefaultPosition = false
+			system.anchorInfo = { point = "CENTER", relativeTo = "UIParent", relativePoint = "CENTER",
+				offsetX = pos[1] / ratio, offsetY = pos[2] / ratio }
+		end
+	end
+	wipe(pending)
+	return Activate(info, index)
+end
+
+--- Grava ajustes de um elemento do jogo no layout MVSM UI: { [ajuste] = valor como o jogo guarda }.
+function M.SaveSettings(frame, values)
+	if InCombatLockdown() then return end
+	local info, index = Own()
+	local system = info and System(info, index, frame)
+	if not system then return end
+	for setting, value in pairs(values) do
+		local found
+		for _, entry in ipairs(system.settings) do
+			if entry.setting == setting then entry.value, found = value, true end
+		end
+		if not found then table.insert(system.settings, { setting = setting, value = value }) end
+	end
+	return Activate(info, index)
 end
 
 --- Volta para o layout que estava em uso antes do MVSM UI (o MVSM UI fica guardado).
@@ -229,7 +262,7 @@ end
 local ask
 
 --- Pede o recarregar num clique só dele: junto com a gravação do layout o jogo bloqueia o Reload.
-local function AskReload()
+function M.AskReload()
 	if not ask then
 		ask = CreateFrame("Frame", "MVSMPVPReload", UIParent)
 		ask:SetSize(360, 100)
@@ -307,10 +340,10 @@ local function Build()
 	end
 	Button(ns.T("Concluir"), -285, function()
 		overlay:Hide()
-		if M.SaveGame() then AskReload() end
+		if M.SaveGame() then M.AskReload() end
 	end)
 	Button(ns.T("Layout original do jogo"), 285, function()
-		if M.OriginalLayout() then AskReload() end
+		if M.OriginalLayout() then M.AskReload() end
 	end)
 	Button(ns.T("Voltar ao padrão"), -95, function() M.Reset() end)
 	Button(ns.T("Abrir o addon"), 95, function()
