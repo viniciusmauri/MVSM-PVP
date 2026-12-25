@@ -22,6 +22,8 @@ Autor: Mauri. Versão: 1.3.0.
 
 - Avisos por voz: quando um inimigo da arena ganha um buff importante (ofensivo ou defensivo), toca o som correspondente, falado em português ou em inglês (escolha na aba Voz). Só anuncia auras aplicadas; não anuncia casts, kicks nem trinket. Os áudios não vêm incluídos: gere como mostra Como instalar. Sem eles, os avisos ficam mudos.
 - Alerta de burst: quando um inimigo da arena está com um buff ofensivo grande, mostra o ícone do buff com o tempo, o número dele e os seus defensivos prontos, na ordem que você escolhe por spec (aba Burst). Defensivos que vão num aliado aparecem marcados. Só informa: não usa magia nenhuma.
+- Kicks usados e trinket dos aliados: na arena, mostra a recarga dos kicks que cortaram uma conjuração (do inimigo e do grupo) e a do trinket PvP dos dois aliados. O seu kick aparece sempre que você usa. Quando o jogo esconde quem interrompeu e há mais de uma possibilidade, o ícone vira "?" e conta a maior recarga; kick que não corta nada não é visto. Só testado em simulação.
+- Extras de retratos e nameplates (opções novas): layout sem retrato, marca de healer no alvo, no foco e nas nameplates inimigas, ícone da racial no alvo e no foco, ícone na sua barra de cast e nomes das nameplates sem o reino. A racial é só o ícone, sem a recarga. Só testado em simulação; com o BetterBlizzFrames e o BetterBlizzPlates ligados, estes módulos ficam desligados.
 - Melhoria de itens: compara cada peça com a que você usa, para a spec em uso, em PvP ou PvE. Avisa quando você coleta uma melhor (fora de combate), com botão de equipar, e marca nas bolsas, no banco, no tooltip e nas recompensas de missão. Mostra a ordem dos atributos na tela de personagem e a gema sugerida. A ordem inicial de PvP vem de guias, com a data na tela; você muda os pesos ou cola os seus.
 - Healer fora de alcance: escreve HEALER FORA DE ALCANCE no centro da tela quando o healer do grupo de arena está fora de alcance. Só funciona na arena e só se você não for o healer. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Frames de cura: para grupos de até 5, só em spec de healer, a menos que você escolha outra coisa. Vida, cura a caminho, escudo, seus HoTs, o que você dissipa e alcance. Para curar com o clique, use o Click Casting do próprio jogo. Desliga sozinho com outro addon de mesma função ativo.
@@ -114,6 +116,8 @@ O comando principal é /mvsm.
 | /mvsm friends | Liga ou desliga os grupos de amigos. |
 | /mvsm debuffs | Liga ou desliga os debuffs grandes. |
 | /mvsm burst | Liga ou desliga o alerta de burst. |
+| /mvsm kicks | Liga ou desliga os kicks usados. |
+| /mvsm allytrinket | Liga ou desliga o trinket dos aliados. |
 | /mvsm upgrade | Liga ou desliga a melhoria de itens. |
 | /mvsm bags | Abre a janela única de bolsas. |
 | /mvsm character | Liga ou desliga os atributos e o nível nas peças. |

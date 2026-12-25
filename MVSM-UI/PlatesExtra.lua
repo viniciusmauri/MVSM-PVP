@@ -147,6 +147,7 @@ function M.Update(frame, unit, enemy)
 	local totem = Totem(set, unit, enemy)
 	Class(set, unit, enemy, player)
 	Pointer(set, unit, enemy, player)
+	ns.modules.gameframes.Healer(frame, frame.healthBar, unit, 22, "BOTTOM", "TOP", 0, 16, ns.db.plateHealer and enemy)
 	-- lacaios e guardiões mais apagados; totem importante e alvo ficam inteiros
 	local minion = not totem and enemy and Known(UnitIsMinion(unit))
 	local target = Known(UnitIsUnit(unit, "target"))
