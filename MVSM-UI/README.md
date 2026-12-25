@@ -6,7 +6,16 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Mauri. Versão: 1.3.0.
+Autor: Mauri. Versão: 1.4.0.
+
+## Novidades da 1.4.0
+
+- Leilões completos: histórico, venda e compra em lote, categorias e pedidos de fabricação.
+- Guias de level, profissão e farm (`/mvsm guide`), painel semanal, perfis gráficos por local e ouro alvo.
+- Alerta de burst com os seus defensivos prontos, kicks e trinkets, barras de cast do grupo e do pet.
+- Visual: temas Quadrinhos e Pixel, textura de fundo das janelas, contorno por linha e 8 molduras para janelas e retratos.
+- Viagem rápida, reputação e diárias, rota de missões mundiais e nomes curtos de canal no chat.
+- Janelas do addon arrastáveis, com cadeado.
 
 ## Pacotes companheiros
 

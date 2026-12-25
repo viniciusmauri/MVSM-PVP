@@ -6,7 +6,16 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 [Português](README.md) | **English**
 
-Author: Mauri. Version: 1.3.0.
+Author: Mauri. Version: 1.4.0.
+
+## New in 1.4.0
+
+- Full auction house tools: history, batch selling and buying, categories and crafting orders.
+- Leveling, profession and farming guides (`/mvsm guide`), weekly panel, graphics profiles by location and a gold goal.
+- Burst alert with your ready defensives, kicks and trinkets, party and pet cast bars.
+- Visuals: Comic and Pixel themes, window background texture, outlined rows and 8 frames for windows and portraits.
+- Quick travel, reputation and dailies, world quest route and short channel names in chat.
+- Draggable addon windows, with a lock.
 
 ## Companion folders
 
