@@ -1,0 +1,113 @@
+-- Página Sobre: a ideia do projeto, quem fez, o que há na versão e os créditos.
+-- Versão nova = uma entrada no topo de M.NEWS, com os textos em inglês na Locale.lua.
+local _, ns = ...
+
+local options = ns.modules.options
+local kit = options.kit
+
+local M = {}
+ns.modules.about = M
+
+M.URL = "https://github.com/viniciusmauri/MVSM-UI"
+
+M.IDEA = {
+	"Um addon só para voltar ao jogo e à arena, no lugar de uma pasta cheia deles. Avisos, frames, cura, bolsas, leilões, guias e mapa ficam na mesma janela e com o mesmo visual.",
+	"Cada função é um módulo que você liga e desliga. O addon veste as telas do próprio jogo, sempre que dá, em vez de abrir outras por cima, e um módulo para sozinho quando outro addon conhecido já faz o mesmo.",
+}
+
+M.NEWS = {
+	{ "1.4.1", {
+		"Botão Sobre no topo da janela, também por /mvsm sobre: a ideia do projeto, quem fez, o que há na versão e os créditos.",
+	} },
+	{ "1.4.0", {
+		"Leilões completos: histórico, venda e compra em lote, categorias e pedidos de fabricação.",
+		"Guias de level, profissão e farm (/mvsm guide), painel semanal, perfis gráficos por local e ouro alvo.",
+		"Alerta de burst com os seus defensivos prontos, kicks e trinkets, barras de cast do grupo e do pet.",
+		"Visual: temas Quadrinhos e Pixel, textura de fundo das janelas, contorno por linha e 8 molduras para janelas e retratos.",
+		"Viagem rápida, reputação e diárias, rota de missões mundiais e nomes curtos de canal no chat.",
+		"Janelas do addon arrastáveis, com cadeado.",
+	} },
+}
+
+M.CREDITS = {
+	"MVSM UI Waypoint: cópia do WaypointUI 1.7.7, de AdaptiveX (GPLv3).",
+	"MVSM UI Battleground: cópia do BattleGroundEnemiesFixed 12.1.7.3, de RBGDEV (GPL v2/v3), baseado no BattleGroundEnemies, de Bullsei.",
+	"Bibliotecas: LibStub, CallbackHandler-1.0 (Ace3) e LibSharedMedia-3.0 (Elkano). As licenças delas e das fontes estão nas pastas Libs e Fonts.",
+	"O MVSM UI é software livre, sob a licença GPLv3.",
+}
+
+--- Versão instalada, lida do .toc.
+function M.Version()
+	return C_AddOns.GetAddOnMetadata("MVSM-UI", "Version") or "?"
+end
+
+--- Campo com o endereço do projeto: o jogo não abre links, então é para copiar.
+local function Address(page)
+	local box
+	box = kit.Input(page, 0, -44, 330, function() box:ClearFocus() end)
+	box:SetText(M.URL)
+	box:SetScript("OnEditFocusGained", function() box:HighlightText() end)
+	box:SetScript("OnTextChanged", function(_, typed)
+		if typed then
+			box:SetText(M.URL)
+			box:HighlightText()
+		end
+	end)
+	kit.Text(page, "GameFontDisable", 342, -50, ns.T("Clique e use Ctrl + C"))
+end
+
+function options.BuildAbout(page)
+	local T = ns.T
+	kit.Text(page, "GameFontHighlight", 0, 0, T("Desenvolvido por Mauri (viniciusmauri)"))
+	kit.Text(page, "GameFontDisable", 0, -20, T("Versão %s, para o WoW Retail"):format(M.Version()))
+	Address(page)
+
+	-- cada texto fica embaixo do anterior: a altura muda com a fonte e o idioma
+	local content = kit.Scroll(page, 0, -84, 506, 506)
+	local last, left
+	local rows = {}
+	local function Add(text, gap, indent)
+		text:ClearAllPoints()
+		if last then
+			text:SetPoint("TOPLEFT", last, "BOTTOMLEFT", indent - left, -gap)
+		else
+			text:SetPoint("TOPLEFT", indent, 0)
+		end
+		last, left = text, indent
+		rows[#rows + 1] = { text, gap }
+	end
+	local function Title(label)
+		local text = kit.Text(content, "GameFontNormalSmall", 0, 0, label)
+		ns.modules.backdrop.Title(text, 0.85)
+		Add(text, 18, 0)
+	end
+	local function Lines(list, bullet)
+		for _, line in ipairs(list) do
+			local text = kit.Text(content, "GameFontHighlight", 0, 0, T(line))
+			text:SetWidth(bullet and 486 or 500)
+			Add(text, 7, bullet and 14 or 0)
+			if bullet then
+				local dot = content:CreateTexture(nil, "ARTWORK")
+				dot:SetSize(4, 4)
+				dot:SetPoint("TOPLEFT", text, "TOPLEFT", -12, -5)
+				local c = ns.modules.style.Accent()
+				dot:SetColorTexture(c.r, c.g, c.b)
+			end
+		end
+	end
+
+	Title(T("A IDEIA DO PROJETO"))
+	Lines(M.IDEA)
+	for _, version in ipairs(M.NEWS) do
+		Title(T("O QUE HÁ NA %s"):format(version[1]))
+		Lines(version[2], true)
+	end
+	Title(T("CRÉDITOS"))
+	Lines(M.CREDITS)
+
+	function page.Refresh()
+		local height = 8
+		for _, row in ipairs(rows) do height = height + row[1]:GetStringHeight() + row[2] end
+		content:SetHeight(height)
+	end
+end

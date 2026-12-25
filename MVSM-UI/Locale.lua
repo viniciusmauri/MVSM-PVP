@@ -6,8 +6,8 @@ local EN = {
 	[" ligado"] = " on",
 	[" desligado"] = " off",
 	[". Use /reload para aplicar."] = ". Type /reload to apply.",
-	["/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep"] =
-		"/mvsm (window), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y name, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep",
+	["/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep, /mvsm sobre"] =
+		"/mvsm (window), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y name, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep, /mvsm about",
 	["%s desligado porque %s está ativo."] = "%s is off because %s is enabled.",
 	["este cliente não tem AddAuraSound, avisos de voz desligados."] = "this client has no AddAuraSound, voice alerts are off.",
 	["HEALER FORA DE ALCANCE"] = "HEALER OUT OF RANGE",
@@ -1292,6 +1292,26 @@ local EN = {
 	["%s guardados no Banco da Brigada."] = "%s deposited to the Warband Bank.",
 	["%s sacados do Banco da Brigada."] = "%s withdrawn from the Warband Bank.",
 	["o Banco da Brigada está sem ouro para completar o seu valor."] = "the Warband Bank has no gold to reach your target.",
+	["Sobre"] = "About",
+	["Desenvolvido por Mauri (viniciusmauri)"] = "Developed by Mauri (viniciusmauri)",
+	["Versão %s, para o WoW Retail"] = "Version %s, for WoW Retail",
+	["Clique e use Ctrl + C"] = "Click, then Ctrl + C",
+	["A IDEIA DO PROJETO"] = "THE IDEA BEHIND THE PROJECT",
+	["O QUE HÁ NA %s"] = "WHAT'S IN %s",
+	["CRÉDITOS"] = "CREDITS",
+	["Um addon só para voltar ao jogo e à arena, no lugar de uma pasta cheia deles. Avisos, frames, cura, bolsas, leilões, guias e mapa ficam na mesma janela e com o mesmo visual."] = "One addon for coming back to the game and to the arena, instead of a folder full of them. Alerts, frames, healing, bags, auctions, guides and map share one window and one look.",
+	["Cada função é um módulo que você liga e desliga. O addon veste as telas do próprio jogo, sempre que dá, em vez de abrir outras por cima, e um módulo para sozinho quando outro addon conhecido já faz o mesmo."] = "Each feature is a module you turn on and off. The addon restyles the game's own screens whenever it can, instead of opening others on top, and a module stops by itself when another known addon already does the same job.",
+	["Botão Sobre no topo da janela, também por /mvsm sobre: a ideia do projeto, quem fez, o que há na versão e os créditos."] = "About button at the top of the window, also /mvsm about: the idea behind the project, who made it, what's in the version and the credits.",
+	["Leilões completos: histórico, venda e compra em lote, categorias e pedidos de fabricação."] = "Full auction house tools: history, batch selling and buying, categories and crafting orders.",
+	["Guias de level, profissão e farm (/mvsm guide), painel semanal, perfis gráficos por local e ouro alvo."] = "Leveling, profession and farming guides (/mvsm guide), weekly panel, graphics profiles by location and a gold goal.",
+	["Alerta de burst com os seus defensivos prontos, kicks e trinkets, barras de cast do grupo e do pet."] = "Burst alert with your ready defensives, kicks and trinkets, party and pet cast bars.",
+	["Visual: temas Quadrinhos e Pixel, textura de fundo das janelas, contorno por linha e 8 molduras para janelas e retratos."] = "Visuals: Comic and Pixel themes, window background texture, outlined rows and 8 frames for windows and portraits.",
+	["Viagem rápida, reputação e diárias, rota de missões mundiais e nomes curtos de canal no chat."] = "Quick travel, reputation and dailies, world quest route and short channel names in chat.",
+	["Janelas do addon arrastáveis, com cadeado."] = "Draggable addon windows, with a lock.",
+	["MVSM UI Waypoint: cópia do WaypointUI 1.7.7, de AdaptiveX (GPLv3)."] = "MVSM UI Waypoint: copy of WaypointUI 1.7.7, by AdaptiveX (GPLv3).",
+	["MVSM UI Battleground: cópia do BattleGroundEnemiesFixed 12.1.7.3, de RBGDEV (GPL v2/v3), baseado no BattleGroundEnemies, de Bullsei."] = "MVSM UI Battleground: copy of BattleGroundEnemiesFixed 12.1.7.3, by RBGDEV (GPL v2/v3), based on BattleGroundEnemies, by Bullsei.",
+	["Bibliotecas: LibStub, CallbackHandler-1.0 (Ace3) e LibSharedMedia-3.0 (Elkano). As licenças delas e das fontes estão nas pastas Libs e Fonts."] = "Libraries: LibStub, CallbackHandler-1.0 (Ace3) and LibSharedMedia-3.0 (Elkano). Their licenses and the fonts' are in the Libs and Fonts folders.",
+	["O MVSM UI é software livre, sob a licença GPLv3."] = "MVSM UI is free software, under the GPLv3 license.",
 }
 
 --- Devolve o texto no idioma escolhido.
