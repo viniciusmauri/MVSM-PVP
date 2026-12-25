@@ -107,8 +107,14 @@ end
 local function BuildMeter(page)
 	local T = ns.T
 	local meter = ns.modules.meter
-	Module(page, "meter", T("Medidor de dano"), T("O do jogo, com o seu visual"), T("Mostrar"), function() meter.Show() end)
-	Toggle(page, "meterFlat", 0, -50, T("Fundo liso"), nil, meter.Refresh)
+	Module(page, "meter", T("Medidor de dano"), T("O do jogo, com o seu visual"), T("Mostrar"), function()
+		meter.Show()
+		page.off:SetShown(not meter.IsOn())
+	end)
+	Toggle(page, "meterFlat", 0, -50, T("Visual moderno"), T("Desligar vale depois de /reload"), meter.Refresh)
+	page.off = Text(page, "GameFontHighlight", 0, -186, T("O medidor do jogo está desligado. Mostrar liga."))
+	page.off:SetTextColor(1, 0.6, 0.2)
+	page.off:SetShown(not meter.IsOn())
 	if meter.Reset() ~= nil then
 		local button
 		local function Label() button.text:SetText(T("Zerar ao entrar em instância") .. ": " .. (meter.Reset() and T("sim") or T("não"))) end

@@ -242,6 +242,8 @@ local function ScrollBar(bar)
 	fill:SetColorTexture(c.r, c.g, c.b, 0.8)
 end
 
+M.ScrollBar = ScrollBar
+
 local function OldScrollBar(bar)
 	Hide(bar.ScrollUpButton)
 	Hide(bar.ScrollDownButton)
