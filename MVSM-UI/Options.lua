@@ -1238,6 +1238,25 @@ function M.Open(key)
 end
 
 --- Abre ou fecha a janela.
+--- Entrada na aba AddOns das Opções do jogo, com o botão que abre o painel.
+function M.Init()
+	if not (Settings and Settings.RegisterCanvasLayoutCategory) then return end
+	local page = CreateFrame("Frame")
+	page:Hide()
+	local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	title:SetPoint("TOPLEFT", 16, -16)
+	title:SetText("MVSM UI")
+	local open = ns.Flat(CreateFrame("Button", nil, page, "UIPanelButtonTemplate"), "button")
+	open:SetSize(200, 26)
+	open:SetPoint("TOPLEFT", 16, -48)
+	open:SetText(ns.T("Abrir o MVSM UI (/mvsm)"))
+	open:SetScript("OnClick", function()
+		HideUIPanel(SettingsPanel)
+		if not (panel and panel:IsShown()) then M.Toggle() end
+	end)
+	Settings.RegisterAddOnCategory(Settings.RegisterCanvasLayoutCategory(page, "MVSM UI"))
+end
+
 function M.Toggle()
 	if not panel then
 		Build()

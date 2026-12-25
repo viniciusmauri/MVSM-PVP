@@ -226,6 +226,34 @@ local function Button(label, x, onClick)
 	button:SetScript("OnClick", onClick)
 end
 
+local ask
+
+--- Pede o recarregar num clique só dele: junto com a gravação do layout o jogo bloqueia o Reload.
+local function AskReload()
+	if not ask then
+		ask = CreateFrame("Frame", "MVSMPVPReload", UIParent)
+		ask:SetSize(360, 100)
+		ask:SetPoint("TOP", 0, -140)
+		ask:SetFrameStrata("FULLSCREEN_DIALOG")
+		ask:EnableMouse(true)
+		ns.Skin(ask)
+		local text = ask:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+		text:SetPoint("TOP", 0, -18)
+		text:SetWidth(330)
+		text:SetText(ns.T("Layout aplicado. Recarregue a interface para terminar."))
+		local function Add(label, x, onClick)
+			local button = ns.Flat(CreateFrame("Button", nil, ask, "UIPanelButtonTemplate"), "button")
+			button:SetSize(150, 26)
+			button:SetPoint("BOTTOM", x, 14)
+			button:SetText(label)
+			button:SetScript("OnClick", onClick)
+		end
+		Add(ns.T("Recarregar agora"), -80, function() C_UI.Reload() end)
+		Add(ns.T("Depois"), 80, function() ask:Hide() end)
+	end
+	ask:Show()
+end
+
 --- Monta a grade, as caixas e os botões.
 local function Build()
 	overlay = CreateFrame("Frame", "MVSMPVPUnlock", UIParent)
@@ -280,10 +308,10 @@ local function Build()
 	end
 	Button(ns.T("Concluir"), -285, function()
 		overlay:Hide()
-		if M.SaveGame() then C_UI.Reload() end
+		if M.SaveGame() then AskReload() end
 	end)
 	Button(ns.T("Layout original do jogo"), 285, function()
-		if M.OriginalLayout() then C_UI.Reload() end
+		if M.OriginalLayout() then AskReload() end
 	end)
 	Button(ns.T("Voltar ao padrão"), -95, function() M.Reset() end)
 	Button(ns.T("Abrir o addon"), 95, function()
