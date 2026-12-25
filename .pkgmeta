@@ -1,0 +1,18 @@
+# Receita do pacote publicado no CurseForge (BigWigs packager).
+# Os três addons vão lado a lado no zip, cada um com o seu .toc.
+package-as: MVSM-UI
+
+enable-nolib-creation: no
+
+move-folders:
+  MVSM-UI/MVSM-UI: MVSM-UI
+  MVSM-UI/MVSM-UI_BGE: MVSM-UI_BGE
+  MVSM-UI/MVSM-UI_Waypoint: MVSM-UI_Waypoint
+
+ignore:
+  - README.md
+  - README.en.md
+  - MVSM-UI/Sounds
+  - MVSM-UI_BGE/AGENTS.md
+  - MVSM-UI_BGE/CLAUDE.md
+  - MVSM-UI_BGE/GEMINI.md

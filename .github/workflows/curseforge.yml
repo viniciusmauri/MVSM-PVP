@@ -1,0 +1,76 @@
+# Tag v1.3.0-beta publica como Beta, v1.3.0 como Release, v1.3.0-alpha como Alpha.
+# Push no branch só monta e confere o pacote, sem publicar.
+#
+# No GitHub, em Settings > Secrets and variables > Actions:
+#   Secret   CF_API_TOKEN    token do CurseForge
+#   Variable CF_PROJECT_ID   número do projeto no CurseForge
+name: CurseForge
+
+on:
+  push:
+    branches: [main, modulos-all-in-one]
+    tags: ['v[0-9]*', 'V[0-9]*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curseforge-${{ github.ref }}
+
+jobs:
+  pacote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # o changelog sai dos commits desde a última tag
+          persist-credentials: false
+
+      - name: Ler a versão do jogo e conferir a tag
+        id: toc
+        run: |
+          toc=$(tr -d '\r' < MVSM-UI/MVSM-UI.toc)
+          interface=$(sed -n 's/^## Interface: *\([0-9]*\).*/\1/p' <<< "$toc")
+          versao=$(sed -n 's/^## Version: *//p' <<< "$toc")
+          echo "jogo=$((interface / 10000)).$((interface / 100 % 100)).$((interface % 100))" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag=${GITHUB_REF_NAME#[vV]}
+            if [ "${tag%%-*}" != "${versao%%-*}" ]; then
+              echo "::error::A tag $GITHUB_REF_NAME não bate com a versão $versao do MVSM-UI.toc."
+              exit 1
+            fi
+          fi
+
+      - name: Conferir o token e o número do projeto
+        if: github.ref_type == 'tag'
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_PROJECT_ID: ${{ vars.CF_PROJECT_ID }}
+        run: |
+          [ -n "$CF_API_TOKEN" ] || { echo "::error::Falta o secret CF_API_TOKEN."; exit 1; }
+          [[ $CF_PROJECT_ID =~ ^[1-9][0-9]*$ ]] || { echo "::error::Falta a variable CF_PROJECT_ID, só com números."; exit 1; }
+
+      - name: Montar sem publicar
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d -p 0 -w 0 -a 0 -g ${{ steps.toc.outputs.jogo }}
+          pandoc: false
+
+      - name: Conferir o pacote
+        run: |
+          shopt -s nullglob
+          zips=(.release/*.zip)
+          if [ ${#zips[@]} -eq 0 ] && [ "$GITHUB_REF_TYPE" = branch ]; then
+            echo "Este commit já tem tag; o pacote sai na execução da tag."
+            exit 0
+          fi
+          .github/scripts/conferir-pacote.sh "${zips[0]}"
+
+      - name: Publicar no CurseForge
+        if: github.ref_type == 'tag'
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -p ${{ vars.CF_PROJECT_ID }} -w 0 -a 0 -g ${{ steps.toc.outputs.jogo }}
+          pandoc: false
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
