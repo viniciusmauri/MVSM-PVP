@@ -6,7 +6,11 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 See the Portuguese version: README.md
 
-Author: Mauri. Version: 1.4.0.
+Author: Mauri. Version: 1.4.1.
+
+## New in 1.4.1
+
+- About button at the top of the window, also `/mvsm about`: the idea behind the project, who made it, what's in the version and the credits.
 
 ## New in 1.4.0
 
@@ -145,6 +149,7 @@ The main command is /mvsm.
 | /mvsm gameframes | Turns game unit frames on or off. |
 | /mvsm infobar | Turns the info bar on or off. |
 | /mvsm bugs | Opens the addon errors window. |
+| /mvsm about | Opens the About page: idea behind the project, version, news and credits. |
 | /mvsm auction | Turns the auction house module on or off. |
 | /mvsm healframes | Turns healing frames on or off. |
 | /mvsm conv | Turns conveniences on or off. |

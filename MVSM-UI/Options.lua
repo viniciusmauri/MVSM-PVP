@@ -1179,7 +1179,8 @@ end
 
 -- peças usadas pelas abas da OptionsExtra.lua e pelo filtro de grupos
 M.kit = { Text = Text, Button = Button, Toggle = Toggle, Stepper = Stepper, Dropdown = Dropdown, Choice = Choice,
-	Section = Section, Note = Note, Module = Module, ColorButton = ColorButton, Switcher = Switcher, Input = Input }
+	Section = Section, Note = Note, Module = Module, ColorButton = ColorButton, Switcher = Switcher, Input = Input,
+	Scroll = Scroll }
 
 --- Botão do menu lateral: nome à esquerda e faixa de destaque quando aberto.
 local function Tab(parent, label, y, onClick)
@@ -1366,6 +1367,13 @@ local function Build()
 	end
 	modern.tab = Button(panel, T("Interface moderna"), 140, function() Show(modern) end)
 	modern.tab:SetPoint("TOPRIGHT", -174, -10)
+	-- Sobre: uma página só, sem abas, então ela sobe para o lugar da faixa
+	local about = { group = "MVSM UI", pages = { Page({ T("Sobre"), M.BuildAbout }) }, subs = {} }
+	hubs[#hubs + 1] = about
+	about.pages[1]:SetPoint("TOPLEFT", 220, -96)
+	about.tab = Button(panel, T("Sobre"), 70, function() Show(about) end)
+	about.tab:SetPoint("TOPRIGHT", -320, -10)
+	panel.ShowAbout = function() Show(about) end
 	panel.ShowFirst = function() Show(hubs[1], 1) end
 	panel.ShowKey = function(key)
 		for _, hub in ipairs(hubs) do
@@ -1383,6 +1391,13 @@ end
 function M.Open(key)
 	if not panel then Build() end
 	panel.ShowKey(key)
+	panel:Show()
+end
+
+--- Abre a janela na página Sobre.
+function M.About()
+	if not panel then Build() end
+	panel.ShowAbout()
 	panel:Show()
 end
 

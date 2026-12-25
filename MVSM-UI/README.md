@@ -6,7 +6,11 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Mauri. Versão: 1.4.0.
+Autor: Mauri. Versão: 1.4.1.
+
+## Novidades da 1.4.1
+
+- Botão Sobre no topo da janela, também por `/mvsm sobre`: a ideia do projeto, quem fez, o que há na versão e os créditos.
 
 ## Novidades da 1.4.0
 
@@ -145,6 +149,7 @@ O comando principal é /mvsm.
 | /mvsm gameframes | Liga ou desliga os retratos do jogo. |
 | /mvsm infobar | Liga ou desliga a barra de informações. |
 | /mvsm bugs | Abre a janela de erros de addons. |
+| /mvsm sobre | Abre a página Sobre: ideia do projeto, versão, novidades e créditos. |
 | /mvsm auction | Liga ou desliga o módulo da casa de leilões. |
 | /mvsm healframes | Liga ou desliga os frames de cura. |
 | /mvsm conv | Liga ou desliga as conveniências. |
