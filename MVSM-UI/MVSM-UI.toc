@@ -67,6 +67,7 @@ KeyTimer.lua
 PlatesExtra.lua
 PlateAuras.lua
 TrinketGlow.lua
+CastBars.lua
 Gold.lua
 GoldItems.lua
 GoldMinimap.lua

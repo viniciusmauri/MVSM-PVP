@@ -101,21 +101,7 @@ end
 
 --- Mostra ou esconde a barra de cast.
 local function UpdateCast(b)
-	local name = UnitCastingInfo(b.unit)
-	local duration = UnitCastingDuration(b.unit)
-	local direction = Enum.StatusBarTimerDirection.ElapsedTime
-	if not duration then
-		name = UnitChannelInfo(b.unit)
-		duration = UnitChannelDuration(b.unit)
-		direction = Enum.StatusBarTimerDirection.RemainingTime
-	end
-	if not duration or not ns.db.showCast then
-		b.cast:Hide()
-		return
-	end
-	b.cast:SetTimerDuration(duration, Enum.StatusBarInterpolation.Immediate, direction)
-	b.cast.text:SetText(name)
-	b.cast:Show()
+	ns.modules.castbars.Show(b.cast, b.unit, ns.db.showCast)
 end
 
 --- Roda o cooldown do trinket do inimigo.

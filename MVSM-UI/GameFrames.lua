@@ -120,6 +120,49 @@ local function Backing(bar)
 	backing[bar]:SetShown(ns.db.gfNoPortrait)
 end
 
+local big = setmetatable({}, { __mode = "k" }) -- barra do jogo -> barra grande
+
+--- Vida grande: barra própria por cima da do jogo e da mana. Não mexe no tamanho das barras do jogo,
+--- que são protegidas e voltam ao normal a cada troca de alvo.
+local function BigHealth(set)
+	local game, unit = set.health, set.unit
+	if not game then return end
+	local on
+	if unit == "player" then on = ns.db.gfBigHealthPlayer else on = ns.db.gfBigHealth end
+	local bar = big[game]
+	if not bar then
+		if not on or InCombatLockdown() then return end
+		bar = CreateFrame("StatusBar", nil, set.frame)
+		bar:SetFrameLevel((game:GetFrameLevel() or 0) + 2)
+		bar:SetPoint("TOPLEFT", game, "TOPLEFT")
+		bar:SetPoint("TOPRIGHT", game, "TOPRIGHT")
+		bar:SetHeight(31)
+		local shade = bar:CreateTexture(nil, "BACKGROUND")
+		shade:SetAllPoints()
+		shade:SetColorTexture(0, 0, 0, 0.85)
+		bar.name = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		bar.name:SetPoint("LEFT", 4, 0)
+		bar.name:SetPoint("RIGHT", -40, 0)
+		bar.name:SetJustifyH("LEFT")
+		bar.name:SetWordWrap(false)
+		bar.value = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		bar.value:SetPoint("RIGHT", -4, 0)
+		big[game] = bar
+	end
+	bar:SetShown(on and true or false)
+	if not on or not UnitExists(unit) then return end
+	bar:SetStatusBarTexture(ns.modules.media.Path(ns.db.styleTexture) or "Interface\\TargetingFrame\\UI-StatusBar")
+	if ns.db.lifeColor == "game" then
+		bar:SetStatusBarColor(0.1, 0.8, 0.1)
+	else
+		M.Color({ unit = unit, health = bar })
+	end
+	bar:SetMinMaxValues(0, UnitHealthMax(unit))
+	bar:SetValue(UnitHealth(unit))
+	bar.name:SetText(UnitName(unit))
+	bar.value:SetFormattedText("%.0f%%", UnitHealthPercent(unit, nil, CurveConstants.ScaleTo100))
+end
+
 --- Cor da barra de vida: classe do jogador; NPC fica vermelho se atacável, verde se não.
 local function Color(set)
 	local bar = set.health
@@ -155,6 +198,8 @@ local function Color(set)
 	local color = C_ClassColor.GetClassColor(class)
 	if color then bar:SetStatusBarColor(color:GetRGB()) end
 end
+
+M.Color = Color
 
 --- Barras de vida e recurso: textura primeiro, cor depois.
 local function Paint(set)
@@ -244,6 +289,7 @@ function M.Refresh()
 		Portrait(set)
 		Backing(set.health)
 		Backing(set.mana)
+		BigHealth(set)
 		for key, regions in pairs(set.hide) do
 			for _, region in pairs(regions) do
 				if db[key] then
@@ -453,6 +499,13 @@ local function Surrender()
 	end
 end
 
+--- Só as barras grandes: a vida muda o tempo todo.
+function M.Health(unit)
+	for _, set in ipairs(M.Frames()) do
+		if set.unit == unit then BigHealth(set) end
+	end
+end
+
 --- Liga os ajustes e reaplica quando o jogo redesenha os frames.
 function M.Init()
 	if not ns.Enabled("gameframes") then return end
@@ -475,6 +528,15 @@ function M.Init()
 		M.Tracker()
 	end)
 	local status = CreateFrame("Frame")
+	-- um quadro por unidade: RegisterUnitEvent não aceita a lista toda
+	for _, unit in ipairs({ "player", "target", "focus" }) do
+		local health = CreateFrame("Frame")
+		health:RegisterUnitEvent("UNIT_HEALTH", unit)
+		health:RegisterUnitEvent("UNIT_MAXHEALTH", unit)
+		health:SetScript("OnEvent", function()
+			if ns.db.gfBigHealth or ns.db.gfBigHealthPlayer then M.Health(unit) end
+		end)
+	end
 	status:RegisterEvent("UNIT_ABSORB_AMOUNT_CHANGED")
 	status:RegisterEvent("UNIT_FLAGS")
 	status:SetScript("OnEvent", function(_, _, unit)
