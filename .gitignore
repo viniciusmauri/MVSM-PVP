@@ -1,6 +1,8 @@
 # o repositório é só o MVSM UI e os dois complementos; os outros addons desta pasta ficam fora
 /*
 !/.gitignore
+!/.pkgmeta
+!/.github/
 !/README.md
 !/README.en.md
 !/MVSM-UI/

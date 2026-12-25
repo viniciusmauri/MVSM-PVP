@@ -102,13 +102,25 @@ M.ITEMS = {
 }
 
 --- Atualiza os textos e coloca os itens em fila, a partir da esquerda ou no meio da barra.
+--- Quanto a barra do topo recua para não cobrir o nome da área e o relógio do minimapa.
+local function MinimapGap()
+	local map = MinimapCluster
+	if ns.db.infoBottom or not (map and map:IsShown()) then return 0 end
+	local left, top = map:GetLeft(), map:GetTop()
+	if not left or not top then return 0 end
+	local scale = map:GetEffectiveScale() / UIParent:GetEffectiveScale()
+	-- só quando o minimapa está no canto de cima à direita
+	if top * scale < UIParent:GetHeight() - 20 or left * scale < UIParent:GetWidth() / 2 then return 0 end
+	return UIParent:GetWidth() - left * scale
+end
+
 function M.Refresh()
 	if not bar then return end
 	local db = ns.db
 	bar:ClearAllPoints()
 	local edge = db.infoBottom and "BOTTOM" or "TOP"
 	bar:SetPoint(edge .. "LEFT")
-	bar:SetPoint(edge .. "RIGHT")
+	bar:SetPoint(edge .. "RIGHT", -MinimapGap(), 0)
 	bar:SetShown(db.infobar)
 	local shown, total = {}, -14 -- o último item não tem espaço depois
 	for i, item in ipairs(M.ITEMS) do

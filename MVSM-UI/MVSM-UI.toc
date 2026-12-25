@@ -1,8 +1,11 @@
 ## Interface: 120107
 ## Title: MVSM UI
-## Notes: Avisos por voz, healer fora de alcance, painel de alts e frames de arena. /mvsm
+## Notes: Interface modular para PvP e PvE: avisos por voz, frames de arena, frames de cura, bolsas, mapa e mais. /mvsm
 ## Author: Mauri
-## Version: 1.2.0
+## Version: 1.4.0
+#@debug@
+## X-Voices: 1
+#@end-debug@
 ## IconTexture: Interface\AddOns\MVSM-UI\Logo
 ## SavedVariables: MVSMPVPDB
 
@@ -24,19 +27,71 @@ Pulse.lua
 Messages.lua
 Friends.lua
 Debuffs.lua
+Burst.lua
+Kicks.lua
 DR.lua
 Bags.lua
+Era.lua
 Unlock.lua
 BagWindow.lua
 Character.lua
 GameFrames.lua
 InfoBar.lua
+Themes.lua
+Backdrop.lua
+Borders.lua
+Lines.lua
 Style.lua
+Windows.lua
+MoveWindows.lua
+OwnWindows.lua
+BgeMenu.lua
+Collections.lua
 Media.lua
 CombatText.lua
 AddonList.lua
 Wardrobe.lua
+AuctionPrices.lua
 Auction.lua
+AuctionBatch.lua
+AuctionCraft.lua
+Convenience.lua
+Dialogue.lua
+Upgrade.lua
+UpgradeUI.lua
+Queue.lua
+ArenaTime.lua
+Talents.lua
+TalentCodes.lua
+Meter.lua
+ChatBox.lua
+GroupFilter.lua
+Regions.lua
+PartyOrder.lua
+HealFrames.lua
+Delves.lua
+WorldQuests.lua
+WorldRoute.lua
+KeyTimer.lua
+PlatesExtra.lua
+PlateAuras.lua
+TrinketGlow.lua
+CastBars.lua
+Gold.lua
+GoldItems.lua
+GoldMinimap.lua
+Guide.lua
+GuideUI.lua
+ListWindow.lua
+Travel.lua
+Reputation.lua
+Profiles.lua
+Graphics.lua
+Weekly.lua
+GoldBank.lua
 Minimap.lua
 Options.lua
+OptionsExtra.lua
+OptionsPvE.lua
+OptionsWindows.lua
 Install.lua

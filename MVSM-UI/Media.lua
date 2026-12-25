@@ -11,6 +11,8 @@ local ROOT = "Interface\\AddOns\\MVSM-UI\\"
 M.MINE = {
 	{ "MVSM Degradê", "degrade" }, { "MVSM Brilho", "brilho" }, { "MVSM Vidro", "vidro" }, { "MVSM Listras", "listras" },
 	{ "MVSM Escovado", "escovado" }, { "MVSM Suave", "suave" }, { "MVSM Relevo", "relevo" }, { "MVSM Pontos", "pontos" },
+	{ "MVSM Retícula", "reticula" },
+	{ "MVSM Gibi", "gibi" }, { "MVSM Gibi liso", "gibi-liso" }, { "MVSM Gibi brilho", "gibi-brilho" }, { "MVSM Gibi textura", "gibi-textura" },
 }
 
 local mine = {}
@@ -32,6 +34,8 @@ M.MY_FONTS = {
 	{ "MVSM Audiowide", "Audiowide.ttf" },
 	{ "MVSM Caesar", "Caesar.ttf" },
 	{ "MVSM Barriecito", "Barriecito.ttf" },
+	{ "MVSM Comic Neue", "ComicNeue-Bold.ttf" },
+	{ "MVSM Bangers", "Bangers-Regular.ttf" },
 }
 if LSM then
 	for _, entry in ipairs(M.MY_FONTS) do LSM:Register("font", entry[1], ROOT .. "Fonts\\" .. entry[2]) end

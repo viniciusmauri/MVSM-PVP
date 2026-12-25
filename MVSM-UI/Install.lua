@@ -9,8 +9,18 @@ M.list = {
 	{ "healer", "Healer fora de alcance", "Texto no meio da tela" },
 	{ "voice", "Avisos por voz", "Fala os buffs dos inimigos" },
 	{ "debuffs", "Debuffs grandes", "CC em ícone grande" },
+	{ "burst", "Alerta de burst", "Inimigo com ofensivo grande e o que usar" },
+	{ "kicks", "Kicks usados", "Recarga dos kicks na arena" },
+	{ "allytrinket", "Trinket dos aliados", "Recarga do trinket PvP do grupo" },
 	{ "dr", "DR da arena", "Diminishing returns nas placas" },
 	{ "plates", "Nameplates", "Texto, número e alvo" },
+	{ "queue", "Fila de PvP", "Espera e contagem para aceitar" },
+	{ "arenatime", "Tempo de arena", "Fim da partida e Shadow Sight" },
+	{ "talents", "Talentos", "Builds do jogo com os talentos de PvP" },
+	{ "healframes", "Frames de cura", "Grupo de até 5, na spec de healer" },
+	{ "party", "Ordem do grupo", "Nos frames do próprio jogo" },
+	{ "lfg", "Filtro de grupos", "Painel ao lado da busca de grupos" },
+	{ "regions", "Região dos grupos", "Brasil, América Latina, EUA ou Oceania" },
 	{ "tab", "Tab só em jogadores", "Em arena, BG e combate PvP" },
 	{ "pulse", "Aviso de cooldown pronto", "O ícone pisca quando a habilidade volta" },
 	{ "log", "Combat log na arena", "Liga ao entrar e desliga ao sair" },
@@ -18,16 +28,34 @@ M.list = {
 	{ "gameframes", "Retratos do jogo", "Jogador, alvo e foco" },
 	{ "style", "Identidade visual", "Vale para a interface toda" },
 	{ "modern", "Interface moderna", "Janelas e menu escuros e lisos" },
+	{ "move", "Mover janelas", "Arraste as janelas do jogo para onde quiser" },
 	{ "combattext", "Texto de combate", "Fonte e números de dano e cura" },
 	{ "infobar", "Barra de informações", "Topo ou rodapé da tela" },
 	{ "character", "Atributos do personagem", "Painel ao lado da janela" },
+	{ "upgrade", "Melhoria de itens", "Avisa quando a peça supera a equipada" },
 	{ "bags", "Bolsas e inventário", "Itens e ouro de todos os personagens" },
+	{ "era", "Expansão dos itens", "No tooltip e como filtro das bolsas e bancos" },
+	{ "conv", "Conveniências", "Vende o lixo, repara e saca rápido" },
+	{ "dialogue", "Conversa e missões", "Janelas de NPC pelo teclado, com letra maior" },
+	{ "worldquests", "Missões mundiais", "Lista ao lado do mapa, com filtros" },
+	{ "guide", "Guia", "Próximo passo de level, profissão e farm" },
+	{ "travel", "Viagem rápida", "Pedra de regresso, casa, teleportes e portais" },
+	{ "reputation", "Reputação e diárias", "Quanto falta em cada facção e o que há para fazer" },
+	{ "delves", "Painel de Delves", "Chaves, Great Vault e Bountiful do dia" },
+	{ "keytimer", "Cronômetro de M+", "Cortes de +2 e +3, chefes e tropas" },
+	{ "gold", "Farm de gold", "Sessão, pontos de coleta e rota" },
+	{ "weekly", "Semana dos personagens", "Rating, Conquest, Great Vault e chave de todos" },
+	{ "goldbank", "Ouro alvo", "Guarda ou saca do Banco da Brigada" },
+	{ "graphics", "Gráficos por local", "Perfil leve na arena, os seus ajustes fora" },
+	{ "meter", "Medidor de dano", "O do jogo, com o seu visual" },
+	{ "chatbox", "Janela de chat", "A do jogo, melhorada" },
 	{ "chat", "Mensagens", "Guarda os sussurros por conversa" },
 	{ "friends", "Grupos de amigos", "Mesmos grupos do FriendGroups" },
 	{ "way", "Waypoints", "/way, seta e locais salvos" },
 	{ "minimap", "Botão no minimapa", "Abre as opções do MVSM" },
 	{ "bag", "Ícones do minimapa juntos", "Recolhe os botões dos addons" },
 	{ "addonlist", "Lista de addons organizada", "Ligados em cima, sem categorias" },
+	{ "collections", "Coleções", "Montarias de PvP e brinquedos favoritos" },
 	{ "wardrobe", "Conjuntos de transmog", "Botão em Coleções e no transmog" },
 	{ "bugs", "Erros de addons", "Coletor e janela de erros" },
 	{ "auction", "Casa de leilões", "Listas, venda e preços no tooltip" },
@@ -70,9 +98,7 @@ local function Create()
 	window = CreateFrame("Frame", "MVSMPVPInstall", UIParent)
 	ns.Skin(window)
 	ns.Flat(CreateFrame("Button", nil, window, "UIPanelCloseButton"), "close"):SetPoint("TOPRIGHT", -4, -4)
-	window:SetPoint("CENTER")
 	window:SetFrameStrata("FULLSCREEN_DIALOG")
-	window:EnableMouse(true)
 	window:Hide()
 	table.insert(UISpecialFrames, "MVSMPVPInstall")
 	local title = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -82,7 +108,9 @@ local function Create()
 	title:SetText(T("MVSM UI: escolha os módulos"))
 
 	local entries = {}
-	for _, m in ipairs(M.list) do entries[#entries + 1] = { key = m[1], label = m[2], text = m[3] } end
+	for _, m in ipairs(M.list) do
+		if m[1] ~= "voice" or ns.modules.voice.HAS then entries[#entries + 1] = { key = m[1], label = m[2], text = m[3] } end
+	end
 	for _, m in ipairs(M.companions) do
 		if C_AddOns.DoesAddOnExist(m[1]) then
 			entries[#entries + 1] = { key = m[1], label = m[2], text = m[3], companion = true }
@@ -91,11 +119,11 @@ local function Create()
 
 	boxes = {}
 	local rows = math.ceil(#entries / 2)
-	window:SetSize(640, 106 + rows * 36)
+	window:SetSize(640, 106 + rows * 32)
 	for i, entry in ipairs(entries) do
 		local box = ns.Flat(CreateFrame("CheckButton", nil, window, "UICheckButtonTemplate"), "check")
 		box:SetSize(24, 24)
-		box:SetPoint("TOPLEFT", 16 + math.floor((i - 1) / rows) * 312, -48 - ((i - 1) % rows) * 36)
+		box:SetPoint("TOPLEFT", 16 + math.floor((i - 1) / rows) * 312, -48 - ((i - 1) % rows) * 32)
 		box.key, box.companion = entry.key, entry.companion
 		if entry.companion then
 			box:SetChecked(C_AddOns.GetAddOnEnableState(entry.key, UnitGUID("player")) > 0)
@@ -115,6 +143,7 @@ local function Create()
 	local function All(value)
 		for _, box in ipairs(boxes) do box:SetChecked(value) end
 	end
+	ns.modules.own.Add(window, { lock = { -32, -8 }, home = function() window:SetPoint("CENTER") end })
 	Button(window, T("Marcar tudo"), 130, 16, function() All(true) end)
 	Button(window, T("Desmarcar tudo"), 130, 152, function() All(false) end)
 	Button(window, T("Aplicar (recarregar)"), 180, 444, M.Apply)
@@ -133,11 +162,10 @@ function M.Main()
 end
 
 --- Botão "MVSM UI" no Menu do Jogo (Esc). É um botão próprio, fora da lista do jogo, para não
--- contaminar os botões protegidos (Sair, Modo de edição).
+-- contaminar os botões protegidos (Sair, Modo de edição). Sem layoutIndex, o cálculo de tamanho já o pula.
 function M.Init()
 	if not (GameMenuFrame and GameMenuFrame.Layout) then return end
 	local button = CreateFrame("Button", "MVSMPVPGameMenuButton", GameMenuFrame, "MainMenuFrameButtonTemplate")
-	button.ignoreInLayout = true
 	button:SetPoint("BOTTOM", 0, 30)
 	button:SetText("MVSM UI")
 	-- o botão do jogo é vermelho: tira a cor e pinta de azul para destacar

@@ -14,7 +14,7 @@ M.HIDE = {
 	{ "gfHidePvp", "Ícone PvP e prestígio" }, { "gfHideLevel", "Nível" }, { "gfHideName", "Nomes" },
 	{ "gfHideLeader", "Ícone de líder" }, { "gfHideGroup", "Número do grupo" }, { "gfHideRole", "Ícone de função" },
 	{ "gfHideGlow", "Brilho de combate e descanso" }, { "gfHideHits", "Dano no retrato" },
-	{ "gfHideReputation", "Fundo do nome (alvo)" },
+	{ "gfHideReputation", "Fundo do nome (alvo)" }, { "gfNoPortrait", "Layout sem retrato" },
 }
 
 --- Caminha pelos filhos de um frame; nil se o jogo não tiver algum deles.
@@ -39,7 +39,7 @@ function M.Frames()
 			portrait = Child(box, unit == "player" and "PlayerPortrait" or "Portrait"),
 			hide = {
 				gfHidePvp = { Child(context, "PvpIcon"), Child(context, "PVPIcon"), Child(context, "PrestigePortrait"),
-					Child(context, "PrestigeBadge") },
+					Child(context, "PrestigeBadge"), unit == "player" and PlayerPVPTimerText or nil },
 				gfHideLevel = { unit == "player" and PlayerLevelText or Child(content, "LevelText") },
 				gfHideName = { unit == "player" and PlayerName or Child(content, "Name") },
 				gfHideLeader = { Child(context, "LeaderIcon") },
@@ -49,6 +49,8 @@ function M.Frames()
 					Child(box, "FrameFlash") },
 				gfHideHits = { Child(content, "HitIndicator") },
 				gfHideReputation = { Child(content, "ReputationColor") },
+				gfNoPortrait = { Child(box, unit == "player" and "PlayerPortrait" or "Portrait"), Child(box, "FrameTexture"),
+					Child(box, "AlternatePowerFrameTexture") },
 			},
 		}
 	end
@@ -103,6 +105,64 @@ local function Power(set)
 	end
 end
 
+local backing = setmetatable({}, { __mode = "k" }) -- barra -> fundo do layout sem retrato
+
+--- Sem a moldura do jogo, as barras ganham um fundo escuro próprio. Nada é movido (frames protegidos).
+local function Backing(bar)
+	if not bar or not (ns.db.gfNoPortrait or backing[bar]) then return end
+	if not backing[bar] then
+		local shade = bar:CreateTexture(nil, "BACKGROUND", nil, -8)
+		shade:SetColorTexture(0, 0, 0, 0.7)
+		shade:SetPoint("TOPLEFT", -2, 2)
+		shade:SetPoint("BOTTOMRIGHT", 2, -2)
+		backing[bar] = shade
+	end
+	backing[bar]:SetShown(ns.db.gfNoPortrait)
+end
+
+local big = setmetatable({}, { __mode = "k" }) -- barra do jogo -> barra grande
+
+--- Vida grande: barra própria por cima da do jogo e da mana. Não mexe no tamanho das barras do jogo,
+--- que são protegidas e voltam ao normal a cada troca de alvo.
+local function BigHealth(set)
+	local game, unit = set.health, set.unit
+	if not game then return end
+	local on
+	if unit == "player" then on = ns.db.gfBigHealthPlayer else on = ns.db.gfBigHealth end
+	local bar = big[game]
+	if not bar then
+		if not on or InCombatLockdown() then return end
+		bar = CreateFrame("StatusBar", nil, set.frame)
+		bar:SetFrameLevel((game:GetFrameLevel() or 0) + 2)
+		bar:SetPoint("TOPLEFT", game, "TOPLEFT")
+		bar:SetPoint("TOPRIGHT", game, "TOPRIGHT")
+		bar:SetHeight(31)
+		local shade = bar:CreateTexture(nil, "BACKGROUND")
+		shade:SetAllPoints()
+		shade:SetColorTexture(0, 0, 0, 0.85)
+		bar.name = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		bar.name:SetPoint("LEFT", 4, 0)
+		bar.name:SetPoint("RIGHT", -40, 0)
+		bar.name:SetJustifyH("LEFT")
+		bar.name:SetWordWrap(false)
+		bar.value = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		bar.value:SetPoint("RIGHT", -4, 0)
+		big[game] = bar
+	end
+	bar:SetShown(on and true or false)
+	if not on or not UnitExists(unit) then return end
+	bar:SetStatusBarTexture(ns.modules.media.Path(ns.db.styleTexture) or "Interface\\TargetingFrame\\UI-StatusBar")
+	if ns.db.lifeColor == "game" then
+		bar:SetStatusBarColor(0.1, 0.8, 0.1)
+	else
+		M.Color({ unit = unit, health = bar })
+	end
+	bar:SetMinMaxValues(0, UnitHealthMax(unit))
+	bar:SetValue(UnitHealth(unit))
+	bar.name:SetText(UnitName(unit))
+	bar.value:SetFormattedText("%.0f%%", UnitHealthPercent(unit, nil, CurveConstants.ScaleTo100))
+end
+
 --- Cor da barra de vida: classe do jogador; NPC fica vermelho se atacável, verde se não.
 local function Color(set)
 	local bar = set.health
@@ -138,6 +198,8 @@ local function Color(set)
 	local color = C_ClassColor.GetClassColor(class)
 	if color then bar:SetStatusBarColor(color:GetRGB()) end
 end
+
+M.Color = Color
 
 --- Barras de vida e recurso: textura primeiro, cor depois.
 local function Paint(set)
@@ -225,6 +287,10 @@ function M.Refresh()
 	for _, set in ipairs(M.Frames()) do
 		Paint(set)
 		Portrait(set)
+		Backing(set.health)
+		Backing(set.mana)
+		BigHealth(set)
+		if set.portrait then ns.modules.borders.Portrait(set.portrait, not db.gfNoPortrait) end
 		for key, regions in pairs(set.hide) do
 			for _, region in pairs(regions) do
 				if db[key] then
@@ -264,15 +330,107 @@ function M.Scale()
 	end
 end
 
+local healers = setmetatable({}, { __mode = "k" }) -- dono -> ícones (um por inimigo da arena e um do grupo)
+
+local ROLE_SHEET = "Interface\\LFGFrame\\UI-LFG-ICON-PORTRAITROLES"
+local HEALER_ONLY = { HEALER = ROLE_SHEET, TANK = "", DAMAGER = "" }
+
+--- Desenha a marca do inimigo i da arena; devolve se ela deve ficar na tela. Com a spec secreta o jogo
+--- escolhe a arte (vazia para quem não é healer) e o addon não fica sabendo qual foi.
+local function ArenaMark(icon, i)
+	local spec = GetArenaOpponentSpec(i)
+	if issecretvalue(spec) then
+		icon:SetTexture(UnitFrameUtil.GetArenaOpponentSpecDisplayInfo(i, HEALER_ONLY).roleIconTexture)
+		icon:SetTexCoord(0.3125, 0.609375, 0.015625, 0.3125)
+		return true
+	end
+	if not spec or spec == 0 or select(5, GetSpecializationInfoByID(spec)) ~= "HEALER" then return false end
+	icon:SetAtlas("UI-LFG-RoleIcon-Healer")
+	icon:SetTexCoord(0, 1, 0, 1)
+	return true
+end
+
+--- Marca de healer numa unidade qualquer. Saber se a unidade é um inimigo da arena pode vir secreto:
+--- o resultado vai direto para a transparência, um ícone por inimigo healer, sem comparar nada.
+function M.Healer(parent, anchor, unit, size, point, relative, x, y, on)
+	local icons = healers[parent]
+	if not icons then
+		if not on then return end
+		icons = {}
+		for i = 1, 4 do
+			local icon = parent:CreateTexture(nil, "OVERLAY", nil, 7)
+			icon:SetAtlas("UI-LFG-RoleIcon-Healer")
+			icon:SetPoint(point, anchor, relative, x, y)
+			icons[i] = icon
+		end
+		healers[parent] = icons
+	end
+	local exists = on and UnitExists(unit)
+	for i = 1, 3 do
+		local healer = exists and ArenaMark(icons[i], i)
+		icons[i]:SetSize(size, size)
+		icons[i]:SetShown(healer and true or false)
+		if healer then
+			-- o jogo pode recusar a comparação com tokens da arena: sem resposta, sem marca
+			local ok, same = pcall(UnitIsUnit, unit, "arena" .. i)
+			if ok then icons[i]:SetAlphaFromBoolean(same, 1, 0) else icons[i]:Hide() end
+		end
+	end
+	local role = exists and UnitGroupRolesAssigned(unit)
+	icons[4]:SetSize(size, size)
+	icons[4]:SetShown(not issecretvalue(role) and role == "HEALER")
+end
+
+-- raça -> magia racial (só o ícone)
+local RACIALS = { Human = 59752, Orc = 33697, Dwarf = 20594, NightElf = 58984, Scourge = 7744, Tauren = 20549,
+	Gnome = 20589, Troll = 26297, Goblin = 69070, BloodElf = 28730, Draenei = 59542, Worgen = 68992, Pandaren = 107079,
+	Nightborne = 260364, HighmountainTauren = 255654, VoidElf = 256948, LightforgedDraenei = 255647,
+	ZandalariTroll = 291944, KulTiran = 287712, DarkIronDwarf = 265221, Vulpera = 312411, MagharOrc = 274738,
+	Mechagnome = 312924, Dracthyr = 357214, EarthenDwarf = 436344 }
+local racials = setmetatable({}, { __mode = "k" }) -- retrato -> ícone
+
+local function Racial(set)
+	local portrait = set.portrait
+	if not portrait or not (ns.db.gfRacial or racials[portrait]) then return end
+	if not racials[portrait] then
+		local icon = set.frame:CreateTexture(nil, "OVERLAY", nil, 6)
+		icon:SetSize(22, 22)
+		icon:SetPoint("BOTTOMRIGHT", portrait, "BOTTOMRIGHT", 4, -4)
+		racials[portrait] = icon
+	end
+	local spell
+	if ns.db.gfRacial and UnitExists(set.unit) then
+		local player = UnitIsPlayer(set.unit)
+		if not issecretvalue(player) and player then
+			local _, race = UnitRace(set.unit)
+			if not issecretvalue(race) then spell = race and RACIALS[race] end
+		end
+	end
+	if spell then racials[portrait]:SetTexture(C_Spell.GetSpellTexture(spell)) end
+	racials[portrait]:SetShown(spell and true or false)
+end
+
 --- Segundos restantes ao lado da barra de cast.
 local function CastTimer(bar, unit)
 	local text = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 	text:SetPoint("LEFT", bar, "RIGHT", 4, 0)
-	local elapsed = 0
+	local elapsed, icon = 0, nil
 	bar:HookScript("OnUpdate", function(_, delta)
 		elapsed = elapsed + delta
 		if elapsed < 0.05 then return end
 		elapsed = 0
+		-- a sua barra vem sem o ícone da magia; alvo e foco já têm o do jogo
+		if unit == "player" and (ns.db.gfCastIcon or icon) then
+			if not icon then
+				icon = bar:CreateTexture(nil, "OVERLAY")
+				icon:SetSize(22, 22)
+				icon:SetPoint("RIGHT", bar, "LEFT", -5, 0)
+			end
+			local texture = select(3, UnitCastingInfo(unit))
+			if texture == nil then texture = select(3, UnitChannelInfo(unit)) end
+			icon:SetShown(ns.db.gfCastIcon and texture ~= nil)
+			if texture ~= nil then icon:SetTexture(texture) end
+		end
 		local duration = ns.db.gfCastTimer and (UnitCastingDuration(unit) or UnitChannelDuration(unit))
 		if duration then
 			text:SetFormattedText("%.1f", duration:GetRemainingDuration())
@@ -280,6 +438,73 @@ local function CastTimer(bar, unit)
 			text:SetText("")
 		end
 	end)
+end
+
+local absorbs = setmetatable({}, { __mode = "k" }) -- barra -> texto
+local swords = setmetatable({}, { __mode = "k" }) -- retrato -> ícone
+
+--- Escudo de absorção escrito na vida e espadas em alvo ou foco em combate.
+function M.Status()
+	if not M.running then return end
+	for _, set in ipairs(M.Frames()) do
+		local bar = set.health
+		if bar and (ns.db.gfAbsorb or absorbs[bar]) then
+			if not absorbs[bar] then
+				absorbs[bar] = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+				absorbs[bar]:SetPoint("BOTTOM", bar, "TOP", 0, 1)
+				absorbs[bar]:SetTextColor(0.6, 0.85, 1)
+			end
+			if ns.db.gfAbsorb then
+				absorbs[bar]:SetText(C_StringUtil.TruncateWhenZero(UnitGetTotalAbsorbs(set.unit)))
+			else
+				absorbs[bar]:SetText("")
+			end
+		end
+		local portrait = set.portrait
+		if portrait and set.unit ~= "player" then
+			M.Healer(set.frame, portrait, set.unit, 22, "TOPRIGHT", "TOPRIGHT", 6, 6, ns.db.gfHealer)
+			Racial(set)
+		end
+		if portrait and set.unit ~= "player" and (ns.db.gfCombatIcon or swords[portrait]) then
+			if not swords[portrait] then
+				local icon = set.frame:CreateTexture(nil, "OVERLAY", nil, 7)
+				icon:SetTexture("Interface\\CharacterFrame\\UI-StateIcon")
+				icon:SetTexCoord(0.5, 1, 0, 0.49)
+				icon:SetSize(28, 28)
+				icon:SetPoint("LEFT", portrait, "RIGHT", -6, 0)
+				swords[portrait] = icon
+			end
+			swords[portrait]:SetShown(ns.db.gfCombatIcon and UnitAffectingCombat(set.unit) and true or false)
+		end
+	end
+end
+
+--- Esconde o rastreador de objetivos na arena (só some da tela; fora dela volta).
+local trackerHidden
+function M.Tracker()
+	if not ObjectiveTrackerFrame then return end
+	local _, instanceType = IsInInstance()
+	local hide = M.running and ns.db.gfTrackerArena and instanceType == "arena"
+	if hide or trackerHidden then
+		ObjectiveTrackerFrame:SetAlpha(hide and 0 or 1)
+		trackerHidden = hide or nil
+	end
+end
+
+--- /gg desiste da arena, se o jogo deixar.
+local function Surrender()
+	if IsActiveBattlefieldArena() and C_PvP.CanSurrenderArena() then
+		SurrenderArena()
+	else
+		ns.Print(ns.T("Não dá para desistir agora."))
+	end
+end
+
+--- Só as barras grandes: a vida muda o tempo todo.
+function M.Health(unit)
+	for _, set in ipairs(M.Frames()) do
+		if set.unit == unit then BigHealth(set) end
+	end
 end
 
 --- Liga os ajustes e reaplica quando o jogo redesenha os frames.
@@ -293,13 +518,37 @@ function M.Init()
 	if PetCastingBarFrame then M.Cast(PetCastingBarFrame) end
 	local events = CreateFrame("Frame")
 	for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_TARGET_CHANGED", "PLAYER_FOCUS_CHANGED",
-		"UNIT_PORTRAIT_UPDATE", "PLAYER_REGEN_ENABLED", "UNIT_DISPLAYPOWER", "UNIT_PET", "GROUP_ROSTER_UPDATE", "PLAYER_UPDATE_RESTING" }) do
+		"UNIT_PORTRAIT_UPDATE", "PLAYER_REGEN_ENABLED", "UNIT_DISPLAYPOWER", "UNIT_PET", "GROUP_ROSTER_UPDATE", "PLAYER_UPDATE_RESTING",
+		"ARENA_PREP_OPPONENT_SPECIALIZATIONS", "ARENA_OPPONENT_UPDATE" }) do
 		events:RegisterEvent(event)
 	end
 	events:SetScript("OnEvent", function()
 		M.Refresh()
 		M.Scale()
+		M.Status()
+		M.Tracker()
 	end)
+	local status = CreateFrame("Frame")
+	-- um quadro por unidade: RegisterUnitEvent não aceita a lista toda
+	for _, unit in ipairs({ "player", "target", "focus" }) do
+		local health = CreateFrame("Frame")
+		health:RegisterUnitEvent("UNIT_HEALTH", unit)
+		health:RegisterUnitEvent("UNIT_MAXHEALTH", unit)
+		health:SetScript("OnEvent", function()
+			if ns.db.gfBigHealth or ns.db.gfBigHealthPlayer then M.Health(unit) end
+		end)
+	end
+	status:RegisterEvent("UNIT_ABSORB_AMOUNT_CHANGED")
+	status:RegisterEvent("UNIT_FLAGS")
+	status:SetScript("OnEvent", function(_, _, unit)
+		if unit == "player" or unit == "target" or unit == "focus" then M.Status() end
+	end)
+	-- dica do mundo (dono é a tela, não um botão) some em combate
+	GameTooltip:HookScript("OnShow", function(tooltip)
+		if ns.db.gfTooltipCombat and InCombatLockdown() and tooltip:GetOwner() == UIParent then tooltip:Hide() end
+	end)
+	SLASH_MVSMGG1 = "/gg"
+	SlashCmdList.MVSMGG = Surrender
 	-- o jogo repinta a barra e o retrato por conta própria
 	for _, name in ipairs({ "UnitFrameHealthBar_Update", "UnitFramePortrait_Update", "UnitFrameManaBar_UpdateType" }) do
 		if _G[name] then
@@ -314,4 +563,6 @@ function M.Init()
 	if DefaultCompactUnitFrameSetup then hooksecurefunc("DefaultCompactUnitFrameSetup", Compact) end
 	M.Refresh()
 	M.Scale()
+	M.Status()
+	M.Tracker()
 end

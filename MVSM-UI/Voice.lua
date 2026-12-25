@@ -67,6 +67,10 @@ local DEFENSIVE = {
 
 local M = {}
 ns.modules.voice = M
+M.OFFENSIVE = OFFENSIVE -- o alerta de burst usa a mesma lista
+
+-- o pacote público sai sem os áudios e sem este campo no .toc: aí o módulo some
+M.HAS = C_AddOns.GetAddOnMetadata("MVSM-UI", "X-Voices") ~= nil
 
 --- Caminho do áudio de um nome.
 local function File(name)
@@ -105,7 +109,7 @@ end
 
 --- Registra no login e a cada entrada ou preparação de arena.
 function M.Init()
-	if not ns.Enabled("voice") then return end
+	if not (M.HAS and ns.Enabled("voice")) then return end
 	if not (C_UnitAuras and C_UnitAuras.AddAuraSound) then
 		ns.Print(ns.T("este cliente não tem AddAuraSound, avisos de voz desligados."))
 		return
@@ -123,5 +127,6 @@ end
 
 --- Toca um aviso de exemplo para conferir o volume.
 function M.Sample(name)
+	if not M.HAS then return end
 	PlaySoundFile(File(name or "Ice Block"), "Master")
 end

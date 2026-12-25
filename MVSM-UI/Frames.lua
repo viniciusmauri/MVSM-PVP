@@ -16,8 +16,8 @@ M.TEXTURES = {
 }
 -- posições de texto na barra de vida (chave da opção, ponto de ancoragem, x, y)
 M.SLOTS = {
-	{ "textTopLeft", "TOPLEFT", 6, -5 },
-	{ "textBottomLeft", "BOTTOMLEFT", 6, 5 },
+	{ "textTopLeft", "TOPLEFT", 6, -3 },
+	{ "textBottomLeft", "BOTTOMLEFT", 6, 3 },
 	{ "textRight", "RIGHT", -6, 0 },
 	{ "textCenter", "CENTER", 0, 0 },
 }
@@ -101,21 +101,7 @@ end
 
 --- Mostra ou esconde a barra de cast.
 local function UpdateCast(b)
-	local name = UnitCastingInfo(b.unit)
-	local duration = UnitCastingDuration(b.unit)
-	local direction = Enum.StatusBarTimerDirection.ElapsedTime
-	if not duration then
-		name = UnitChannelInfo(b.unit)
-		duration = UnitChannelDuration(b.unit)
-		direction = Enum.StatusBarTimerDirection.RemainingTime
-	end
-	if not duration or not ns.db.showCast then
-		b.cast:Hide()
-		return
-	end
-	b.cast:SetTimerDuration(duration, Enum.StatusBarInterpolation.Immediate, direction)
-	b.cast.text:SetText(name)
-	b.cast:Show()
+	ns.modules.castbars.Show(b.cast, b.unit, ns.db.showCast)
 end
 
 --- Roda o cooldown do trinket do inimigo.
@@ -150,7 +136,7 @@ local function CreateButton(i)
 	b:SetAttribute("unit", b.unit)
 	b:SetAttribute("type1", "target")
 	b:SetAttribute("type2", "focus")
-	b:RegisterForClicks("AnyDown", "AnyUp")
+	b:RegisterForClicks("AnyDown") -- só um dos dois: este botão age em cada clique que recebe
 
 	b.icon = b:CreateTexture(nil, "ARTWORK")
 	b.icon:SetSize(46, 46)

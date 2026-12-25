@@ -113,14 +113,7 @@ end
 local function Build()
 	window = CreateFrame("Frame", "MVSMPVPBugs", UIParent)
 	window:SetSize(640, 460)
-	window:SetPoint("CENTER")
 	window:SetFrameStrata("DIALOG")
-	window:SetClampedToScreen(true)
-	window:SetMovable(true)
-	window:EnableMouse(true)
-	window:RegisterForDrag("LeftButton")
-	window:SetScript("OnDragStart", window.StartMoving)
-	window:SetScript("OnDragStop", window.StopMovingOrSizing)
 	ns.Skin(window)
 	ns.Flat(CreateFrame("Button", nil, window, "UIPanelCloseButton"), "close"):SetPoint("TOPRIGHT", -2, -2)
 	local title = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -163,6 +156,7 @@ local function Build()
 	end):SetPoint("BOTTOMRIGHT", -14, 8)
 	table.insert(UISpecialFrames, "MVSMPVPBugs")
 	window:Hide()
+	ns.modules.own.Add(window, { lock = { -32, -7 }, home = function() window:SetPoint("CENTER") end })
 end
 
 --- Abre a janela no erro mais novo.

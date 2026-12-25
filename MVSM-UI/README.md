@@ -1,10 +1,21 @@
+<p align="center"><img src="Logo.png" width="256" alt="MVSM UI"></p>
+
 # MVSM UI
 
 Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Interface 120107): arena (avisos por voz, frames, DR, healer fora de alcance e rating), interface com visual plano, bolsas, amigos, mensagens e casa de leilões.
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Mauri. Versão: 1.2.0.
+Autor: Mauri. Versão: 1.4.0.
+
+## Novidades da 1.4.0
+
+- Leilões completos: histórico, venda e compra em lote, categorias e pedidos de fabricação.
+- Guias de level, profissão e farm (`/mvsm guide`), painel semanal, perfis gráficos por local e ouro alvo.
+- Alerta de burst com os seus defensivos prontos, kicks e trinkets, barras de cast do grupo e do pet.
+- Visual: temas Quadrinhos e Pixel, textura de fundo das janelas, contorno por linha e 8 molduras para janelas e retratos.
+- Viagem rápida, reputação e diárias, rota de missões mundiais e nomes curtos de canal no chat.
+- Janelas do addon arrastáveis, com cadeado.
 
 ## Pacotes companheiros
 
@@ -13,32 +24,69 @@ Autor: Mauri. Versão: 1.2.0.
 - Não ligue junto com os originais. Eles não recebem atualização pelo CurseForge.
 - A lista de addons do jogo aparece ordenada.
 - Menu de instalação: no primeiro `/mvsm` você escolhe os módulos; depois, o botão "Escolher módulos" ou `/mvsm install`.
-- Conjuntos de transmog: botão "Conjuntos MVSM" em Coleções e no transmogrificador, ou Abrir conjuntos na aba Conjuntos. Filtros (PvP, PvE, coletados, favoritos), busca, ordem, lista de coleta com aviso (Shift+clique), favorito (botão direito) e modelo 3D com as peças. Só os conjuntos do próprio jogo.
+- Coleções: montarias e brinquedos com visual limpo, lista das montarias de PvP que você já tem (Vicious, Gladiator, honra e outras) e brinquedos favoritos primeiro.
+- Conjuntos de transmog: botão "Conjuntos MVSM" em Coleções e no transmogrificador, ou Abrir conjuntos na aba Conjuntos. Filtros (PvP, PvE, coletados, favoritos), busca, ordem, lista de coleta com aviso (Shift+clique), favorito (botão direito) e modelo 3D com as peças e a origem de cada uma (chefe, instância e dificuldade, vendedor, missão...). Nas Coleções abre no lugar da aba Aparências, com botão para voltar à do jogo. Só os conjuntos do próprio jogo.
 
 ## O que o addon faz
 
-- Avisos por voz: quando um inimigo da arena ganha um buff importante (ofensivo ou defensivo), toca o som correspondente, falado em português ou em inglês (escolha na aba Voz). Só anuncia auras aplicadas; não anuncia casts, kicks nem trinket. Os sons ficam na pasta Sounds\ e são gerados pelo script gerar-sons.ps1 (gerar-sons-pt.py para o português).
+- Avisos por voz: quando um inimigo da arena ganha um buff importante (ofensivo ou defensivo), toca o som correspondente, falado em português ou em inglês (escolha na aba Voz). Só anuncia auras aplicadas; não anuncia casts, kicks nem trinket. Os áudios não vêm incluídos: gere como mostra Como instalar. Sem eles, os avisos ficam mudos.
+- Alerta de burst: quando um inimigo da arena está com um buff ofensivo grande, mostra o ícone do buff com o tempo, o número dele e os seus defensivos prontos, na ordem que você escolhe por spec (aba Burst). Defensivos que vão num aliado aparecem marcados. Só informa: não usa magia nenhuma.
+- Kicks usados e trinket dos aliados: na arena, mostra a recarga dos kicks que cortaram uma conjuração (do inimigo e do grupo) e a do trinket PvP dos dois aliados. O seu kick aparece sempre que você usa. Quando o jogo esconde quem interrompeu e há mais de uma possibilidade, o ícone vira "?" e conta a maior recarga; kick que não corta nada não é visto. Só testado em simulação.
+- Extras de retratos e nameplates (opções novas): layout sem retrato, marca de healer no alvo, no foco e nas nameplates inimigas, ícone da racial no alvo e no foco, ícone na sua barra de cast e nomes das nameplates sem o reino. A racial é só o ícone, sem a recarga. Só testado em simulação; com o BetterBlizzFrames e o BetterBlizzPlates ligados, estes módulos ficam desligados.
+- Barras de cast do grupo (party1 e party2) e do pet, e vida grande no alvo, no foco ou no jogador: desligadas por padrão, em Retratos > Extras. A barra grande é desenhada por cima da vida e da mana do jogo, com nome e porcentagem; a posição das barras de cast muda no modo de edição do addon. Só testado em simulação.
+- Melhoria de itens: compara cada peça com a que você usa, para a spec em uso, em PvP ou PvE. Avisa quando você coleta uma melhor (fora de combate), com botão de equipar, e marca nas bolsas, no banco, no tooltip e nas recompensas de missão. Mostra a ordem dos atributos na tela de personagem e a gema sugerida. A ordem inicial de PvP vem de guias, com a data na tela; você muda os pesos ou cola os seus.
 - Healer fora de alcance: escreve HEALER FORA DE ALCANCE no centro da tela quando o healer do grupo de arena está fora de alcance. Só funciona na arena e só se você não for o healer. Fica desligado sozinho se houver outro addon ativo com a mesma função.
+- Frames de cura: para grupos de até 5, só em spec de healer, a menos que você escolha outra coisa. Vida, cura a caminho, escudo, seus HoTs, o que você dissipa e alcance. Para curar com o clique, use o Click Casting do próprio jogo. Desliga sozinho com outro addon de mesma função ativo.
+- Barras de ação: quando cada barra aparece, textos e atalhos definidos com o mouse sobre o botão. Posição, tamanho e linhas continuam no Modo de Edição do jogo.
 - Painel de rating e MMR: rating, MMR e histórico das suas partidas (2v2, 3v3, Solo Shuffle, Blitz, RBG) por personagem, além do último rating visto de quem apareceu no placar das suas partidas (aliados e inimigos) ou de quem você inspecionou. Abre com /mvsm sem argumentos.
 - Frames de arena: vida, spec, cast e trinket dos três inimigos. Clique esquerdo seleciona, direito põe em foco. Teste com /mvsm test e trave com /mvsm lock. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Tab restrito: na arena, em campos de batalha e em combate PvP aberto no mundo, Tab e Shift-Tab miram apenas jogadores; fora disso, miram qualquer inimigo. Não grava nada nos seus atalhos de tecla. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Combat log de arena: se a opção log estiver ligada, liga o combat log ao entrar na arena e, ao sair, desliga o que o próprio addon ligou. A opção advancedCombatLogging do jogo continua ativada depois.
 - Ícone no minimapa: clique abre a janela, botão direito abre a bolsa que junta os botões de minimapa dos outros addons (fica desligada sozinha com outro addon de mesma função). O ícone pode ser arrastado.
-- Nameplates: ajustes do jogo (placas, cor de classe, pets, totens, escalas) e, por cima das placas, textura, cor, vida, número de arena e marca de alvo e foco. Não tem auras, filtros, ícones nem cast, e desliga sozinho com outro addon de nameplates ativo.
-- Waypoints: /way x y nome, /way clear, até 8 locais salvos, seta com distância e coordenadas. Fica desligado sozinho com outro addon de mesma função ativo.
+- Nameplates: ajustes do jogo (placas, cor de classe, pets, totens, escalas) e, por cima das placas, textura, cor, vida, número de arena e marca de alvo e foco. Dá para destacar ou esconder debuffs dos inimigos pelo ID da magia; o jogo não permite isso para os buffs deles. Desliga sozinho com outro addon de nameplates conhecido ativo.
+- Waypoints: /way x y nome, /way clear, até 8 locais salvos, seta com distância e coordenadas. A seta também segue a missão marcada, como a do Guia; com o pacote Waypoint ligado, vale a seta dele. Fica desligado sozinho com outro addon de mesma função ativo.
 - Aviso de cooldown pronto: o ícone da habilidade pisca no meio da tela quando volta do cooldown, inclusive as do pet. Tamanho, duração, opacidade, posição, nome e lista de ignoradas. Trinkets e itens não são acompanhados.
+- Conveniências: vende o lixo e repara ao falar com o vendedor, saque rápido e, se você ligar, reparo pela guilda, quests, recusa de duelos e soltar o espírito em BG. Shift pula a automação da vez.
+- Fila de PvP: tempo de espera na tela, contagem para aceitar e som ao abrir e perto do fim.
+- Tempo de arena: quanto falta para a partida acabar e quando o Shadow Sight aparece (cerca de 90 segundos).
+- Talentos: aplica os builds salvos no jogo com os talentos de PvP guardados junto e lembra o build escolhido para arena, BG, dungeon ou mundo. Em Exemplos, por spec e conteúdo (Solo Shuffle, 2v2, 3v3, Rated Battleground e PvE): link para consultar e códigos que você colar, com data e patch, viram builds novos no jogo com um clique.
+- Ordem do grupo: você em cima, no meio ou embaixo nos frames de grupo do jogo em estilo de raide, com teclas para mirar cada posição. A ordem só muda fora de combate.
+- Filtro de grupos: painel ao lado da busca de grupos, por rating do líder, pontos de M+, idade, vaga para a sua função, healer, tank e classe.
+- Região dos grupos: Brasil, América Latina, EUA Central, EUA Oeste ou Oceania na busca de grupos e em quem se inscreve no seu, com filtro por região (reinos das Américas).
+- Medidor de dano: o do próprio jogo, com barras lisas, cabeçalho limpo e a textura, a fonte e a cor do addon.
+- Janela de chat: links clicáveis, copiar a conversa, esconder botões, histórico de 1000 linhas, nomes curtos de canal ([2] no lugar de [2. Comércio]; vem desligado), horário e tamanho da letra.
+- Nameplates, extras: ícone nos totens importantes, ícone de classe, seta nos aliados, cast colorido, cor do foco, lacaios apagados e os ajustes de auras, cast, estilo e tamanho do jogo. Totem e lacaio dependem do que o jogo revela em cada lugar.
+- Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), lista dos itens saqueados com quantidade e valor, pontos de plantas e minérios no mapa e no minimapa e rota da zona. Preços de um addon de leilões, se houver um ligado; sem eles, do último preço guardado pelo módulo de leilões ou do vendedor.
+- Guia (/mvsm guide), em três abas. Level: ordena as missões que você tem e as que a zona oferece, aponta o marcador do jogo para a próxima e, quando ela termina, segue para a seguinte; mostra a história da zona e o tempo até o próximo nível. Profissão: as receitas que ainda sobem, da mais barata para a mais cara (preços do módulo de leilões; a chance das amarelas e verdes é estimada), as de primeira vez e onde aprender as que faltam. Farm: materiais que faltam das receitas marcadas e a zona em que você já coletou cada um. Tudo vem dos dados do jogo, sem roteiro pronto nem lista de drops. Só testado em simulação. Desliga sozinho com o Zygor ativo.
+- Viagem rápida (/mvsm viagem): pedra de regresso, casa, brinquedos, feitiços de classe e raça, teleportes e portais de mago e os de masmorra, em uma janela, com a recarga. Mostra só o que o personagem já tem, com as masmorras da temporada no topo. Funciona fora de combate. Só testado em simulação. Desliga sozinho com o TeleportMenu ativo.
+- Reputação e diárias (/mvsm rep): quanto falta em cada facção da expansão atual (ou de todas), com o baú pronto em primeiro, e as missões diárias e semanais em aberto, com a reputação que dão. Só testado em simulação.
+- Missões mundiais: lista ao lado do mapa em janela (/mvsm wq) com recompensa, zona e tempo que falta, do continente ou da zona aberta, com filtro por recompensa e ordem. Clique segue no rastreador do jogo. Rota: Ctrl + clique escolhe as missões (ou use a lista inteira), a ordem segue o caminho mais curto em linha reta e o marcador passa para a próxima quando você termina uma. Só testado em simulação.
+- Conversa e missões: nas janelas de NPC do jogo, respostas numeradas (1 a 9, 0), uma tecla para aceitar e entregar (Espaço, Enter ou a de interagir), letra maior, fundo liso e recompensas com a melhor venda e os níveis que sobem. Ctrl + C copia o texto.
+- Delves: painel (/mvsm delves) com chaves e fragmentos, linha do Great Vault e as Bountiful que faltam hoje, com clique para marcar a entrada; aviso de chaves na janela de dificuldade. Desliga sozinho com outro addon de mesma função ativo.
+- Mítica+: cronômetro com cortes de +2 e +3, tempo de cada chefe comparado à sua melhor corrida, mortes e tropas inimigas, no lugar do bloco do jogo; põe a pedra no pedestal. Desliga sozinho com outro addon de mesma função ativo.
+- Mover janelas: arraste as janelas do jogo, mude o tamanho com Ctrl + roda e volte ao original com Ctrl + clique direito. O lugar fica guardado. Não mexe nas que o Modo de Edição já controla.
+- Janelas do próprio addon: todas se arrastam para qualquer lugar, e o lugar fica guardado. O cadeado no topo trava e destrava cada uma; Ctrl + clique direito nele devolve ao lugar inicial. Vale mesmo com o Mover janelas desligado. Só testado em simulação.
+- Perfis de um clique para DPS, healer (PvP) e tanque (PvE): acertam o jogo e o addon e guardam o que você tinha para voltar.
+- Gráficos por local: perfis Leve, Equilibrado e Bonito com um clique, ou troca automática ao entrar em arena, BG, dungeon, raide, Delve ou no mundo, com volta aos seus ajustes. Muda sombras, água, SSAO, profundidade, efeitos, distância e vegetação, nas opções normais e nas de raide e BG do jogo. Não mexe em efeitos no chão, magias, partículas, contorno, texturas nem resolução. Vem sem nenhum lugar escolhido. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
+- Semana dos personagens: painel (/mvsm semana) com uma linha por personagem: nível de item, rating e rounds da semana no Solo Shuffle, Honor, Conquest, Great Vault e chave de M+; as outras modalidades aparecem ao passar o mouse. Cada personagem precisa logar uma vez. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
+- Ouro alvo: ao abrir o banco, guarda no Banco da Brigada o que passa do valor escolhido e saca o que falta, por personagem ou para todos. Age uma vez por abertura; Shift pula; sem valor, não faz nada. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Mensagens: guarda até 30 conversas de sussurro (personagem e Battle.net) e responde pela janela. Textos que o jogo esconde dentro de instâncias não são guardados. Desliga sozinho com outro addon de mesma função ativo.
 - Amigos: lista por grupos, usando a anotação "texto#Grupo", com sussurrar, convidar e editar grupos. Desliga sozinho com outro addon de mesma função ativo.
 - Debuffs grandes: CC em ícone grande em você, no grupo e nos frames de arena, e o defensivo grande do inimigo. Desliga sozinho com outro addon de mesma função ativo.
 - Bolsas: busca itens e ouro de todos os personagens, contagem no tooltip e atalho para as bolsas combinadas do jogo. Tem janela única de bolsas (abre sempre que a bolsa abriria, ou com /mvsm bags), com busca, organizar, ouro, espaços livres e consulta do banco, da Brigada e das bolsas dos outros personagens. O banco de guilda não entra. Desliga sozinho com outro addon de mesma função ativo.
-- Casa de leilões: painel ao lado da casa de leilões com abas Comprar, Vender e Meus, lista de compras salva, preço sugerido 1 prata abaixo do menor, cancelamento em dois cliques e último menor preço visto no tooltip. A compra usa a tela do jogo. Liga e desliga com /mvsm auction.
+- Expansão dos itens: linha no tooltip, sigla opcional no ícone e filtro nas bolsas e nos bancos.
+- Casa de leilões: painel ao lado da casa de leilões. Busca completa por páginas, com o menor preço de cada item guardado e mostrado no tooltip; histórico com o menor preço de até 14 dias por item e o que você postou; várias listas de compras com preço máximo, nível, raridade e categoria, e busca da lista inteira; venda com preço sugerido 1 prata abaixo do menor, depósito e aviso de preço baixo demais; venda em lote, com os preços conferidos de uma vez e um clique por postagem, como o jogo exige; conferência dos seus leilões e cancelamento dos superados, um por clique; custo e lucro nas receitas e nos pedidos de fabricação, os que você atende e os que você faz. A compra usa a tela do jogo. Liga e desliga com /mvsm auction.
 - DR da arena: mostra os diminishing returns dos inimigos sobre as placas deles e, se você ligar, em barras de alvo e foco, com ½ ou imune, contagem e o trinket na placa. Meus DRs mostra o controle aplicado em você. Aba DR da arena, com botão de teste. Os dados dos inimigos vêm dos frames de arena do próprio jogo, que precisam ficar ligados.
 - Modo de edição (/mvsm unlock): arraste os elementos do addon pela tela, com grade. Retratos, barras de ação, grupo, minimapa e outros elementos do jogo também se movem: a posição é gravada em um layout MVSM UI do Modo de Edição, copiado do atual (botão Layout original do jogo volta ao anterior). Tamanho desses elementos continua em Esc > Modo de Edição.
 - Lista de amigos do jogo separada pelos grupos (abre e fecha cada um), com o personagem atual na cor da classe, nível, ícones de classe e facção, servidor, status, zona, raça e anotação. Clique num amigo para sussurrar, convidar ou editar os grupos. O botão Filtrar mostra só quem está online e ordena por nome, status ou jogo.
 - Atributos do personagem: painel ao lado da janela, escolha do que aparece, casas decimais, índice, e nível, durabilidade, barra e custo de reparo em cada peça. Desliga sozinho com outro addon de mesma função ativo. A tecla C abre a tela do próprio jogo, sem os ornamentos e com os títulos na cor de destaque; o botão » na barra de título abre o painel lateral. Itens de incomum para cima ganham um brilho na cor da raridade, também na janela de bolsas (opção na tela Interface moderna).
-- Retratos do jogo: cor de classe na vida, textura, moldura escura, ícone de classe, escala, esconder enfeites e tempo nas barras de cast. Desliga sozinho com outro addon de mesma função ativo.
+- Retratos do jogo: cor de classe na vida, textura, moldura escura, ícone de classe, escala, esconder enfeites e tempo nas barras de cast. Extras opcionais: valor do escudo, ícone de combate no alvo e no foco, sem objetivos na arena e sem tooltip do mundo em combate. Desliga sozinho com outro addon de mesma função ativo.
 - Barra de informações no topo ou no rodapé: ouro, Honor, Conquest, moedas marcadas na mochila, bolsas, durabilidade, local, FPS e latência, experiência e relógio. Desliga sozinho com outro addon de mesma função ativo.
 - Erros de addons: guarda o erro com a pilha, avisa no chat e com som, ícone no minimapa e janela com busca, por sessão (/mvsm bugs). Desliga sozinho com outro addon de mesma função ativo. Não envia erros a outro jogador.
+- Temas, em Interface > Visual: o do MVSM; Quadrinhos (contorno de tinta, retícula, letras de gibi, quatro texturas de barra de gibi e um POW! opcional a cada abate com honra); e Pixel, no estilo do ElvUI (contorno preto de 1 pixel, cinza neutro e letra estreita). Código e texturas próprios. A troca vale depois de Aplicar (recarregar), e voltar ao MVSM devolve a sua fonte e textura. Testado só em simulação.
+- Textura de fundo das janelas, no botão Interface moderna: 20 texturas próprias em miniatura para escolher, na cor de destaque e em três intensidades. Vale na hora em todas as janelas que o MVSM UI veste, as do jogo (inclusive a do personagem, tecla C) e as do addon, com qualquer tema. De início acompanha a textura das barras, quando ela é uma das nossas; dá para escolher outra ou nenhuma. Testado só em simulação.
+- Linhas e colunas separadas nas janelas do jogo e do addon: cada linha de lista vira um bloco com contorno, o menu da esquerda ganha cor e margem próprias, e o item escolhido fica na cor de destaque (a da sua classe, de início). Na tela do personagem, cada atributo tem o seu bloco. Faz parte da Interface moderna. Grades de ícones, cartões grandes, árvore de talentos, mapa e textos corridos ficam como estão. Testado só em simulação.
+- Molduras, no botão Interface moderna, aba Molduras: oito desenhos próprios (Tinta, Quadrinho, Metal, Ouro, Pedra, Neon, Cantos e Espinhos) em volta das janelas e, em separado, dos retratos do jogador, do alvo e do foco. Na cor original ou na de destaque. Vale na hora e vem sem moldura. Testado só em simulação.
 - Identidade visual: estilos prontos, fonte, textura das barras, molduras escuras e cor de destaque. Desliga sozinho com outro addon de mesma função ativo.
 - Texturas de barra próprias e as compartilhadas por bibliotecas, em retratos, recurso, grupo e raide, ajudante, alvo do alvo, casts, nameplates e frames de arena.
 - Texto de combate: fonte, tamanho e movimento dos números e o que aparece. Fontes suas em Fonts\custom1.ttf a custom3.ttf.
@@ -49,18 +97,18 @@ Textura, cor da vida e moldura escura são escolhidas uma vez só, na aba Identi
 
 ## Interface moderna
 
-O botão Interface moderna, no topo da janela do addon, deixa escuras e lisas as janelas de Personagem, Grupo e PvP, Coleções, Amigos, Talentos e Comércio, além do menu do jogo. Dá para escolher a cor de destaque e a transparência.
+O botão Interface moderna, no topo da janela do addon, deixa a interface do jogo escura e lisa: janelas, botões, abas, listas, caixas de texto, tooltips, menus e avisos, além do menu do jogo. Dá para escolher a cor de destaque e a transparência. Em Geral > Janelas dá para desligar tudo ou só um grupo de janelas. As janelas são vestidas quando abrem, fora de combate, e nada roda com elas fechadas. O menu do MVSM BGE usa o mesmo visual, sem mudar as opções nem o menu de outros addons. Desliga sozinho com outro addon de visual completo ativo.
 
 ## Requisitos
 
 - World of Warcraft Retail, versão 12.1.7 (Interface 120107).
 - O cliente precisa expor C_UnitAuras.AddAuraSound para os avisos de voz; se não expor, a voz fica desligada com uma mensagem no chat.
-- Pasta Sounds\ com os arquivos .mp3 (gerados por gerar-sons.ps1).
+- Para os avisos por voz, a pasta Sounds\ com os arquivos .mp3, que você gera.
 
 ## Como instalar
 
-1. Copie a pasta MVSM-UI para Interface\AddOns\ do World of Warcraft.
-2. Os sons já vêm na pasta Sounds\. Só rode powershell -File gerar-sons.ps1 (com a pasta Sounds\ existente) se mudar a lista de nomes no Voice.lua.
+1. Copie as pastas MVSM-UI, MVSM-UI_Waypoint e MVSM-UI_BGE para `_retail_\Interface\AddOns` do World of Warcraft.
+2. Opcional, para os avisos por voz, dentro da pasta MVSM-UI: em português, rode pip install edge-tts e depois python gerar-sons-pt.py; em inglês, crie a pasta Sounds\ e rode powershell -File gerar-sons.ps1 (voz padrão do Windows).
 3. Feche e abra o jogo (um /reload não basta para arquivos novos).
 
 ## Como usar
@@ -69,7 +117,7 @@ O comando principal é /mvsm.
 
 | Comando | O que faz |
 |---|---|
-| /mvsm | Abre ou fecha a janela, com o fundo na cor da sua classe. Há uma aba por módulo (voz, healer, frames, barras, Tab, minimapa, combat log), cada uma com liga/desliga, ajustes e teste, além das abas Geral (idioma) e Estatísticas. Na aba Frames você escolhe tamanho, letra, cor do cast e o que aparece escrito nas barras dos inimigos; textura e cor da vida ficam em Identidade visual. No healer você escolhe mensagem, tamanho, altura e cor. Posição, tamanho e linhas das barras continuam no Modo de Edição do jogo. |
+| /mvsm | Abre ou fecha a janela, com o fundo na cor da sua classe. O menu lateral separa os módulos em Geral, PvP, PvE, Na tela, e Social e itens. Cada um tem liga/desliga e ajustes, e alguns têm teste. O idioma fica em Geral. Na aba Frames você escolhe tamanho, letra, cor do cast e o que aparece escrito nas barras dos inimigos; textura e cor da vida ficam em Identidade visual. No healer você escolhe mensagem, tamanho, altura e cor. Posição, tamanho e linhas das barras continuam no Modo de Edição do jogo. |
 | /mvsm test | Liga ou desliga o modo de teste dos frames de arena. |
 | /mvsm lock | Trava a posição dos frames e sai do modo de teste. |
 | /mvsm inspect | Pede ao servidor o rating PvP do alvo selecionado (precisa ser da sua facção, perto e fora de combate). |
@@ -88,24 +136,55 @@ O comando principal é /mvsm.
 | /mvsm chat | Liga ou desliga o guardador de mensagens. |
 | /mvsm friends | Liga ou desliga os grupos de amigos. |
 | /mvsm debuffs | Liga ou desliga os debuffs grandes. |
+| /mvsm burst | Liga ou desliga o alerta de burst. |
+| /mvsm kicks | Liga ou desliga os kicks usados. |
+| /mvsm allytrinket | Liga ou desliga o trinket dos aliados. |
+| /mvsm upgrade | Liga ou desliga a melhoria de itens. |
 | /mvsm bags | Abre a janela única de bolsas. |
 | /mvsm character | Liga ou desliga os atributos e o nível nas peças. |
 | /mvsm gameframes | Liga ou desliga os retratos do jogo. |
 | /mvsm infobar | Liga ou desliga a barra de informações. |
 | /mvsm bugs | Abre a janela de erros de addons. |
 | /mvsm auction | Liga ou desliga o módulo da casa de leilões. |
+| /mvsm healframes | Liga ou desliga os frames de cura. |
+| /mvsm conv | Liga ou desliga as conveniências. |
+| /mvsm queue | Liga ou desliga o tempo de fila de PvP. |
+| /mvsm arenatime | Liga ou desliga o tempo de arena. |
+| /mvsm talents | Liga ou desliga o módulo de talentos. |
+| /mvsm meter | Liga ou desliga o visual do medidor de dano. |
+| /mvsm chatbox | Liga ou desliga as melhorias da janela de chat. |
+| /mvsm lfg | Liga ou desliga o filtro de grupos. |
+| /mvsm party | Liga ou desliga a ordem do grupo. |
+| /mvsm gold | Liga ou desliga o módulo de farm de gold. |
+| /mvsm move | Liga ou desliga o Mover janelas. |
+| /mvsm collections | Liga ou desliga o módulo de coleções. |
+| /mvsm era | Liga ou desliga a expansão dos itens. |
+| /mvsm delves | Abre o painel de Delves. |
+| /mvsm guide | Abre o guia de level, profissão e farm. |
+| /mvsm viagem | Abre a viagem rápida. |
+| /mvsm rep | Abre a reputação e as diárias. |
+| /mvsm wq | Abre a lista de missões mundiais. |
+| /mvsm semana | Abre a semana dos personagens. |
+| /mvsm graphics | Liga ou desliga os gráficos por local. |
+| /mvsm goldbank | Liga ou desliga o ouro alvo. |
+| /mvsm farm | Abre a sessão de farm de gold. |
+| /bge | Abre as opções do MVSM BGE. |
+| /gg | Desiste da arena, quando o jogo permite. |
 
-Depois de ligar ou desligar um módulo com /mvsm <modulo>, dê /reload para aplicar.
+Depois de ligar ou desligar um módulo com `/mvsm modulo`, dê /reload para aplicar.
 
 O painel mostra, por personagem: rating atual, melhor rating, vitórias e partidas, percentual de vitórias e as últimas partidas com rating, delta, MMR e vitórias sobre partidas (no Solo Shuffle, sobre rounds). O tooltip de um jogador mostra o último rating visto dele em PvP.
 
 ## Limitações (conferidas no código)
 
 - Foi pouco testado dentro do jogo: a maior parte só em simulação, e o DR ainda não foi visto numa arena. O módulo da casa de leilões nunca foi aberto no jogo.
-- Healer, frames e Tab ficam desligados enquanto outro addon com a mesma função estiver ativo.
+- Os módulos ficam desligados enquanto um addon conhecido com a mesma função estiver ativo. Um addon que não conhecemos não é detectado.
 - A voz (português ou inglês) só anuncia buffs (auras aplicadas); não anuncia casts, kicks nem trinket.
+- A melhoria de itens é uma conta de atributos com pesos estimados, não uma simulação: efeito de berloque e bônus de conjunto ficam de fora. Em PvP, os atributos são estimados para o nível de item de PvP. Specs sem guia conferido começam neutras.
+- O alerta de burst mostra os buffs que o jogo classifica como importantes, sem os defensivos: o addon não pode ler qual é o buff, então algum que não seja burst pode aparecer. Ainda não foi visto numa arena.
+- Em Midnight, o jogo esconde dos addons parte dos dados de combate. Algumas informações dependem do que o jogo revela.
 - Não guarda dados de jogadores que você nunca encontrou: só registra rating de quem apareceu no placar de partidas que você jogou ou de quem você inspecionou com /mvsm inspect, e rating/MMR só dos seus próprios personagens.
-- Os sons de voz exigem a pasta Sounds\ gerada por gerar-sons.ps1.
+- Os áudios da voz não vêm incluídos: precisam ser gerados no seu computador.
 
 ## Solução de problemas
 
@@ -114,8 +193,10 @@ O painel mostra, por personagem: rating atual, melhor rating, vitórias e partid
 - Frames de arena não aparecem: com outro addon de frames de arena ativo, os deste ficam desligados. Desative o outro e dê /reload.
 - Healer não avisa: com outro addon de mesma função ativo, o módulo fica desligado. Além disso, o aviso só aparece na arena e só se você não for o healer.
 - Tab não restringe alvos: com outro addon de alvo por Tab ativo, o módulo fica desligado.
-- Mudança de módulo não surtiu efeito: dê /reload depois de /mvsm voice|healer|frames|tab|log.
+- Mudança de módulo não surtiu efeito: dê /reload depois de `/mvsm modulo`.
 
 ## Créditos
 
-Os complementos são cópias de addons GPL, com os avisos em CREDITS-MVSM.txt: WaypointUI (AdaptiveX) e BattleGroundEnemiesFixed (RBGDEV).
+Os complementos são cópias de addons GPL, com os avisos em CREDITS-MVSM.txt: WaypointUI (AdaptiveX, GPLv3) e BattleGroundEnemiesFixed (RBGDEV, GPL v2/v3), baseado no BattleGroundEnemies.
+
+O MVSM UI é de Mauri, sob a GPLv3. As licenças das bibliotecas e fontes incluídas estão em Libs\LICENCAS.txt e Fonts\LICENCAS.txt.

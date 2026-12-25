@@ -12,7 +12,8 @@ M.FONTS = {
 }
 M.FONT_OBJECTS = { "GameFontNormal", "GameFontNormalSmall", "GameFontNormalLarge", "GameFontNormalHuge", "GameFontHighlight",
 	"GameFontHighlightSmall", "GameFontDisable", "GameFontDisableSmall", "NumberFontNormal", "NumberFontNormalSmall",
-	"ChatFontNormal", "GameTooltipHeaderText", "GameTooltipText", "GameTooltipTextSmall", "SystemFont_Shadow_Med1" }
+	"ChatFontNormal", "GameTooltipHeaderText", "GameTooltipText", "GameTooltipTextSmall", "SystemFont_Shadow_Med1",
+	"GameFontHighlightMedium" }
 local BUTTONS = { "ActionButton", "MultiBarBottomLeftButton", "MultiBarBottomRightButton", "MultiBarRightButton",
 	"MultiBarLeftButton", "MultiBar5Button", "MultiBar6Button", "MultiBar7Button", "PetActionButton", "StanceButton" }
 
@@ -56,23 +57,33 @@ function ns.Font(text, size)
 	local path = ns.db.styleFont
 	if path == 0 then path = "Interface\\AddOns\\MVSM-UI\\Fonts\\PTSansNarrow-Bold.ttf" end
 	local _, current, flags = text:GetFont()
-	text:SetFont(path, size or current or 12, flags or "")
+	size = size or current or 12
+	text:SetFont(ns.modules.themes.Heading(size) or path, size, flags or "")
 	return text
 end
 
---- Caixa lisa com borda preta de 1 pixel; os números recuam a caixa dentro do componente.
-local function Box(frame, x1, y1, x2, y2, r, g, b)
+--- Caixa lisa com filete claro e discreto de 1 pixel; os números recuam a caixa dentro do componente.
+local function Box(frame, x1, y1, x2, y2, r, g, b, alpha)
 	local back = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
 	back:SetPoint("TOPLEFT", x1, y1)
 	back:SetPoint("BOTTOMRIGHT", x2, y2)
-	back:SetColorTexture(r or 0.11, g or 0.11, b or 0.12, 1)
+	local look = ns.modules.themes.Get()
+	if look then
+		ns.modules.themes.Fill(back, r or 0.11, g or 0.11, b or 0.12, alpha or 1)
+	else
+		back:SetColorTexture(r or 0.11, g or 0.11, b or 0.12, alpha or 1)
+	end
+	local parts = { back }
 	for i, side in ipairs(BORDER) do
 		local line = frame:CreateTexture(nil, "BORDER")
 		line:SetPoint(side[1], back, side[1])
 		line:SetPoint(side[2], back, side[2])
-		line:SetColorTexture(0, 0, 0, 1)
-		if i <= 2 then PixelUtil.SetHeight(line, 1) else PixelUtil.SetWidth(line, 1) end
+		if look then line:SetColorTexture(look.ink[1], look.ink[2], look.ink[3], 1) else line:SetColorTexture(1, 1, 1, 0.09) end
+		local size = look and look.weight[i] or 1
+		if i <= 2 then PixelUtil.SetHeight(line, size) else PixelUtil.SetWidth(line, size) end
+		parts[i + 1] = line
 	end
+	return parts
 end
 
 --- Alfa em vez de apagar a textura: o modelo do jogo a repõe a cada clique.
@@ -80,12 +91,14 @@ local function Clear(part)
 	if type(part) == "table" then part:SetAlpha(0) end
 end
 
+--- Realce do mouse: um degrau de cinza. A cor de destaque fica para o que está escolhido ou ligado.
 local function Hover(frame, x1, y1, x2, y2)
-	local c = M.Accent()
 	local glow = frame:CreateTexture(nil, "HIGHLIGHT")
 	glow:SetPoint("TOPLEFT", x1, y1)
 	glow:SetPoint("BOTTOMRIGHT", x2, y2)
-	glow:SetColorTexture(c.r, c.g, c.b, 0.25)
+	local look = ns.modules.themes.Get()
+	if look then glow:SetColorTexture(unpack(look.hover)) else glow:SetColorTexture(1, 1, 1, 0.08) end
+	return glow
 end
 
 local SKIN = {
@@ -117,7 +130,7 @@ local SKIN = {
 	end,
 	inset = function(w)
 		Clear(w.NineSlice) Clear(w.Bg)
-		Box(w, 0, 0, 0, 0, 0.06, 0.06, 0.065)
+		ns.modules.backdrop.Cover(Box(w, 0, 0, 0, 0, 0.06, 0.06, 0.065)[1])
 	end,
 	input = function(w)
 		Clear(w.Left) Clear(w.Middle) Clear(w.Right)
@@ -133,8 +146,7 @@ local SKIN = {
 		if type(bar) ~= "table" then return end
 		Clear(bar.ScrollUpButton) Clear(bar.ScrollDownButton)
 		if bar.ThumbTexture then
-			local c = M.Accent()
-			bar.ThumbTexture:SetColorTexture(c.r, c.g, c.b, 0.8)
+			bar.ThumbTexture:SetColorTexture(1, 1, 1, 0.3)
 			bar.ThumbTexture:SetSize(6, 32)
 		end
 	end,
@@ -143,8 +155,13 @@ local SKIN = {
 --- Tira a arte clássica de um componente do jogo e devolve o próprio componente.
 function ns.Flat(widget, kind)
 	SKIN[kind](widget)
+	M.done[widget] = true
 	return widget
 end
+
+-- a Windows.lua usa as mesmas peças e pula o que já foi alisado aqui
+M.done = setmetatable({}, { __mode = "k" })
+M.Box, M.Hover = Box, Hover
 
 local function Fonts()
 	local path = ns.db.styleFont
@@ -177,7 +194,8 @@ end
 
 --- Escurece as bordas das barras de ação e a arte do minimapa.
 local function Art()
-	for _, prefix in ipairs(BUTTONS) do
+	-- com o visual moderno das barras não há borda para escurecer, e pintar a devolveria
+	for _, prefix in ipairs(ns.Enabled("bars") and ns.db.barSkin and {} or BUTTONS) do
 		for i = 1, 12 do
 			local button = _G[prefix .. i]
 			if button then Shade(button.NormalTexture or (button.GetNormalTexture and button:GetNormalTexture())) end
@@ -195,9 +213,12 @@ end
 
 --- Redesenha todas as barras: textura, cor e moldura são uma escolha só para o addon inteiro.
 function M.Bars()
+	ns.modules.backdrop.Refresh() -- o fundo das janelas pode acompanhar a textura das barras
 	ns.modules.frames.Layout()
+	ns.modules.healframes.Layout()
 	ns.modules.gameframes.Refresh()
 	ns.modules.plates.Refresh()
+	ns.modules.meter.Refresh()
 end
 
 --- Grava um estilo pronto e aplica.
@@ -215,6 +236,8 @@ end
 M.WINDOWS = { "CharacterFrame", "PVEFrame", "CollectionsJournal", "FriendsFrame", "PlayerSpellsFrame", "MerchantFrame" }
 M.INSETS = { "CharacterFrameInset", "CharacterFrameInsetRight", "PVEFrameLeftInset", "HonorFrame", "ConquestFrame",
 	"PVPQueueFrame.HonorInset" }
+-- colunas destas janelas: o menu lateral leva a cor dele, e a folga entre as duas fica na lateral
+M.COLUMNS = { { "CharacterFrameInset", false, 0, 0, 0, 0 }, { "CharacterFrameInsetRight", true, 5, 0, 0, 0 }, { "PVEFrameLeftInset", true, 0, 0, -4, 0 } }
 M.MICRO = { "CharacterMicroButton", "ProfessionMicroButton", "PlayerSpellsMicroButton", "AchievementMicroButton",
 	"QuestLogMicroButton", "HousingMicroButton", "GuildMicroButton", "LFDMicroButton", "CollectionsMicroButton",
 	"EJMicroButton", "HelpMicroButton", "StoreMicroButton", "MainMenuMicroButton" }
@@ -230,7 +253,10 @@ M.ART = { "PVEFrameBlueBg", "PVEFrameTLCorner", "PVEFrameTRCorner", "PVEFrameBRC
 	"PaperDollInnerBorderBottomRight", "PaperDollInnerBorderLeft", "PaperDollInnerBorderRight", "PaperDollInnerBorderTop",
 	"PaperDollInnerBorderBottom", "PaperDollInnerBorderBottom2", "CharacterModelFrameBackgroundTopLeft",
 	"CharacterModelFrameBackgroundTopRight", "CharacterModelFrameBackgroundBotLeft",
-	"CharacterModelFrameBackgroundBotRight", "CharacterStatsPane.ClassBackground" }
+	"CharacterModelFrameBackgroundBotRight", "CharacterStatsPane.ClassBackground",
+	"InspectModelFrameBackgroundTopLeft", "InspectModelFrameBackgroundTopRight", "InspectModelFrameBackgroundBotLeft",
+	"InspectModelFrameBackgroundBotRight" }
+M.SHADES = { "CharacterModelFrameBackgroundOverlay", "InspectModelFrameBackgroundOverlay" } -- véu preto atrás do modelo
 local SLOTS = { "Head", "Neck", "Shoulder", "Back", "Chest", "Shirt", "Tabard", "Wrist", "Hands", "Waist", "Legs",
 	"Feet", "Finger0", "Finger1", "Trinket0", "Trinket1", "MainHand", "SecondaryHand" }
 local CATEGORIES = { "ItemLevelCategory", "AttributesCategory", "EnhancementsCategory" }
@@ -258,8 +284,15 @@ local function Flatten(inset)
 	Hide(inset.NineSlice)
 end
 
+--- Cor de fundo das janelas no tema em uso.
+function M.Base()
+	local look = ns.modules.themes.Get()
+	if look then return look.base[1], look.base[2], look.base[3] end
+	return 0.06, 0.06, 0.065
+end
+
 --- Veste uma janela: apaga a arte do jogo e desenha o fundo liso com o filete em cima.
-function M.Theme(frame)
+function M.Theme(frame, over)
 	local t = themed[frame]
 	if not t then
 		t = { back = frame:CreateTexture(nil, "BACKGROUND", nil, -8), lines = {} }
@@ -274,10 +307,14 @@ function M.Theme(frame)
 			if i <= 2 then line:SetHeight(1) else line:SetWidth(1) end
 			t.lines[i] = line
 		end
+		t.over = over -- moldura acima do conteúdo: só o contorno
 		themed[frame] = t
 	end
-	t.back:SetColorTexture(0.06, 0.06, 0.065, ns.db.modernAlpha / 100)
+	local r, g, b = M.Base()
+	t.back:SetColorTexture(r, g, b, t.over and 0 or ns.db.modernAlpha / 100)
 	for _, line in ipairs(t.lines) do line:SetColorTexture(0, 0, 0, 1) end
+	if ns.modules.themes.Get() then ns.modules.themes.Window(frame, t, M.Accent()) end
+	if not t.over and frame ~= MicroMenu then ns.modules.backdrop.Add(frame, t.back) end
 	for _, key in ipairs(PARTS) do Hide(frame[key]) end
 	Flatten(frame.Inset)
 end
@@ -301,11 +338,11 @@ end
 
 local titleLines = setmetatable({}, { __mode = "k" })
 
---- Faixa clara no lugar da arte de uma linha de atributo (o jogo já alterna quais linhas a mostram).
+--- Cada atributo no seu bloco, no lugar da faixa que o jogo põe linha sim, linha não.
 local function Stripe(row)
-	if not (row and row.Background) then return end
-	row.Background:SetColorTexture(1, 1, 1, 0.2)
-	row.Background:SetSize(187, 15)
+	if not row then return end
+	if row.Background then row.Background:SetColorTexture(0, 0, 0, 0) end
+	ns.modules.lines.Add(row, nil, 0, 0, 0, 0)
 end
 
 --- Veste a própria tela de personagem do jogo: peças sem moldura, títulos na cor de destaque.
@@ -325,7 +362,7 @@ local function Character()
 		local category = pane[key]
 		if category then
 			Hide(category.Background)
-			category.Title:SetTextColor(c.r, c.g, c.b)
+			ns.modules.backdrop.Title(category.Title)
 			local line = titleLines[category]
 			if not line then
 				line = category:CreateTexture(nil, "ARTWORK")
@@ -343,23 +380,67 @@ local function Character()
 	end
 end
 
+local dressed = setmetatable({}, { __mode = "k" })
+local escBack
+
+--- Menu do Esc: fundo e botões lisos no lugar da moldura e do vermelho. O clique continua sendo o do jogo.
+local function EscMenu(menu)
+	if not escBack then
+		-- quadro próprio: o cálculo de tamanho do jogo leria as marcas do M.Theme e ficaria contaminado
+		escBack = CreateFrame("Frame", nil, menu)
+		escBack:SetAllPoints()
+		escBack:SetFrameLevel(menu:GetFrameLevel())
+		Hide(menu.Border)
+		for _, key in ipairs({ "LeftBG", "CenterBG", "RightBG" }) do Hide(menu.Header[key]) end
+	end
+	M.Theme(escBack)
+	local function Dress(button, r, g, b)
+		if dressed[button] then return end -- o jogo reaproveita os botões a cada abertura
+		dressed[button] = true
+		Clear(button.Left) Clear(button.Center) Clear(button.Right) Clear(button:GetHighlightTexture())
+		Box(button, 0, -2, 0, 2, r, g, b)
+		Hover(button, 1, -3, -1, 3)
+	end
+	for button in menu.buttonPool:EnumerateActive() do Dress(button) end
+	if MVSMPVPGameMenuButton then
+		local c = M.Accent()
+		Dress(MVSMPVPGameMenuButton, c.r * 0.35, c.g * 0.35, c.b * 0.35)
+	end
+end
+
+--- Grupo de janelas desligado nas opções.
+local function Off(name)
+	return ns.modules.windows.Off(name)
+end
+
 --- Aplica a interface moderna ao que já existe; janelas carregadas depois entram pelo ADDON_LOADED.
 function M.Modern()
+	ns.modules.backdrop.Refresh() -- a textura de fundo acompanha a cor de destaque
+	ns.modules.borders.Refresh() -- e a moldura também
 	if not ns.Enabled("modern") then return end
 	for frame in pairs(themed) do M.Theme(frame) end -- cor e fundo novos nas janelas já vestidas
 	if ns.db.modernWindows then
 		for _, name in ipairs(M.WINDOWS) do
-			if _G[name] then M.Theme(_G[name]) end
+			if _G[name] and not Off(name) then M.Theme(_G[name]) end
 		end
 		for _, name in ipairs(M.INSETS) do
-			local frame = Find(name)
+			local frame = not Off(name) and Find(name)
 			if frame then
 				Flatten(frame)
 				Flatten(frame.Inset)
 			end
 		end
-		for _, path in ipairs(M.ART) do Hide(Find(path)) end
-		Character()
+		for _, entry in ipairs(M.COLUMNS) do
+			if _G[entry[1]] and not Off(entry[1]) then ns.modules.lines.Column(_G[entry[1]], unpack(entry, 2)) end
+		end
+		for _, path in ipairs(M.ART) do
+			if not Off(path) then Hide(Find(path)) end
+		end
+		for _, name in ipairs(M.SHADES) do
+			-- cor, e não alfa: o jogo repõe o alfa a cada abertura
+			if _G[name] and not Off(name) then _G[name]:SetColorTexture(0, 0, 0, 0) end
+		end
+		if not Off("CharacterFrame") then Character() end
 	end
 	if ns.db.modernMicro then Micro() end
 end
@@ -372,10 +453,11 @@ function M.Init()
 		loader:RegisterEvent("ADDON_LOADED")
 		loader:SetScript("OnEvent", M.Modern)
 		M.Modern()
+		if ns.db.modernMenu and GameMenuFrame then GameMenuFrame:HookScript("OnShow", EscMenu) end
 		-- as linhas de atributo são recriadas a cada atualização do jogo
 		if PaperDollFrame_UpdateStats then
 			hooksecurefunc("PaperDollFrame_UpdateStats", function()
-				if ns.db.modernWindows then Character() end
+				if ns.db.modernWindows and not Off("CharacterFrame") then Character() end
 			end)
 		end
 	end

@@ -10,11 +10,17 @@ local frame, search, footer, empty
 local live, saved, holders = {}, {}, {} -- botões do jogo (clicáveis), botões de consulta, um dono por bolsa
 local owner, place = nil, "bags" -- personagem e lugar em exibição
 
---- Apaga o que não bate com a busca.
+--- Apaga o que não bate com a busca ou com a expansão escolhida.
 local function Filter(button, link)
 	local term = strtrim(search:GetText() or ""):lower()
 	local name = link and link:match("%[(.-)%]")
-	button:SetAlpha((term == "" or (name and name:lower():find(term, 1, true))) and 1 or 0.2)
+	local match = term == "" or (name and name:lower():find(term, 1, true))
+	if ns.Enabled("era") then
+		ns.modules.era.Tag(button, link)
+		match = match and not ns.modules.era.Hides(link)
+	end
+	if ns.Enabled("upgrade") then ns.modules.upgrade.Mark(button, link) end
+	button:SetAlpha(match and 1 or 0.2)
 end
 
 local function Position(button, i, columns)
@@ -129,36 +135,32 @@ local function Dropdown(x, width, choices, get, set)
 			end, choice[1])
 		end
 	end)
+	return dropdown
 end
 
 local function Build()
 	local T = ns.T
+	local era = ns.Enabled("era") and ns.modules.era -- com o filtro de expansão, os outros três encolhem
 	frame = CreateFrame("Frame", "MVSMPVPBags", UIParent)
-	frame:SetPoint("BOTTOMRIGHT", -80, 120)
 	frame:SetFrameStrata("HIGH")
-	frame:SetClampedToScreen(true)
-	frame:SetMovable(true)
-	frame:EnableMouse(true)
-	frame:RegisterForDrag("LeftButton")
-	frame:SetScript("OnDragStart", frame.StartMoving)
-	frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
 	ns.Skin(frame)
 	local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 	ns.ClassText(title)
 	title:SetPoint("TOPLEFT", 12, -10)
 	title:SetText(T("Bolsas"))
-	Dropdown(12, 170, function()
+	Dropdown(12, era and 148 or 170, function()
 		local choices = {}
 		for name in pairs(ns.db.inventory) do choices[#choices + 1] = { name, name } end
 		table.sort(choices, function(a, b) return a[1] < b[1] end)
 		return choices
 	end, function() return owner end, function(value) owner = value end)
-	Dropdown(190, 110, function()
+	Dropdown(era and 166 or 190, era and 98 or 110, function()
 		return { { "bags", T("Bolsas") }, { "bank", T("Banco") }, { "warband", T("Brigada") } }
 	end, function() return place end, function(value) place = value end)
+	if era then era.Watch(Dropdown(270, 126, era.Choices, era.Get, era.Set), frame) end
 	search = ns.Flat(CreateFrame("EditBox", nil, frame, "InputBoxTemplate"), "input")
-	search:SetSize(130, 22)
-	search:SetPoint("TOPLEFT", 312, -35)
+	search:SetSize(era and 90 or 130, 22)
+	search:SetPoint("TOPLEFT", era and 408 or 312, -35)
 	search:SetAutoFocus(false)
 	search:SetScript("OnTextChanged", function() M.Refresh() end)
 	search:SetScript("OnEscapePressed", function(self) self:SetText(""); self:ClearFocus() end)
@@ -180,11 +182,12 @@ local function Build()
 	end
 	frame:SetScript("OnEvent", M.Refresh)
 	-- fechar pelo X ou Esc fecha também as do jogo, senão a próxima tecla só "fecharia" o que já sumiu
-	frame:SetScript("OnHide", function()
+	frame:HookScript("OnHide", function()
 		if M.hooked and IsAnyBagOpen() then CloseAllBags() end
 	end)
 	table.insert(UISpecialFrames, "MVSMPVPBags")
 	frame:Hide()
+	ns.modules.own.Add(frame, { lock = { -32, -7 }, home = function() frame:SetPoint("BOTTOMRIGHT", -80, 120) end })
 end
 
 --- Abre ou fecha a janela, sempre começando nas bolsas do personagem atual.

@@ -52,6 +52,7 @@ end
 -- A classe pode ser secreta, então a cor vai direto para a barra, sem comparar nada.
 function M.Paint(set)
 	local db = ns.db
+	if set.color then return set.bar:SetStatusBarColor(set.color[1], set.color[2], set.color[3]) end
 	if set.enemy == false or db.lifeColor == "game" then return end
 	if db.lifeColor == "custom" then
 		set.bar:SetStatusBarColor(db.healthColor[1], db.healthColor[2], db.healthColor[3])
@@ -142,8 +143,11 @@ local function Update(unit)
 	set.enemy, set.unit = enemy, unit
 	local mark = plate == C_NamePlate.GetNamePlateForUnit("target") and "target"
 		or plate == C_NamePlate.GetNamePlateForUnit("focus") and "focus" or nil
+	set.color = mark == "focus" and ns.db.plateFocusColor and ns.db.plateFocusTint or nil
 	M.Style(set, mark, ArenaNumber(unit))
 	Health(set, unit)
+	ns.modules.platesextra.Update(plate.UnitFrame, unit, enemy)
+	ns.modules.plateauras.Update(plate.UnitFrame, unit, enemy)
 end
 
 --- Redesenha todas as placas visíveis.
@@ -161,11 +165,11 @@ function M.Init()
 	M.running = true
 	local events = CreateFrame("Frame")
 	for _, event in ipairs({ "NAME_PLATE_UNIT_ADDED", "UNIT_HEALTH", "UNIT_MAXHEALTH",
-		"PLAYER_TARGET_CHANGED", "PLAYER_FOCUS_CHANGED" }) do
+		"PLAYER_TARGET_CHANGED", "PLAYER_FOCUS_CHANGED", "ARENA_PREP_OPPONENT_SPECIALIZATIONS", "ARENA_OPPONENT_UPDATE" }) do
 		events:RegisterEvent(event)
 	end
 	events:SetScript("OnEvent", function(_, event, unit)
-		if event == "PLAYER_TARGET_CHANGED" or event == "PLAYER_FOCUS_CHANGED" then
+		if event == "PLAYER_TARGET_CHANGED" or event == "PLAYER_FOCUS_CHANGED" or event:find("^ARENA") then
 			M.Refresh()
 		elseif unit and unit:find("^nameplate") then
 			if event == "NAME_PLATE_UNIT_ADDED" then
@@ -176,6 +180,14 @@ function M.Init()
 			end
 		end
 	end)
+	-- UnitName devolve o reino à parte: o primeiro retorno já é o nome sem ele, secreto ou não
+	if CompactUnitFrame_UpdateName then
+		hooksecurefunc("CompactUnitFrame_UpdateName", function(frame)
+			if ns.db.plateNoRealm and extras[frame] and frame.name and frame.unit then
+				frame.name:SetText((UnitName(frame.unit)))
+			end
+		end)
+	end
 	-- o jogo repinta a barra quando quer; o hook também dispara em frames de grupo, que não estão na tabela
 	hooksecurefunc("CompactUnitFrame_UpdateHealthColor", function(frame)
 		local set = extras[frame]

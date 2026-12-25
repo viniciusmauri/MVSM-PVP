@@ -95,6 +95,12 @@ M.ELEMENTS = {
 		function(x, y) ns.db.drFocusX, ns.db.drFocusY = x, y ns.modules.dr.Render() end },
 	{ "Meus DRs", 90, 30, function() return ns.db.drSelfX, ns.db.drSelfY end,
 		function(x, y) ns.db.drSelfX, ns.db.drSelfY = x, y ns.modules.dr.Render() end },
+	{ "Tempo da fila", 220, 30, function() return ns.db.queueX, ns.db.queueY end,
+		function(x, y) ns.db.queueX, ns.db.queueY = x, y ns.modules.queue.Move() end },
+	{ "Tempo de arena", 180, 36, function() return ns.db.arenatimeX, ns.db.arenatimeY end,
+		function(x, y) ns.db.arenatimeX, ns.db.arenatimeY = x, y ns.modules.arenatime.Move() end },
+	{ "Sessão de farm", 210, 150, function() return ns.db.goldX, ns.db.goldY end,
+		function(x, y) ns.db.goldX, ns.db.goldY = x, y ns.modules.gold.Move() end },
 	{ "Seta do waypoint", 56, 56,
 		function() return Point("arrowPos", 0, UIParent:GetHeight() / 2 - 168) end,
 		function(x, y)
@@ -220,6 +226,33 @@ local function Button(label, x, onClick)
 	button:SetScript("OnClick", onClick)
 end
 
+local ask
+
+--- Pede o recarregar num clique só dele: junto com a gravação do layout o jogo bloqueia o Reload.
+local function AskReload()
+	if not ask then
+		ask = CreateFrame("Frame", "MVSMPVPReload", UIParent)
+		ask:SetSize(360, 100)
+		ask:SetFrameStrata("FULLSCREEN_DIALOG")
+		ns.Skin(ask)
+		local text = ask:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+		text:SetPoint("TOP", 0, -18)
+		text:SetWidth(300)
+		text:SetText(ns.T("Layout aplicado. Recarregue a interface para terminar."))
+		local function Add(label, x, onClick)
+			local button = ns.Flat(CreateFrame("Button", nil, ask, "UIPanelButtonTemplate"), "button")
+			button:SetSize(150, 26)
+			button:SetPoint("BOTTOM", x, 14)
+			button:SetText(label)
+			button:SetScript("OnClick", onClick)
+		end
+		Add(ns.T("Recarregar agora"), -80, function() C_UI.Reload() end)
+		Add(ns.T("Depois"), 80, function() ask:Hide() end)
+		ns.modules.own.Add(ask, { lock = { -6, -6 }, home = function() ask:SetPoint("TOP", 0, -140) end })
+	end
+	ask:Show()
+end
+
 --- Monta a grade, as caixas e os botões.
 local function Build()
 	overlay = CreateFrame("Frame", "MVSMPVPUnlock", UIParent)
@@ -274,10 +307,10 @@ local function Build()
 	end
 	Button(ns.T("Concluir"), -285, function()
 		overlay:Hide()
-		if M.SaveGame() then C_UI.Reload() end
+		if M.SaveGame() then AskReload() end
 	end)
 	Button(ns.T("Layout original do jogo"), 285, function()
-		if M.OriginalLayout() then C_UI.Reload() end
+		if M.OriginalLayout() then AskReload() end
 	end)
 	Button(ns.T("Voltar ao padrão"), -95, function() M.Reset() end)
 	Button(ns.T("Abrir o addon"), 95, function()
@@ -300,9 +333,11 @@ function M.Reset()
 	local scale = ns.db.scale
 	local height = UIParent:GetHeight()
 	local defaults = { { 420, 160 }, { 0, 140 }, { 0, 60 }, { 0, 60 }, { -240, -60 }, { -240, 0 }, { 0, -150 }, -- as três barras de DR
+		{ 0, 330 }, { 0, 290 }, { -420, 180 }, -- fila, tempo de arena e sessão de farm
 		{ 0, height / 2 - 168 }, { 0, height / 2 - 32 } }
 	for i, element in ipairs(M.ELEMENTS) do
-		local x, y = defaults[i][1], defaults[i][2]
+		local start = element[6] or defaults[i] -- quem se registra de fora traz a posição inicial no 6º campo
+		local x, y = start[1], start[2]
 		if i == 1 then x, y = x * scale, y * scale end
 		element[5](x, y)
 		if movers[i] then
