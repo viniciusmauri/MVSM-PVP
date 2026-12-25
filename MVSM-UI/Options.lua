@@ -69,9 +69,10 @@ local function Chip(button)
 	Edge(button, "HIGHLIGHT", BRASS[1], BRASS[2], BRASS[3])
 end
 
---- Marca a aba aberta: fundo tingido, contorno e faixa na cor de destaque, texto aceso.
-local function Choose(tab, on)
-	local r, g, b = accent[1], accent[2], accent[3]
+--- Marca a aba ou escolha aberta: fundo tingido, contorno e faixa na cor de destaque (ou em color), texto aceso.
+local function Choose(tab, on, color)
+	color = color or accent
+	local r, g, b = color[1], color[2], color[3]
 	if on then
 		tab.bg:SetVertexColor(0.1 + r * 0.25, 0.1 + g * 0.25, 0.1 + b * 0.25, 1)
 	else
@@ -434,35 +435,62 @@ end
 local function BuildBars(page)
 	local T = ns.T
 	local bars = ns.modules.bars
+	Module(page, "bars", T("Barras de habilidade"), T("Visibilidade e textos"), T("Qual barra é qual?"), bars.Test)
+
+	Section(page, 0, -46, T("Atalhos"))
+	local keys = Button(page, T("Colocar atalhos nas barras"), 230, function()
+		if bars.Keys() then panel:Hide() end
+	end)
+	keys:SetPoint("TOPLEFT", 0, -64)
+	keys:SetHeight(28)
+	Choose(keys, true)
+	Text(page, "GameFontDisable", 244, -65, T("Passe o mouse num botão da barra e aperte a tecla. Esc tira a tecla.")):SetWidth(280)
+
 	-- verde visível, vermelho invisível
-	local MODES = { { "show", "|cff40d060" .. T("Visível") .. "|r" }, { "mouse", T("Só no mouse") },
-		{ "hidden", "|cffff5050" .. T("Invisível") .. "|r" } }
-	Module(page, "bars", T("Barras de habilidade"), T("Visibilidade e textos"), nil, function() bars.Test() end)
-	Section(page, 0, -50, T("Barras"))
+	local MODES = { { "show", T("Visível"), ON }, { "mouse", T("Só no mouse"), accent }, { "hidden", T("Invisível"), OFF } }
+	Section(page, 0, -106, T("Quando cada barra aparece"))
+	local names = {}
 	for i, entry in ipairs(bars.LIST) do
-		local key = entry[1]
-		local y = -68 - (i - 1) * 27
-		Text(page, "GameFontHighlight", 0, y - 6, T(entry[3]))
-		Dropdown(page, 90, y, 140, MODES, function() return ns.db.barModes[key] or "show" end,
-			function(mode) ns.db.barModes[key] = mode end)
+		local key, y = entry[1], -124 - (i - 1) * 27
+		names[i] = Text(page, "GameFontHighlight", 0, y - 6, "")
+		local choices = {}
+		local function Paint()
+			for n, mode in ipairs(MODES) do Choose(choices[n], (ns.db.barModes[key] or "show") == mode[1], mode[3]) end
+		end
+		for n, mode in ipairs(MODES) do
+			choices[n] = Button(page, mode[2], 116, function()
+				ns.db.barModes[key] = mode[1]
+				Paint()
+			end)
+			choices[n]:SetPoint("TOPLEFT", 164 + (n - 1) * 120, y)
+		end
+		Paint()
+	end
+	-- as barras 2 a 8 podem estar desligadas no próprio jogo
+	function page.Refresh()
+		local shown = { GetActionBarToggles() }
+		for i, entry in ipairs(bars.LIST) do
+			local off = i >= 2 and i <= 8 and not shown[i - 1]
+			names[i]:SetText(off and T("%s (desligada)"):format(T(entry[3])) or T(entry[3]))
+			names[i]:SetAlpha(off and 0.55 or 1)
+		end
 	end
 
-	Section(page, 260, -50, T("Ajustes"))
-	Text(page, "GameFontHighlight", 260, -74, T("Opacidade"))
-	local opacity = Text(page, "GameFontNormal", 436, -74, "")
+	Section(page, 0, -400, T("Aparência"))
+	Text(page, "GameFontHighlight", 0, -426, T("Opacidade"))
+	local opacity = Text(page, "GameFontNormal", 176, -426, "")
 	local function Opacity(direction)
 		ns.db.barAlpha = math.min(1, math.max(0.2, ns.db.barAlpha + direction * 0.1))
 		opacity:SetText(("%d%%"):format(ns.db.barAlpha * 100 + 0.5))
 	end
 	Opacity(0)
-	Button(page, "-", 24, function() Opacity(-1) end):SetPoint("TOPLEFT", 402, -68)
-	Button(page, "+", 24, function() Opacity(1) end):SetPoint("TOPLEFT", 486, -68)
-	Toggle(page, "barCombat", 260, -102, T("Mostrar em combate"), T("Vale para \"Só no mouse\""))
-	Toggle(page, "hideHotkeys", 260, -142, T("Esconder teclas"), nil, bars.UpdateTexts)
-	Toggle(page, "hideNames", 260, -182, T("Esconder nomes de macro"), nil, bars.UpdateTexts)
-	Toggle(page, "barSkin", 260, -222, T("Visual moderno"), T("Ícones quadrados, sem a arte do jogo; recarregue"))
-	local note = Text(page, "GameFontDisable", 260, -268, T("Posição, tamanho e linhas das barras: Esc > Modo de Edição."))
-	note:SetWidth(260)
+	Button(page, "-", 24, function() Opacity(-1) end):SetPoint("TOPLEFT", 142, -420)
+	Button(page, "+", 24, function() Opacity(1) end):SetPoint("TOPLEFT", 226, -420)
+	Toggle(page, "barCombat", 270, -416, T("Mostrar em combate"), T("Vale para \"Só no mouse\""))
+	Toggle(page, "hideHotkeys", 0, -456, T("Esconder teclas"), nil, bars.UpdateTexts)
+	Toggle(page, "hideNames", 270, -456, T("Esconder nomes de macro"), nil, bars.UpdateTexts)
+	Toggle(page, "barSkin", 0, -496, T("Visual moderno"), T("Ícones quadrados; recarregue"))
+	Note(page, 0, -536, T("Posição, tamanho e linhas: Esc > Modo de Edição. Ligar barras: Esc > Opções > %s."):format(ACTIONBARS_LABEL))
 end
 
 --- Aba das nameplates: ajustes do jogo à esquerda, aparência e amostra à direita.
