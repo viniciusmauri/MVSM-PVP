@@ -783,6 +783,15 @@ local function BuildBags(page)
 	end
 	box:SetScript("OnTextChanged", function() page.Refresh() end)
 	Note(page, 0, -386, T("O banco entra na busca depois que cada personagem o abrir uma vez."))
+
+	local Refresh = ns.modules.era.Refresh
+	Section(page, 0, -410, T("Expansão dos itens"))
+	Toggle(page, "era", 0, -428, T("Expansão dos itens"), T("Tooltip e filtro nas bolsas e bancos"))
+	Toggle(page, "eraTooltip", 270, -428, T("Expansão no tooltip"))
+	Toggle(page, "eraTag", 0, -468, T("Sigla da expansão no ícone"), nil, Refresh)
+	Toggle(page, "eraProfessions", 270, -468, T("Profissões que usam o reagente"), T("Abra cada profissão uma vez"))
+	Text(page, "GameFontHighlight", 0, -514, T("Mostrar no tooltip"))
+	Choice(page, 130, -508, 130, { { "none", T("Sempre") }, { "shift", "Shift" }, { "ctrl", "Ctrl" }, { "alt", "Alt" } }, "eraKey")
 end
 
 --- Aba do painel de atributos: o que aparece nas peças e quais atributos entram.
@@ -1177,7 +1186,7 @@ local function Build()
 			{ T("Janelas"), { { T("Visual das janelas"), M.BuildWindows }, { T("Mover janelas"), M.BuildMove, "move" } } } } },
 		{ "PvP", {
 			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, { T("Voz"), BuildVoice, "voice" } } },
-			{ T("Partida"), { extra.queue, extra.talents, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats } } } } },
+			{ T("Partida"), { extra.queue, extra.talents, extra.talentcodes, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats } } } } },
 		{ "PvE", {
 			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer } } } },
 		{ T("Na tela"), {

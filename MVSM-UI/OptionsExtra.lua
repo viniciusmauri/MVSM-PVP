@@ -69,6 +69,73 @@ local function BuildTalents(page)
 	end
 end
 
+--- Caixa de texto de uma linha.
+local function Input(page, y, width)
+	local box = ns.Flat(CreateFrame("EditBox", nil, page, "InputBoxTemplate"), "input")
+	box:SetSize(width, 22)
+	box:SetPoint("TOPLEFT", 6, y)
+	box:SetAutoFocus(false)
+	box:SetScript("OnEscapePressed", box.ClearFocus)
+	return box
+end
+
+--- Aba de exemplos de builds: spec e conteúdo em cima, link, colar código e a lista guardada.
+local function BuildExamples(page)
+	local T = ns.T
+	local codes = ns.modules.talentcodes
+	local spec = PlayerUtil.GetCurrentSpecID()
+	if not codes.SPECS[spec] then spec = 71 end -- personagem sem spec ainda
+	Section(page, 0, 0, T("Spec e conteúdo"))
+	kit.Dropdown(page, 0, -18, 250, codes.Specs(), function() return spec end, function(id) spec = id page.Refresh() end)
+	Choice(page, 270, -18, 200, codes.MODES, "talentMode", function() page.Refresh() end)
+	Section(page, 0, -60, T("Consultar"))
+	local link = Input(page, -78, 460)
+	link:SetScript("OnTextChanged", function(self, typed) if typed then self:SetText(codes.Link(spec, ns.db.talentMode)) end end)
+	link:SetScript("OnEditFocusGained", link.HighlightText)
+	Note(page, 0, -106, T("Clique no link, copie com Ctrl+C e abra no navegador. O addon não baixa nada do site."))
+	Section(page, 0, -146, T("Guardar um código"))
+	local paste = Input(page, -164, 360)
+	local function Save()
+		local ok, reason = codes.Save(spec, ns.db.talentMode, paste:GetText())
+		if not ok then return ns.Print(reason) end
+		paste:SetText("")
+		paste:ClearFocus()
+		page.Refresh()
+	end
+	paste:SetScript("OnEnterPressed", Save)
+	Button(page, T("Guardar"), 90, Save):SetPoint("TOPLEFT", 380, -163)
+	Note(page, 0, -192, T("Cole aqui o código de talentos da spec e do conteúdo escolhidos acima."))
+	Section(page, 0, -226, T("Guardados"))
+	local empty = Text(page, "GameFontDisable", 0, -246, T("Nenhum build guardado para este conteúdo."))
+	local rows = {}
+	for i = 1, codes.LIMIT do
+		local row = CreateFrame("Frame", nil, page)
+		row:SetSize(530, 26)
+		row:SetPoint("TOPLEFT", 0, -244 - (i - 1) * 30)
+		row.text = Text(row, "GameFontHighlight", 0, -6, "")
+		Button(row, T("Criar build"), 110, function() codes.Create(ns.db.talentMode, codes.List(spec, ns.db.talentMode)[i]) end):SetPoint("TOPLEFT", 300, 0)
+		Button(row, T("Apagar"), 90, function()
+			codes.Delete(spec, ns.db.talentMode, i)
+			page.Refresh()
+		end):SetPoint("TOPLEFT", 420, 0)
+		rows[i] = row
+	end
+	page.Refresh = function()
+		link:SetText(codes.Link(spec, ns.db.talentMode))
+		link:SetCursorPosition(0)
+		local list, patch = codes.List(spec, ns.db.talentMode), (GetBuildInfo())
+		empty:SetShown(#list == 0)
+		for i, row in ipairs(rows) do
+			local saved = list[i]
+			row:SetShown(saved ~= nil)
+			if saved then
+				row.text:SetText(T("%s, patch %s"):format(saved.day, saved.patch) .. (saved.patch ~= patch and " |cffffaa33" .. T("(patch antigo)") .. "|r" or ""))
+			end
+		end
+	end
+	page.Refresh()
+end
+
 local function BuildParty(page)
 	local T = ns.T
 	Module(page, "party", T("Ordem do grupo"), T("Nos frames do próprio jogo"))
@@ -227,6 +294,7 @@ function options.Extra()
 		conv = { T("Conveniências"), BuildConv, "conv" },
 		queue = { T("Fila e tempo"), BuildQueue, "queue" },
 		talents = { T("Talentos"), BuildTalents, "talents" },
+		talentcodes = { T("Exemplos"), BuildExamples },
 		party = { T("Ordem do grupo"), BuildParty, "party" },
 		healframes = { T("Frames de cura"), BuildHealFrames, "healframes" },
 		lfg = { T("Filtro de grupos"), BuildLfg, "lfg" },

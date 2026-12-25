@@ -26,6 +26,7 @@ Friends.lua
 Debuffs.lua
 DR.lua
 Bags.lua
+Era.lua
 Unlock.lua
 BagWindow.lua
 Character.lua
@@ -45,6 +46,7 @@ Convenience.lua
 Queue.lua
 ArenaTime.lua
 Talents.lua
+TalentCodes.lua
 Meter.lua
 ChatBox.lua
 GroupFilter.lua

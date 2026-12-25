@@ -29,6 +29,7 @@ M.list = {
 	{ "infobar", "Barra de informações", "Topo ou rodapé da tela" },
 	{ "character", "Atributos do personagem", "Painel ao lado da janela" },
 	{ "bags", "Bolsas e inventário", "Itens e ouro de todos os personagens" },
+	{ "era", "Expansão dos itens", "No tooltip e como filtro das bolsas e bancos" },
 	{ "conv", "Conveniências", "Vende o lixo, repara e saca rápido" },
 	{ "delves", "Painel de Delves", "Chaves, Great Vault e Bountiful do dia" },
 	{ "keytimer", "Cronômetro de M+", "Cortes de +2 e +3, chefes e tropas" },

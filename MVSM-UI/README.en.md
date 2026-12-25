@@ -31,7 +31,7 @@ Author: Mauri. Version: 1.2.0.
 - Conveniences: sells junk and repairs at the vendor, fast loot and, if you turn them on, guild repair, quests, declining duels and releasing in BGs. Shift skips the automation once.
 - PvP queue: wait time on screen, accept countdown and a sound on pop and near the end.
 - Arena time: how long until the match ends and when Shadow Sight appears (about 90 seconds).
-- Talents: applies the game's saved loadouts together with the PvP talents saved with them, and reminds you of the build chosen for arena, BG, dungeon or world.
+- Talents: applies the game's saved loadouts together with the PvP talents saved with them, and reminds you of the build chosen for arena, BG, dungeon or world. Under Examples, by spec and content (Solo Shuffle, 2v2, 3v3, Rated Battleground and PvE): a link to look up, and codes you paste, with date and patch, become new loadouts in the game with one click.
 - Party order: you on top, in the middle or at the bottom of the game's raid-style party frames. Out of combat only.
 - Group filter: panel next to the group search, by leader rating, M+ score, age, spot for your role, healer, tank and class.
 - Damage meter: the game's own, with flat bars, a clean header and the addon's texture, font and colour.

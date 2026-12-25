@@ -31,7 +31,7 @@ Autor: Mauri. Versão: 1.2.0.
 - Conveniências: vende o lixo e repara ao falar com o vendedor, saque rápido e, se você ligar, reparo pela guilda, quests, recusa de duelos e soltar o espírito em BG. Shift pula a automação da vez.
 - Fila de PvP: tempo de espera na tela, contagem para aceitar e som ao abrir e perto do fim.
 - Tempo de arena: quanto falta para a partida acabar e quando o Shadow Sight aparece (cerca de 90 segundos).
-- Talentos: aplica os builds salvos no jogo com os talentos de PvP guardados junto e lembra o build escolhido para arena, BG, dungeon ou mundo.
+- Talentos: aplica os builds salvos no jogo com os talentos de PvP guardados junto e lembra o build escolhido para arena, BG, dungeon ou mundo. Em Exemplos, por spec e conteúdo (Solo Shuffle, 2v2, 3v3, Rated Battleground e PvE): link para consultar e códigos que você colar, com data e patch, viram builds novos no jogo com um clique.
 - Ordem do grupo: você em cima, no meio ou embaixo nos frames de grupo do jogo em estilo de raide. Só fora de combate.
 - Filtro de grupos: painel ao lado da busca de grupos, por rating do líder, pontos de M+, idade, vaga para a sua função, healer, tank e classe.
 - Medidor de dano: o do próprio jogo, com barras lisas, cabeçalho limpo e a textura, a fonte e a cor do addon.
