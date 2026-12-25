@@ -264,7 +264,9 @@ local function BuildWardrobe(page)
 	local T = ns.T
 	Module(page, "wardrobe", T("Conjuntos de transmog"), T("Botão em Coleções e no transmog"), T("Abrir conjuntos"),
 		function() ns.modules.wardrobe.Open() end)
-	Note(page, 0, -60, T("Lista os conjuntos do jogo por classe, com filtro de PvP, busca, favoritos e lista de coleta."))
+	Toggle(page, "wardrobeTab", 0, -50, T("Abrir no lugar da aba Aparências"), T("Um botão volta às aparências do jogo"))
+	Note(page, 0, -100, T("Lista os conjuntos do jogo por classe, com filtro de PvP, busca, favoritos e lista de coleta."))
+	Note(page, 0, -140, T("Cada peça mostra de onde vem: chefe, instância e dificuldade, ou vendedor, missão e profissão, quando o jogo informa."))
 end
 
 --- Aba das Coleções: montarias e brinquedos.

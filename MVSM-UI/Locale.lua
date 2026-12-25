@@ -193,6 +193,12 @@ local EN = {
 	["Provador"] = "Dressing room",
 	["Coletado"] = "Collected",
 	["Falta coletar"] = "Missing",
+	["origem não informada pelo jogo"] = "source not provided by the game",
+	["Aparências do jogo"] = "Game appearances",
+	["Abrir no lugar da aba Aparências"] = "Open in place of the Appearances tab",
+	["Um botão volta às aparências do jogo"] = "A button goes back to the game's appearances",
+	["Cada peça mostra de onde vem: chefe, instância e dificuldade, ou vendedor, missão e profissão, quando o jogo informa."] =
+		"Each piece shows where it comes from: boss, instance and difficulty, or vendor, quest and profession, when the game provides it.",
 	["PvP e PvE"] = "PvP and PvE",
 	["Só PvP"] = "PvP only",
 	["Só PvE"] = "PvE only",

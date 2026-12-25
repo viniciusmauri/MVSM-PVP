@@ -22,7 +22,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	drAnchor = "top", drVertical = false, drTimer = true, drStage = true, drTargetX = -240, drTargetY = -60, drFocusX = -240,
 	drFocusY = 0, drSelfX = 0, drSelfY = -150,
 	modern = true, modernWindows = true, modernMicro = true, modernMenu = true, modernAlpha = 94,
-	wardrobe = true, wardrobeFilters = {}, wardrobeKind = "all", wardrobeOwned = "all", wardrobeList = {}, wardrobeSort = "new",
+	wardrobe = true, wardrobeTab = true, wardrobeFilters = {}, wardrobeKind = "all", wardrobeOwned = "all", wardrobeList = {}, wardrobeSort = "new",
 	collections = true, toyFavorites = true,
 	character = true, statPanel = false, statHidden = {}, statDecimals = 2, statRating = true, statRelevant = true,
 	statClassColor = true, itemGlow = true, slotLevel = true, slotDurability = true, slotBar = true, slotRepair = false,

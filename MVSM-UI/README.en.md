@@ -14,7 +14,7 @@ Author: Mauri. Version: 1.2.0.
 - The game's addon list is shown sorted.
 - Installer: the first `/mvsm` asks which modules you want; later, the "Choose modules" button or `/mvsm install`.
 - Collections: cleaner mounts and toys, a list of the PvP mounts you own (Vicious, Gladiator, honor and others) and favorite toys first.
-- Transmog sets: "MVSM sets" button in Collections and at the transmogrifier, or Open sets on the Sets tab. Filters (PvP, PvE, collected, favorites), search, sorting, collection list with alert (Shift-click), favorite (right-click) and a 3D preview with the pieces. Game sets only.
+- Transmog sets: "MVSM sets" button in Collections and at the transmogrifier, or Open sets on the Sets tab. Filters (PvP, PvE, collected, favorites), search, sorting, collection list with alert (Shift-click), favorite (right-click) and a 3D preview with the pieces and where each one comes from (boss, instance and difficulty, vendor, quest...). In Collections it opens in place of the Appearances tab, with a button back to the game's. Game sets only.
 
 ## What the addon does
 
