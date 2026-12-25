@@ -8,6 +8,17 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 Autor: Mauri. Versão: 1.4.1.
 
+## Telas
+
+![Interface com o tema Quadrinhos](media/01-interface.jpg)
+
+| | |
+|---|---|
+| ![Frames de arena, em teste](media/02-frames-de-arena.jpg)<br>Frames de arena, em teste | ![Molduras de janelas e retratos](media/03-molduras.jpg)<br>Molduras de janelas e retratos |
+| ![Tema, fonte e texturas](media/04-visual.jpg)<br>Tema, fonte e texturas | ![Personagem e painel de atributos](media/05-personagem.jpg)<br>Personagem e painel de atributos |
+| ![Conjuntos de transmog](media/06-conjuntos.jpg)<br>Conjuntos de transmog | ![Bolsas](media/07-bolsas.jpg)<br>Bolsas |
+| ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
 ## Novidades da 1.4.1
 
 - Botão Sobre no topo da janela, também por `/mvsm sobre`: a ideia do projeto, quem fez, o que há na versão e os créditos.
