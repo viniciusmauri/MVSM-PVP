@@ -22,6 +22,7 @@ Autor: Mauri. Versão: 1.3.0.
 
 - Avisos por voz: quando um inimigo da arena ganha um buff importante (ofensivo ou defensivo), toca o som correspondente, falado em português ou em inglês (escolha na aba Voz). Só anuncia auras aplicadas; não anuncia casts, kicks nem trinket. Os áudios não vêm incluídos: gere como mostra Como instalar. Sem eles, os avisos ficam mudos.
 - Alerta de burst: quando um inimigo da arena está com um buff ofensivo grande, mostra o ícone do buff com o tempo, o número dele e os seus defensivos prontos, na ordem que você escolhe por spec (aba Burst). Defensivos que vão num aliado aparecem marcados. Só informa: não usa magia nenhuma.
+- Melhoria de itens: compara cada peça com a que você usa, para a spec em uso, em PvP ou PvE. Avisa quando você coleta uma melhor (fora de combate), com botão de equipar, e marca nas bolsas, no banco, no tooltip e nas recompensas de missão. Mostra a ordem dos atributos na tela de personagem e a gema sugerida. A ordem inicial de PvP vem de guias, com a data na tela; você muda os pesos ou cola os seus.
 - Healer fora de alcance: escreve HEALER FORA DE ALCANCE no centro da tela quando o healer do grupo de arena está fora de alcance. Só funciona na arena e só se você não for o healer. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Frames de cura: para grupos de até 5, só em spec de healer, a menos que você escolha outra coisa. Vida, cura a caminho, escudo, seus HoTs, o que você dissipa e alcance. Para curar com o clique, use o Click Casting do próprio jogo. Desliga sozinho com outro addon de mesma função ativo.
 - Barras de ação: quando cada barra aparece, textos e atalhos definidos com o mouse sobre o botão. Posição, tamanho e linhas continuam no Modo de Edição do jogo.
@@ -43,7 +44,7 @@ Autor: Mauri. Versão: 1.3.0.
 - Medidor de dano: o do próprio jogo, com barras lisas, cabeçalho limpo e a textura, a fonte e a cor do addon.
 - Janela de chat: links clicáveis, copiar a conversa, esconder botões, histórico de 1000 linhas, horário e tamanho da letra.
 - Nameplates, extras: ícone nos totens importantes, ícone de classe, seta nos aliados, cast colorido, cor do foco, lacaios apagados e os ajustes de auras, cast, estilo e tamanho do jogo. Totem e lacaio dependem do que o jogo revela em cada lugar.
-- Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), pontos de plantas e minérios no mapa e rota da zona. Preços de um addon de leilões, se houver um ligado; sem eles, do último preço guardado pelo módulo de leilões ou do vendedor.
+- Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), lista dos itens saqueados com quantidade e valor, pontos de plantas e minérios no mapa e no minimapa e rota da zona. Preços de um addon de leilões, se houver um ligado; sem eles, do último preço guardado pelo módulo de leilões ou do vendedor.
 - Missões mundiais: lista ao lado do mapa em janela (/mvsm wq) com recompensa, zona e tempo que falta, do continente ou da zona aberta, com filtro por recompensa e ordem. Clique segue no rastreador do jogo.
 - Conversa e missões: nas janelas de NPC do jogo, respostas numeradas (1 a 9, 0), uma tecla para aceitar e entregar (Espaço, Enter ou a de interagir), letra maior, fundo liso e recompensas com a melhor venda e os níveis que sobem. Ctrl + C copia o texto.
 - Delves: painel (/mvsm delves) com chaves e fragmentos, linha do Great Vault e as Bountiful que faltam hoje, com clique para marcar a entrada; aviso de chaves na janela de dificuldade. Desliga sozinho com outro addon de mesma função ativo.
@@ -113,6 +114,7 @@ O comando principal é /mvsm.
 | /mvsm friends | Liga ou desliga os grupos de amigos. |
 | /mvsm debuffs | Liga ou desliga os debuffs grandes. |
 | /mvsm burst | Liga ou desliga o alerta de burst. |
+| /mvsm upgrade | Liga ou desliga a melhoria de itens. |
 | /mvsm bags | Abre a janela única de bolsas. |
 | /mvsm character | Liga ou desliga os atributos e o nível nas peças. |
 | /mvsm gameframes | Liga ou desliga os retratos do jogo. |
@@ -147,6 +149,7 @@ O painel mostra, por personagem: rating atual, melhor rating, vitórias e partid
 - Foi pouco testado dentro do jogo: a maior parte só em simulação, e o DR ainda não foi visto numa arena. O módulo da casa de leilões nunca foi aberto no jogo.
 - Os módulos ficam desligados enquanto um addon conhecido com a mesma função estiver ativo. Um addon que não conhecemos não é detectado.
 - A voz (português ou inglês) só anuncia buffs (auras aplicadas); não anuncia casts, kicks nem trinket.
+- A melhoria de itens é uma conta de atributos com pesos estimados, não uma simulação: efeito de berloque e bônus de conjunto ficam de fora. Em PvP, os atributos são estimados para o nível de item de PvP. Specs sem guia conferido começam neutras.
 - O alerta de burst mostra os buffs que o jogo classifica como importantes, sem os defensivos: o addon não pode ler qual é o buff, então algum que não seja burst pode aparecer. Ainda não foi visto numa arena.
 - Em Midnight, o jogo esconde dos addons parte dos dados de combate. Algumas informações dependem do que o jogo revela.
 - Não guarda dados de jogadores que você nunca encontrou: só registra rating de quem apareceu no placar de partidas que você jogou ou de quem você inspecionou com /mvsm inspect, e rating/MMR só dos seus próprios personagens.

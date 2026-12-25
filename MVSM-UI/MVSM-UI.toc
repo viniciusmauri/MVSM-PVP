@@ -26,6 +26,7 @@ Messages.lua
 Friends.lua
 Debuffs.lua
 Burst.lua
+Kicks.lua
 DR.lua
 Bags.lua
 Era.lua
@@ -48,6 +49,8 @@ Auction.lua
 AuctionCraft.lua
 Convenience.lua
 Dialogue.lua
+Upgrade.lua
+UpgradeUI.lua
 Queue.lua
 ArenaTime.lua
 Talents.lua
@@ -65,6 +68,8 @@ PlatesExtra.lua
 PlateAuras.lua
 TrinketGlow.lua
 Gold.lua
+GoldItems.lua
+GoldMinimap.lua
 Profiles.lua
 Minimap.lua
 Options.lua

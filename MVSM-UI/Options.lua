@@ -864,6 +864,10 @@ local function BuildGameExtras(page)
 	Section(page, 0, -214, T("Barras"))
 	Toggle(page, "trinketglow", 0, -232, T("Brilho no trinket pronto"), T("No botão da barra de habilidade"), ns.modules.trinketglow.Update)
 	Toggle(page, "trinketGlowCombat", 0, -274, T("Brilho só em combate"), nil, ns.modules.trinketglow.Update)
+	Section(page, 0, -316, T("Arena"))
+	Toggle(page, "kicks", 0, -334, T("Kicks usados"), T("Recarga dos kicks na arena"), ns.modules.kicks.Test)
+	Toggle(page, "allytrinket", 0, -376, T("Trinket dos aliados"), T("Recarga do trinket PvP do grupo"), ns.modules.kicks.Trinkets)
+	Button(page, T("Testar"), 120, ns.modules.kicks.Test):SetPoint("TOPLEFT", 0, -418)
 end
 
 --- Aba da barra de informações.
@@ -1213,7 +1217,7 @@ local function Build()
 			{ T("Interface"), { { T("Visual"), BuildStyle, "style" },{ T("Retratos"), BuildGameFrames, "gameframes" }, { T("Extras"), BuildGameExtras, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
 			{ T("Aliados"), { extra.healframes, extra.party, { T("Healer"), BuildHealer, "healer" } } },
 			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates, extra.plateauras } },
-			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" } } },
+			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" }, extra.upgrade } },
 			{ T("Mapa"), { { T("Waypoints"), BuildWay, "way" }, extra.gold } } } },
 		{ T("Social e itens"), {
 			{ T("Conversa e grupos"), { extra.chatbox, { T("Mensagens"), BuildChat, "chat" }, { T("Amigos"), BuildFriends, "friends" }, extra.lfg } },

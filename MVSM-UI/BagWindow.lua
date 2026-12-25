@@ -19,6 +19,7 @@ local function Filter(button, link)
 		ns.modules.era.Tag(button, link)
 		match = match and not ns.modules.era.Hides(link)
 	end
+	if ns.Enabled("upgrade") then ns.modules.upgrade.Mark(button, link) end
 	button:SetAlpha(match and 1 or 0.2)
 end
 

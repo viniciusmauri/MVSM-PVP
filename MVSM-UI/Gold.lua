@@ -65,6 +65,11 @@ function M.Elapsed()
 	return session.time + (session.since and GetTime() - session.since or 0)
 end
 
+--- Itens da sessão atual, por chave.
+function M.SessionItems()
+	return session and session.items or {}
+end
+
 --- Totais da sessão: gold, valor do saque, reparo, líquido e por hora.
 function M.Totals()
 	if not session then return 0, 0, 0, 0, 0 end
@@ -106,6 +111,7 @@ function M.Start()
 	M.Stop()
 	session = { time = 0, since = GetTime(), gold = 0, loot = 0, repair = 0, items = {}, zone = GetZoneText() }
 	Clock()
+	M.DrawItems()
 end
 
 function M.Pause()
@@ -170,6 +176,10 @@ local function Create()
 	window.pause = Button(8, 80, M.Pause)
 	Button(92, 60, M.Start):SetText(ns.T("Zerar"))
 	Button(156, 46, function() M.Toggle() end):SetText("X")
+	local items = Button(0, 56, M.ToggleItems)
+	items:SetText(ns.T("Itens"))
+	items:ClearAllPoints()
+	items:SetPoint("TOPRIGHT", -8, -6)
 	window:Hide()
 	M.Move()
 end
@@ -178,6 +188,7 @@ function M.Move()
 	if not window then return end
 	window:ClearAllPoints()
 	window:SetPoint("CENTER", UIParent, "CENTER", ns.db.goldX, ns.db.goldY)
+	M.PlaceItems(window)
 end
 
 --- Abre ou fecha a janela; abrir sem sessão começa uma.
@@ -185,6 +196,7 @@ function M.Toggle()
 	if not window then Create() end
 	window:SetShown(not window:IsShown())
 	if window:IsShown() and not session then M.Start() else Clock() end
+	M.DrawItems()
 end
 
 local function OnMoney()
@@ -208,8 +220,11 @@ local function OnLoot(text)
 	if not session or not session.since or issecretvalue(text) then return end
 	local link, count = M.Loot(text)
 	if not link then return end
-	session.loot = session.loot + M.Price(link) * count
+	local value = M.Price(link) * count
+	session.loot = session.loot + value
+	M.AddItem(session.items, link, count, value)
 	Draw()
+	M.DrawItems()
 end
 
 -- Pontos de coleta -------------------------------------------------------------------------------
@@ -239,7 +254,10 @@ local function OnNode()
 				local position = map and C_Map.GetPlayerMapPosition(map, "player")
 				if not position then return end
 				local x, y = position:GetXY()
-				if M.AddNode(map, x, y, kind) then M.DrawMap() end
+				if M.AddNode(map, x, y, kind) then
+					M.DrawMap()
+					M.MiniRefresh()
+				end
 				return
 			end
 		end
@@ -337,6 +355,7 @@ function M.Clear()
 	if not map then return end
 	ns.db.goldNodes[map], routes[map] = nil, nil
 	M.DrawMap()
+	M.MiniRefresh()
 end
 
 --- Camada própria sobre o mapa do jogo, sem mexer nos pinos dele.
@@ -361,6 +380,7 @@ function M.Init()
 	if not ns.Enabled("gold") then return end
 	money = GetMoney()
 	Map()
+	M.MiniInit()
 	hooksecurefunc("RepairAllItems", function(guild)
 		if not guild then repairing = true end
 	end)

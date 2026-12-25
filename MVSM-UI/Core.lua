@@ -29,9 +29,11 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	statClassColor = true, itemGlow = true, slotLevel = true, slotDurability = true, slotBar = true, slotRepair = false,
 	debuffs = true, debuffSelf = true, debuffParty = false, debuffArena = true, debuffDefensive = true, debuffSize = 64, debuffY = 60,
 	healerX = 0, debuffX = 0,
+	kicks = true, allytrinket = true, kicksX = 0, kicksY = -110, trinketsX = -300, trinketsY = -40,
 	burst = true, burstSound = true, burstSize = 40, burstCount = 3, burstX = 0, burstY = 215, burstOrder = {}, burstOff = {},
 	auction = true, auctionTooltip = true, auctionSkin = true, auctionLists = {}, auctionListIndex = 1, auctionHistory = {}, auctionDuration = 2, auctionCraft = true, auctionAutoScan = false,
 	auctionScan = {}, prices = {},
+	upgrade = true, upAlert = true, upTooltip = true, upBags = true, upMode = "pvp", upWeights = {}, upX = 0, upY = -230,
 	bags = true, bagTooltip = true, bagWindow = true, inventory = {}, warband = {},
 	era = true, eraTooltip = true, eraProfessions = true, eraTag = false, eraKey = "none", eraUses = {}, eraBuild = {},
 	worldquests = true, wqMap = true, wqKinds = {}, wqSort = "time", wqX = 420, wqY = 120,
@@ -54,14 +56,14 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	healHots = true, healDispel = true, healHideGame = true, healAnySpec = false, healX = -330, healFrameY = 80,
 	plateTotems = true, plateClassIcon = true, platePointer = false, platePartyIcon = false, plateCast = true, plateCastColor = { 1, 0.6, 0.1 },
 	plateFocusColor = false, plateFocusTint = { 0.6, 0.3, 0.9 }, plateIconSize = 22, plateMinor = 60,
-	gold = true, goldMap = true, goldNodes = {}, goldLog = {}, goldX = -420, goldY = 180,
+	gold = true, goldMap = true, goldMini = true, goldItems = false, goldNodes = {}, goldLog = {}, goldX = -420, goldY = 180,
 	healerCC = true, trinketglow = true, trinketGlowCombat = true, healerText = "", healerSize = 24, healerY = 140, healerColor = 1 }
 -- Idioma do primeiro uso segue o do cliente.
 DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
 DEFAULTS.voiceLang = DEFAULTS.lang
 -- Original que faz a mesma coisa: com ele carregado, o módulo daqui fica desligado.
 local ORIGINAL = { auction = "Auctionator", healer = "MiniHealerRange", trinketglow = "MiniTrinketGlow", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates",
-	worldquests = "WorldQuestTracker", dialogue = "DialogueUI", delves = "DelveCompanion", keytimer = "WarpDeplete", healframes = "DandersFrames", move = "BlizzMove", collections = "MountJournalEnhanced", era = "ItemEra",
+	worldquests = "WorldQuestTracker", dialogue = "DialogueUI", upgrade = "Pawn", delves = "DelveCompanion", keytimer = "WarpDeplete", healframes = "DandersFrames", move = "BlizzMove", collections = "MountJournalEnhanced", era = "ItemEra",
 	conv = "Leatrix_Plus", queue = "BetterBlizzQueue", arenatime = "Capping", talents = "TalentLoadoutEx", meter = "BetterDamageMeter",
 	chatbox = "Chattynator", lfg = "PremadeGroupsFilter", regions = "PremadeRegions", party = "FrameSort", gold = "MoneyLooter" }
 
@@ -141,7 +143,7 @@ local function Command(input)
 		ns.db[cmd] = not ns.db[cmd]
 		ns.Print(cmd .. (ns.db[cmd] and ns.T(" ligado") or ns.T(" desligado")) .. ns.T(". Use /reload para aplicar."))
 	else
-		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue, /mvsm farm, /mvsm wq"))
+		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue, /mvsm farm, /mvsm wq"))
 	end
 end
 

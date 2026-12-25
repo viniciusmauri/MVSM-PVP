@@ -29,7 +29,7 @@ local function BuildDialogue(page)
 	Stepper(page, 0, -100, T("Tamanho da letra das missões"), "dialogueSize", 1, 12, 22, function()
 		if ns.Enabled("dialogue") then dialogue.Fonts() end
 	end)
-	Toggle(page, "dialogueRewards", 270, -96, T("Comparar recompensas"), T("Moeda: melhor venda. Verde: níveis a mais"))
+	Toggle(page, "dialogueRewards", 270, -96, T("Comparar recompensas"), T("Moeda: melhor venda. Verde: melhor que o seu"))
 	Note(page, 0, -150, T("Na entrega, o número marca a recompensa e a tecla principal confirma. Missão que liga o PvP ou cobra ouro só pelo botão."))
 	Note(page, 0, -190, T("Ctrl + C copia o texto da missão. Em combate as teclas ficam com o jogo."))
 	Note(page, 0, -216, T("Para aceitar e entregar sem ler, há a opção de Conveniências. Segurar Shift abre a missão normalmente."))
@@ -234,6 +234,7 @@ local function BuildGold(page)
 	local gold = ns.modules.gold
 	Module(page, "gold", T("Farm de gold"), T("Sessão, pontos de coleta e rota"), T("Abrir a sessão"), function() gold.Toggle() end)
 	Toggle(page, "goldMap", 0, -50, T("Gravar plantas e minérios no mapa"), nil, gold.DrawMap)
+	Toggle(page, "goldMini", 270, -50, T("Mostrar os pontos no minimapa"), nil, gold.MiniRefresh)
 	Button(page, T("Traçar rota desta zona"), 200, gold.MakeRoute):SetPoint("TOPLEFT", 0, -92)
 	Button(page, T("Apagar pontos desta zona"), 200, gold.Clear):SetPoint("TOPLEFT", 210, -92)
 	local source = Text(page, "GameFontDisable", 0, -130, "")
@@ -313,6 +314,74 @@ local function BuildPlateAuras(page)
 	List(-64, "plateAuraHide", T("ESCONDER: IDs das magias (Enter para salvar)"))
 	Note(page, 0, -132, T("Vale para debuffs em inimigos. O jogo não deixa filtrar buffs de inimigo por magia."))
 	Note(page, 0, -170, T("Ao esconder, desligue Meus debuffs nos inimigos na aba Ícones, para não aparecer duas vezes."))
+end
+
+--- Melhoria de itens: onde avisar, ordem e peso dos atributos e as gemas.
+local function BuildUpgrade(page)
+	local T, upgrade = ns.T, ns.modules.upgrade
+	Module(page, "upgrade", T("Melhoria de itens"), T("Compara a peça com a que você usa, na spec atual"), T("Testar aviso"), upgrade.Test)
+	Toggle(page, "upAlert", 0, -44, T("Avisar ao coletar"), T("Fora de combate e de partidas"))
+	Toggle(page, "upTooltip", 270, -44, T("Comparar no tooltip"), T("Com a gema, se houver espaço vazio"))
+	Toggle(page, "upBags", 0, -84, T("Seta nas bolsas e no banco"), nil, upgrade.Refresh)
+	Choice(page, 270, -88, 200, { { "pvp", T("Comparar para PvP") }, { "pve", T("Comparar para PvE") } }, "upMode", function()
+		upgrade.Changed()
+		page.Refresh()
+	end)
+	local title = Text(page, "GameFontNormalSmall", 0, -130, "")
+	local rows = {}
+	for i = 1, 4 do
+		local y = -148 - (i - 1) * 28
+		local row = { name = Text(page, "GameFontHighlight", 0, y - 6, ""), value = Text(page, "GameFontNormal", 206, y - 6, "") }
+		local function Step(by)
+			if not row.key then return end
+			upgrade.SetWeight(row.key, row.weight + by)
+			page.Refresh()
+		end
+		Button(page, "-", 24, function() Step(-0.05) end):SetPoint("TOPLEFT", 172, y)
+		Button(page, "+", 24, function() Step(0.05) end):SetPoint("TOPLEFT", 246, y)
+		rows[i] = row
+	end
+	Section(page, 300, -130, T("Gemas"))
+	local gems = Text(page, "GameFontHighlight", 300, -154, "")
+	gems:SetWidth(230)
+	gems:SetSpacing(4)
+	local source = Text(page, "GameFontDisable", 0, -264, "")
+	source:SetWidth(530)
+	Section(page, 0, -300, T("Colar pesos ou ordem"))
+	local paste = Input(page, -318, 300)
+	local function Apply()
+		if not upgrade.Paste(paste:GetText()) then return ns.Print(T("não entendi. Exemplo: Versatilidade > Aceleração > Maestria > Crítico.")) end
+		paste:SetText("")
+		paste:ClearFocus()
+		page.Refresh()
+	end
+	paste:SetScript("OnEnterPressed", Apply)
+	Button(page, T("Aplicar"), 80, Apply):SetPoint("TOPLEFT", 316, -317)
+	Button(page, T("Voltar ao padrão"), 130, function() upgrade.Default() page.Refresh() end):SetPoint("TOPLEFT", 402, -317)
+	Note(page, 0, -352, T("Os pesos são estimativa, com o atributo principal valendo 1. Não é simulação: efeito de berloque e bônus de conjunto ficam de fora."))
+	page.Refresh = function()
+		local spec, name, primary = upgrade.Spec()
+		title:SetText(T("Ordem dos atributos: %s"):format(name or T("sem spec")))
+		local weights = spec and upgrade.Weights(spec, primary) or {}
+		local order = {}
+		for i, stat in ipairs(upgrade.STATS) do order[i] = stat[1] end
+		table.sort(order, function(a, b)
+			if weights[a] ~= weights[b] then return (weights[a] or 0) > (weights[b] or 0) end
+			return a < b
+		end)
+		for i, row in ipairs(rows) do
+			row.key, row.weight = spec and order[i], weights[order[i]] or 0
+			row.name:SetText(upgrade.Name(order[i]))
+			row.value:SetText(("%.2f"):format(row.weight))
+		end
+		local _, gem, unique = upgrade.Describe()
+		local lines = {}
+		if unique then lines[1] = T("Uma só: %s"):format(unique) end
+		if gem then lines[#lines + 1] = T("Nos outros espaços: %s"):format(gem) end
+		gems:SetText(lines[1] and table.concat(lines, "\n") or T("Defina a ordem para ver a gema."))
+		source:SetText(upgrade.Source())
+	end
+	page.Refresh()
 end
 
 --- Alerta de burst: aparência e a ordem dos defensivos da spec em uso.
@@ -398,6 +467,7 @@ function options.Extra()
 		plates = { T("Ícones"), BuildPlatesExtra },
 		plateauras = { T("Auras por magia"), BuildPlateAuras, "plates" },
 		burst = { T("Burst"), BuildBurst, "burst" },
+		upgrade = { T("Melhoria de itens"), BuildUpgrade, "upgrade" },
 		meter = { T("Medidor de dano"), BuildMeter, "meter" },
 		chatbox = { T("Janela de chat"), BuildChatBox, "chatbox" },
 		gold = { T("Farm de gold"), BuildGold, "gold" },

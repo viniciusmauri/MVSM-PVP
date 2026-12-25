@@ -221,7 +221,7 @@ local function GreetingRows()
 end
 
 --- Quanto o item sobe em relação ao que você usa, ou nil. No par (anéis, berloques) vale o mais fraco.
-function M.Upgrade(link)
+function M.Short(link)
 	local _, _, _, place = C_Item.GetItemInfoInstant(link)
 	local level = SLOTS[place] and C_Item.GetDetailedItemLevelInfo(link)
 	if not level then return end
@@ -277,7 +277,8 @@ function M.Rewards()
 				if link and itemID and C_Item.IsItemDataCachedByID(itemID) then
 					local price = (select(11, C_Item.GetItemInfo(link)) or 0) * math.max(count or 1, 1)
 					if choice and price > bestPrice then best, bestPrice = mark, price end
-					local up = usable and M.Upgrade(link)
+					local upgrade = ns.Enabled("upgrade") and ns.modules.upgrade -- com ele, conta a spec e não só o nível
+					local up = usable and (upgrade or M).Short(link)
 					if up then mark.up:SetText("+" .. up) end
 				elseif itemID then -- ainda chegando do servidor: refaz quando chegar
 					Item:CreateFromItemID(itemID):ContinueOnItemLoad(M.Rewards)

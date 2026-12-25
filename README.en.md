@@ -22,6 +22,7 @@ Author: Mauri. Version: 1.3.0.
 
 - Voice alerts: when an arena enemy gains an important buff (offensive or defensive), it plays the corresponding sound, spoken in Portuguese or English (pick it in the Voice tab). It only announces applied auras; it does not announce casts, kicks or trinkets. The audio files are not included: generate them as shown in How to install. Without them, the alerts stay silent.
 - Burst alert: when an arena enemy has a big offensive buff up, shows the buff icon with its time, the enemy's number and your defensives that are ready, in the order you choose per spec (Burst tab). Defensives cast on an ally are marked. Information only: it never casts anything.
+- Item upgrades: compares each piece with the one you wear, for your current spec, in PvP or PvE. Alerts you when you loot a better one (outside combat), with an equip button, and marks bags, bank, tooltips and quest rewards. Shows the stat order on the character screen and the suggested gem. The initial PvP order comes from guides, dated on screen; you can change the weights or paste your own.
 - Healer out of range: writes HEALER OUT OF RANGE (HEALER FORA DE ALCANCE when the addon is set to Portuguese) in the center of the screen when the arena group healer is out of range. It only works in the arena and only if you are not the healer. It stays off automatically if another addon with the same job is active.
 - Healing frames: for groups of up to 5, only on a healer spec unless you choose otherwise. Health, incoming heals, shields, your HoTs, what you can dispel and range. To heal by clicking, use the game's own Click Casting. Off while another addon with the same job is enabled.
 - Action bars: when each bar shows, texts, and keybinds set by hovering a button. Position, size and rows stay in the game's Edit Mode.
@@ -43,7 +44,7 @@ Author: Mauri. Version: 1.3.0.
 - Damage meter: the game's own, with flat bars, a clean header and the addon's texture, font and colour.
 - Chat window: clickable links, copy chat, hide buttons, 1000 lines of history, timestamps and font size.
 - Nameplates, extras: icon on important totems, class icon, arrow on party members, colored casts, focus color, dimmed minions and the game's aura, cast, style and size settings. Totems and minions depend on what the game reveals in each place.
-- Gold farming: session with gold, loot, repair and value per hour (/mvsm farm), herb and ore spots on the map and a zone route. Prices from an auction addon if one is enabled; otherwise the last price saved by the auction module, or the vendor price.
+- Gold farming: session with gold, loot, repair and value per hour (/mvsm farm), a list of looted items with amount and value, herb and ore spots on the map and minimap, and a zone route. Prices from an auction addon if one is enabled; otherwise the last price saved by the auction module, or the vendor price.
 - World quests: list next to the windowed map (/mvsm wq) with reward, zone and time left, for the open continent or zone, with a reward filter and sorting. A click follows it in the game's tracker.
 - Dialogue and quests: in the game's NPC windows, numbered answers (1 to 9, 0), one key to accept and turn in (Space, Enter or interact), larger text, a flat background and rewards showing the best sale and the item levels gained. Ctrl + C copies the text.
 - Delves: panel (/mvsm delves) with keys and shards, the Great Vault row and today's remaining Bountiful Delves, with a click to mark the entrance; key reminder on the difficulty window. Off while another addon with the same job is enabled.
@@ -113,6 +114,7 @@ The main command is /mvsm.
 | /mvsm friends | Turns friend groups on or off. |
 | /mvsm debuffs | Turns big debuffs on or off. |
 | /mvsm burst | Turns the burst alert on or off. |
+| /mvsm upgrade | Turns item upgrades on or off. |
 | /mvsm bags | Opens the single bag window. |
 | /mvsm character | Turns the character stats and slot info on or off. |
 | /mvsm gameframes | Turns game unit frames on or off. |
@@ -147,6 +149,7 @@ The panel shows, per character: current rating, best rating, wins and matches, w
 - Barely tested in-game: most of it only in simulation, and Arena DR has not been seen in a real arena yet. The auction house module has never been opened in-game.
 - Modules stay off while a known addon with the same job is active. An addon we do not know about is not detected.
 - Voice (Portuguese or English) only announces buffs (applied auras); it does not announce casts, kicks or trinkets.
+- Item upgrades add up stats with estimated weights; this is not a simulation, and trinket effects and set bonuses are left out. In PvP, stats are estimated at the PvP item level. Specs without a verified guide start neutral.
 - The burst alert shows the buffs the game classifies as important, minus the defensives: the addon cannot read which buff it is, so one that is not a burst may appear. Not seen in a real arena yet.
 - In Midnight the game hides part of the combat data from addons. Some information depends on what the game reveals.
 - No data on players you never met: it only records ratings of players who appeared on the scoreboard of matches you played or whom you inspected with /mvsm inspect, and ratings/MMR only of your own characters.
