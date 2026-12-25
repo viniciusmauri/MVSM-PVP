@@ -8,6 +8,17 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 Author: Mauri. Version: 1.4.1.
 
+## Screenshots
+
+![Interface with the Comic book theme](media/01-interface.jpg)
+
+| | |
+|---|---|
+| ![Arena frames, in test mode](media/02-frames-de-arena.jpg)<br>Arena frames, in test mode | ![Window and portrait borders](media/03-molduras.jpg)<br>Window and portrait borders |
+| ![Theme, font and textures](media/04-visual.jpg)<br>Theme, font and textures | ![Character and stat panel](media/05-personagem.jpg)<br>Character and stat panel |
+| ![Transmog sets](media/06-conjuntos.jpg)<br>Transmog sets | ![Bags](media/07-bolsas.jpg)<br>Bags |
+| ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
 ## New in 1.4.1
 
 - About button at the top of the window, also `/mvsm about`: the idea behind the project, who made it, what's in the version and the credits.
