@@ -4,7 +4,7 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Mauri. Versão: 1.2.0.
+Autor: Mauri. Versão: 1.3.0.
 
 ## Pacotes companheiros
 
