@@ -296,7 +296,11 @@ function M.Status()
 				absorbs[bar]:SetPoint("BOTTOM", bar, "TOP", 0, 1)
 				absorbs[bar]:SetTextColor(0.6, 0.85, 1)
 			end
-			absorbs[bar]:SetText(ns.db.gfAbsorb and C_StringUtil.TruncateWhenZero(UnitGetTotalAbsorbs(set.unit)) or "")
+			if ns.db.gfAbsorb then
+				absorbs[bar]:SetText(C_StringUtil.TruncateWhenZero(UnitGetTotalAbsorbs(set.unit)))
+			else
+				absorbs[bar]:SetText("")
+			end
 		end
 		local portrait = set.portrait
 		if portrait and set.unit ~= "player" and (ns.db.gfCombatIcon or swords[portrait]) then
@@ -327,7 +331,7 @@ end
 
 --- /gg desiste da arena, se o jogo deixar.
 local function Surrender()
-	if IsActiveBattlefieldArena() and CanSurrenderArena() then
+	if IsActiveBattlefieldArena() and C_PvP.CanSurrenderArena() then
 		SurrenderArena()
 	else
 		ns.Print(ns.T("Não dá para desistir agora."))

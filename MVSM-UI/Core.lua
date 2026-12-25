@@ -54,12 +54,12 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	plateTotems = true, plateClassIcon = true, platePointer = false, platePartyIcon = false, plateCast = true, plateCastColor = { 1, 0.6, 0.1 },
 	plateFocusColor = false, plateFocusTint = { 0.6, 0.3, 0.9 }, plateIconSize = 22, plateMinor = 60,
 	gold = true, goldMap = true, goldNodes = {}, goldLog = {}, goldX = -420, goldY = 180,
-	healerText = "", healerSize = 24, healerY = 140, healerColor = 1 }
+	healerCC = true, trinketglow = true, trinketGlowCombat = true, healerText = "", healerSize = 24, healerY = 140, healerColor = 1 }
 -- Idioma do primeiro uso segue o do cliente.
 DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
 DEFAULTS.voiceLang = DEFAULTS.lang
 -- Original que faz a mesma coisa: com ele carregado, o módulo daqui fica desligado.
-local ORIGINAL = { auction = "Auctionator", healer = "MiniHealerRange", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates",
+local ORIGINAL = { auction = "Auctionator", healer = "MiniHealerRange", trinketglow = "MiniTrinketGlow", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates",
 	worldquests = "WorldQuestTracker", dialogue = "DialogueUI", delves = "DelveCompanion", keytimer = "WarpDeplete", healframes = "DandersFrames", move = "BlizzMove", collections = "MountJournalEnhanced", era = "ItemEra",
 	conv = "Leatrix_Plus", queue = "BetterBlizzQueue", arenatime = "Capping", talents = "TalentLoadoutEx", meter = "BetterDamageMeter",
 	chatbox = "Chattynator", lfg = "PremadeGroupsFilter", regions = "PremadeRegions", party = "FrameSort", gold = "MoneyLooter" }

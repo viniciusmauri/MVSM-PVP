@@ -29,6 +29,59 @@ local function Create()
 	warning:Hide()
 end
 
+local cc, sample -- contêiner do controle no healer e o ícone de teste
+
+--- Ícone e texto do aviso de healer em controle.
+local function Decorate(frame)
+	local icon = frame:CreateTexture(nil, "ARTWORK")
+	icon:SetAllPoints(frame)
+	icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+	local label = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	label:SetPoint("BOTTOM", frame, "TOP", 0, 4)
+	label:SetTextColor(1, 0.2, 0.2)
+	label:SetText(ns.T("HEALER EM CC"))
+	return icon
+end
+
+local function Place(frame)
+	frame:SetSize(48, 48)
+	frame:ClearAllPoints()
+	frame:SetPoint("CENTER", UIParent, "CENTER", ns.db.healerX, ns.db.healerY - 70)
+	frame:SetFrameStrata("HIGH")
+end
+
+--- Quem o ícone observa. O jogo desenha quando há controle: o addon não lê a aura.
+function M.CC()
+	local _, instanceType = IsInInstance()
+	local healer = ns.db.healerCC and ns.Enabled("healer") and instanceType == "arena"
+		and UnitGroupRolesAssigned("player") ~= "HEALER" and FindHealer()
+	if not healer then
+		if cc then cc:Hide() end
+		return
+	end
+	if not cc then
+		cc = CreateFrame("AuraContainer", nil, UIParent, "CustomAuraContainerTemplate")
+		cc:Hide()
+		Place(cc)
+		cc:SetUnit(healer)
+		cc:AddAuraGroup("cc", "HARMFUL|CROWD_CONTROL", {
+			maxFrameCount = 1,
+			sortMethod = AuraContainerSortMethod.AuraInstanceIDOnly,
+			sortDirection = AuraContainerSortDirection.Normal,
+			initializeFrame = function(button)
+				button:SetIcon(Decorate(button))
+				local cooldown = CreateFrame("Cooldown", nil, button, "CooldownFrameTemplate")
+				cooldown:SetAllPoints(button)
+				button:SetDurationCooldown(cooldown)
+			end,
+			layout = { elementWidth = 48, elementHeight = 48, elementSpacing = 0, lineSpacing = 0, layoutIndex = 1 },
+		})
+	end
+	cc:Hide() -- mostrar de novo relê as auras: outro healer pode cair no mesmo party1
+	cc:SetUnit(healer)
+	cc:Show()
+end
+
 --- Aplica a mensagem e a aparência escolhidas.
 function M.Style()
 	if not warning then return end
@@ -61,6 +114,15 @@ function M.Test()
 	Create()
 	M.Style()
 	testUntil = GetTime() + 4
+	if ns.db.healerCC then
+		if not sample then
+			sample = CreateFrame("Frame", nil, UIParent)
+			Decorate(sample):SetTexture(136071) -- ovelha
+		end
+		Place(sample)
+		sample:Show()
+		C_Timer.After(4, function() sample:Hide() end)
+	end
 	warning:SetAlpha(1)
 	warning:Show()
 	C_Timer.After(4.1, Update)
@@ -72,4 +134,10 @@ function M.Init()
 	Create()
 	M.Style()
 	C_Timer.NewTicker(0.3, Update)
+	local events = CreateFrame("Frame")
+	events:RegisterEvent("PLAYER_ENTERING_WORLD")
+	events:RegisterEvent("GROUP_ROSTER_UPDATE")
+	events:RegisterEvent("PLAYER_ROLES_ASSIGNED")
+	events:SetScript("OnEvent", M.CC)
+	M.CC()
 end

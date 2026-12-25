@@ -62,6 +62,7 @@ WorldQuests.lua
 KeyTimer.lua
 PlatesExtra.lua
 PlateAuras.lua
+TrinketGlow.lua
 Gold.lua
 Profiles.lua
 Minimap.lua

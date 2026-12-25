@@ -367,6 +367,7 @@ local function BuildHealer(page)
 	end
 	Text(page, "GameFontHighlight", 0, -198, T("Cor da letra"))
 	Choice(page, 142, -192, 160, colors, "healerColor", Preview)
+	Toggle(page, "healerCC", 0, -236, T("Avisar quando o healer estiver em CC"), T("Ícone e texto, só na arena"), healer.CC)
 end
 
 --- Aba dos frames de arena. Tudo vale na hora, fora de combate.
@@ -860,6 +861,9 @@ local function BuildGameExtras(page)
 	Toggle(page, "gfTrackerArena", 0, -94, T("Sem objetivos na arena"), nil, game.Tracker)
 	Toggle(page, "gfTooltipCombat", 0, -136, T("Sem dica do mundo em combate"))
 	Note(page, 0, -180, T("/gg desiste da arena quando o jogo permite."))
+	Section(page, 0, -214, T("Barras"))
+	Toggle(page, "trinketglow", 0, -232, T("Brilho no trinket pronto"), T("No botão da barra de habilidade"), ns.modules.trinketglow.Update)
+	Toggle(page, "trinketGlowCombat", 0, -274, T("Brilho só em combate"), nil, ns.modules.trinketglow.Update)
 end
 
 --- Aba da barra de informações.
