@@ -60,7 +60,7 @@ function ns.Font(text, size)
 	return text
 end
 
---- Caixa lisa com borda preta de 1 pixel; os números recuam a caixa dentro do componente.
+--- Caixa lisa com filete claro e discreto de 1 pixel; os números recuam a caixa dentro do componente.
 local function Box(frame, x1, y1, x2, y2, r, g, b, alpha)
 	local back = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
 	back:SetPoint("TOPLEFT", x1, y1)
@@ -71,7 +71,7 @@ local function Box(frame, x1, y1, x2, y2, r, g, b, alpha)
 		local line = frame:CreateTexture(nil, "BORDER")
 		line:SetPoint(side[1], back, side[1])
 		line:SetPoint(side[2], back, side[2])
-		line:SetColorTexture(0, 0, 0, 1)
+		line:SetColorTexture(1, 1, 1, 0.09)
 		if i <= 2 then PixelUtil.SetHeight(line, 1) else PixelUtil.SetWidth(line, 1) end
 		parts[i + 1] = line
 	end
@@ -83,12 +83,12 @@ local function Clear(part)
 	if type(part) == "table" then part:SetAlpha(0) end
 end
 
+--- Realce do mouse: um degrau de cinza. A cor de destaque fica para o que está escolhido ou ligado.
 local function Hover(frame, x1, y1, x2, y2)
-	local c = M.Accent()
 	local glow = frame:CreateTexture(nil, "HIGHLIGHT")
 	glow:SetPoint("TOPLEFT", x1, y1)
 	glow:SetPoint("BOTTOMRIGHT", x2, y2)
-	glow:SetColorTexture(c.r, c.g, c.b, 0.25)
+	glow:SetColorTexture(1, 1, 1, 0.08)
 	return glow
 end
 
@@ -137,8 +137,7 @@ local SKIN = {
 		if type(bar) ~= "table" then return end
 		Clear(bar.ScrollUpButton) Clear(bar.ScrollDownButton)
 		if bar.ThumbTexture then
-			local c = M.Accent()
-			bar.ThumbTexture:SetColorTexture(c.r, c.g, c.b, 0.8)
+			bar.ThumbTexture:SetColorTexture(1, 1, 1, 0.3)
 			bar.ThumbTexture:SetSize(6, 32)
 		end
 	end,

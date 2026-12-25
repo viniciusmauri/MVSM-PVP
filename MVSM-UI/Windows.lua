@@ -90,11 +90,17 @@ M.KEEP = { "choice", "bossportrait", "legionartifact", "jailerstower", "oribos",
 	"runecarving", "ui%-hud%-", "cyphersetupgrade", "loottoast", "toast%-", "reward%-green", "legacy%-tree", "qualitybar", "world%-quest", "selected" }
 -- enfeite que ajuda a ler a tela: fica, mas sem o dourado
 M.GRAY = { "redbutton", "minimal%-scrollbar", "common%-dropdown", "collapseexpand", "recipe%-header", "listexpand", "collapsibleheader",
-	"questlog%-tab", "sidetab", "ui%-scrollbar", "arrow%-", "%-divider", "questlog%-icon%-shrink", "questlog%-icon%-expand" }
+	"questlog%-tab", "sidetab", "ui%-scrollbar", "arrow%-", "minimal_sliderbar_button_", "%-divider", "questlog%-icon%-shrink", "questlog%-icon%-expand" }
 -- fundo de linha de lista: vira uma faixa clara e discreta
-M.ROW = { "buttonbackground", "searchrowbg", "_search%-rowbg", "friends%-card", "auctionhouse%-rowstripe", "auctionhouse%-nav%-button$",
-	"options_categoryheader", "ui%-achievement%-category%-background", "listitem%-bg", "looting_itemcard_bg", "communitiesfinder%-card",
+M.ROW = { "buttonbackground", "searchrowbg", "_search%-rowbg", "friends%-card", "auctionhouse%-rowstripe",
+	"ui%-achievement%-category%-background", "listitem%-bg", "looting_itemcard_bg", "communitiesfinder%-card",
 	"pet%-list%-default", "guildframe", "trainertextures" }
+-- arte de altura fixa, maior que a linha a que pertence: lisa, viraria um bloco que não acompanha a lista
+M.CLEAR = { "options_categoryheader", "auctionhouse%-nav%-button$", "auctionhouse%-nav%-button%-secondary$" }
+-- linha escolhida e linha sob o mouse: uma cor de destaque só, em todas as listas
+M.PICK = { "auctionhouse%-nav%-button.*%-select$", "auctionhouse%-ui%-row%-select$" }
+M.OVER = { "auctionhouse%-nav%-button.*%-highlight$", "auctionhouse%-ui%-row%-highlight$" }
+M.LINE = { "options_horizontaldivider" } -- separador: um filete de 1 pixel
 
 local seen = setmetatable({}, { __mode = "k" }) -- o que já foi vestido; nunca um campo no quadro do jogo
 local fonts
@@ -117,14 +123,58 @@ end
 
 local kinds = {} -- cada nome de arte só é comparado com as listas uma vez
 
---- O que fazer com uma textura: "hide", "row", "gray" ou false.
+-- vêm antes das exceções: o nome delas também tem "highlight"
+local FIRST = { { "clear", "CLEAR" }, { "pick", "PICK" }, { "over", "OVER" }, { "line", "LINE" } }
+
+--- O que fazer com uma textura: "clear", "pick", "over", "line", "hide", "row", "gray" ou false.
 function M.Kind(name)
 	local kind = kinds[name]
 	if kind == nil then
-		kind = not Match(name, M.KEEP) and (Match(name, M.HIDE) and "hide" or Match(name, M.ROW) and "row" or Match(name, M.GRAY) and "gray") or false
+		for _, entry in ipairs(FIRST) do
+			if Match(name, M[entry[2]]) then kind = entry[1] break end
+		end
+		kind = kind or not Match(name, M.KEEP) and (Match(name, M.HIDE) and "hide" or Match(name, M.ROW) and "row" or Match(name, M.GRAY) and "gray") or false
 		kinds[name] = kind
 	end
 	return kind
+end
+
+--- Troca a arte por cor lisa. Devolve false quando a arte não é desse tipo.
+local function Flat(texture, kind)
+	if kind == "row" then
+		texture:SetColorTexture(1, 1, 1, 0.05)
+	elseif kind == "clear" then
+		texture:SetColorTexture(0, 0, 0, 0) -- cor, e não alfa: o jogo repõe o alfa ao reaproveitar a linha
+	elseif kind == "pick" then
+		local c = style.Accent()
+		texture:SetColorTexture(c.r, c.g, c.b, 0.22)
+	elseif kind == "over" then
+		texture:SetColorTexture(1, 1, 1, 0.07)
+	else
+		return false
+	end
+	return true
+end
+
+--- O jogo põe a arte de novo quando a linha passa a mostrar outra coisa.
+local function Again(texture, atlas)
+	if issecretvalue(atlas) or type(atlas) ~= "string" then return end
+	Flat(texture, M.Kind(atlas:lower()))
+end
+
+local TALL = 150 -- acima disso não é linha, é o fundo de uma lista inteira
+
+--- Tipo de uma textura de linha, conforme o papel e o tamanho dela. A arte pode ser mais alta que a linha.
+local function Fit(texture)
+	local row = texture:GetParent()
+	if row then
+		if row.lock == texture or row.Lock == texture or row.icon == texture then return end -- cadeado e ícone no mesmo arquivo do fundo
+		if row.selectedTex == texture then return "pick" end
+		local height, limit = texture:GetHeight(), row:GetHeight()
+		if height > TALL then return "clear" end
+		if limit > 0 and height > limit then texture:SetHeight(limit - 1) end
+	end
+	return "row"
 end
 
 local function Paint(texture)
@@ -132,10 +182,14 @@ local function Paint(texture)
 	seen[texture] = true
 	local name = Art(texture)
 	local kind = name and M.Kind(name)
-	if kind == "hide" then
+	if kind == "row" then kind = Fit(texture) end
+	if Flat(texture, kind) then
+		hooksecurefunc(texture, "SetAtlas", Again)
+	elseif kind == "line" then
+		texture:SetColorTexture(1, 1, 1, 0.12)
+		texture:SetHeight(1)
+	elseif kind == "hide" then
 		texture:SetAlpha(0)
-	elseif kind == "row" then
-		texture:SetColorTexture(1, 1, 1, 0.05)
 	elseif kind == "gray" then
 		texture:SetDesaturated(true)
 	end
@@ -150,6 +204,10 @@ end
 
 local function Hide(part)
 	if type(part) == "table" and part.SetAlpha then part:SetAlpha(0) end
+end
+
+local function IsTexture(part)
+	return type(part) == "table" and part.GetObjectType and part:GetObjectType() == "Texture"
 end
 
 local function HideKeys(frame, ...)
@@ -178,12 +236,8 @@ end
 
 local FONTS = { GameFontNormal = "GameFontHighlight", GameFontNormalSmall = "GameFontHighlightSmall", GameFontNormalLarge = "GameFontHighlightLarge" }
 
---- Botão vermelho ou cinza do jogo, em qualquer tamanho.
-local function Button(button)
-	HideKeys(button, "Left", "Middle", "Right", "Center")
-	Hide(button:GetHighlightTexture())
-	style.Box(button, 0, 0, 0, 0)
-	style.Hover(button, 1, -1, -1, 1)
+--- Troca o texto dourado do botão pelo branco de mesmo tamanho.
+local function White(button)
 	if not fonts then
 		fonts = {}
 		for from, to in pairs(FONTS) do
@@ -192,6 +246,177 @@ local function Button(button)
 	end
 	local font = button:GetNormalFontObject()
 	if font and fonts[font] then button:SetNormalFontObject(fonts[font]) end
+end
+
+--- Botão vermelho ou cinza do jogo, em qualquer tamanho.
+local function Button(button)
+	HideKeys(button, "Left", "Middle", "Right", "Center")
+	Hide(button:GetHighlightTexture())
+	style.Box(button, 0, 0, 0, 0)
+	style.Hover(button, 1, -1, -1, 1)
+	White(button)
+end
+
+local STRETCH = { "TopLeft", "TopMiddle", "TopRight", "MiddleLeft", "MiddleMiddle", "MiddleRight", "BottomLeft", "BottomMiddle", "BottomRight" }
+
+--- Botão prateado de nove pedaços: campos de atalho e botões pequenos. O jogo usa o alfa do realce para dizer
+--- qual campo espera a tecla, então ali só a cor muda.
+local function Stretch(button)
+	HideKeys(button, unpack(STRETCH))
+	style.Box(button, 1, 0, -1, 0)
+	local c = style.Accent()
+	for alpha, glow in pairs({ [0.25] = button:GetHighlightTexture(), [0.45] = button.SelectedHighlight }) do
+		seen[glow] = true
+		glow:SetColorTexture(c.r, c.g, c.b, alpha)
+		glow:ClearAllPoints()
+		glow:SetPoint("TOPLEFT", 2, -1)
+		glow:SetPoint("BOTTOMRIGHT", -2, 1)
+	end
+	White(button)
+end
+
+local TEXT, QUIET = 0.87, 0.68 -- texto comum e texto de item não escolhido
+
+local function Tone(text, shade)
+	text:SetTextColor(shade, shade, shade)
+end
+
+--- Aba das Opções: texto no meio da caixa (o jogo o cola embaixo) e traço de destaque só na escolhida.
+local function PlainTab(tab)
+	HideKeys(tab, "Left", "Middle", "Right")
+	style.Box(tab, 0, -6, 0, 7)
+	style.Hover(tab, 1, -7, -1, 8)
+	local c = style.Accent()
+	local mark = tab:CreateTexture(nil, "ARTWORK")
+	mark:SetPoint("BOTTOMLEFT", 1, 8)
+	mark:SetPoint("BOTTOMRIGHT", -1, 8)
+	mark:SetHeight(2)
+	mark:SetColorTexture(c.r, c.g, c.b, 1)
+	local function Update()
+		local selected = tab:IsSelected() and true or false
+		mark:SetShown(selected)
+		tab.Text:ClearAllPoints()
+		tab.Text:SetPoint("CENTER")
+		Tone(tab.Text, (selected or tab:IsMouseOver()) and 1 or QUIET)
+	end
+	hooksecurefunc(tab, "OnSelected", Update)
+	tab:HookScript("OnEnter", Update)
+	tab:HookScript("OnLeave", Update)
+	Update()
+end
+
+--- Linha do menu das Opções: na escolhida, um degrau de cinza e uma barra de destaque, sem o brilho dourado.
+local function MenuRow(row)
+	local art, c = row.Texture, style.Accent()
+	local active = art:IsShown() and Art(art) == "options_list_active"
+	seen[art] = true
+	art:SetAlpha(0)
+	local fill = row:CreateTexture(nil, "BACKGROUND")
+	fill:SetAllPoints()
+	local bar = row:CreateTexture(nil, "ARTWORK")
+	bar:SetPoint("TOPRIGHT", row, "TOPLEFT") -- por fora da linha, para não cruzar com o aviso de novidade
+	bar:SetPoint("BOTTOMRIGHT", row, "BOTTOMLEFT")
+	bar:SetWidth(3)
+	bar:SetColorTexture(c.r, c.g, c.b, 1)
+	local function Update(_, selected)
+		selected = selected and true or false
+		local over = row.over and true or false
+		bar:SetShown(selected)
+		fill:SetShown(selected or over)
+		fill:SetColorTexture(1, 1, 1, selected and 0.1 or 0.05)
+		Tone(row.Label, (selected or over) and 1 or QUIET)
+	end
+	hooksecurefunc(row, "UpdateStateInternal", Update)
+	Update(row, active)
+	local sign = row.Toggle:GetNormalTexture()
+	if sign then sign:SetDesaturated(true) end
+end
+
+--- Título que abre e fecha uma seção: caixa lisa e um sinal no lugar da ponta desenhada.
+local function Section(button)
+	HideKeys(button, "Left", "Middle", "Right", "HighlightLeft", "HighlightMiddle", "HighlightRight")
+	for _, region in ipairs({ button:GetRegions() }) do
+		if IsTexture(region) and (Art(region) or ""):find("options_listexpand") then Hide(region) end
+	end
+	local bottom = button:GetHeight() > 28 and 5 or 1 -- nas Opções a caixa sobra embaixo do texto
+	style.Box(button, 0, -1, 0, bottom)
+	style.Hover(button, 1, -2, -1, bottom + 1)
+	local sign = button:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	sign:SetPoint("RIGHT", -10, bottom > 1 and 2 or 0)
+	local function Update(_, atlas)
+		if issecretvalue(atlas) or type(atlas) ~= "string" then return end
+		sign:SetText(atlas:lower():find("expanded") and "-" or "+")
+	end
+	hooksecurefunc(button.Right, "SetAtlas", Update)
+	Update(nil, Art(button.Right))
+end
+
+--- Barra deslizante: trilho fino, a parte já percorrida na cor de destaque e um puxador liso.
+local function Slider(slider)
+	HideKeys(slider, "Left", "Middle", "Right")
+	local c, thumb = style.Accent(), slider.Thumb
+	for i, layer in ipairs({ "BACKGROUND", "BORDER", "ARTWORK" }) do -- contorno, trilho e parte percorrida
+		local line = slider:CreateTexture(nil, layer)
+		line:SetPoint("LEFT", i == 1 and 0 or 1, 0)
+		if i == 3 then line:SetPoint("RIGHT", thumb, "CENTER") else line:SetPoint("RIGHT", i == 1 and 0 or -1, 0) end
+		line:SetHeight(i == 1 and 6 or 4)
+		if i == 1 then line:SetColorTexture(0, 0, 0, 1) elseif i == 2 then line:SetColorTexture(0.2, 0.2, 0.21, 1) else line:SetColorTexture(c.r, c.g, c.b, 1) end
+	end
+	thumb:SetColorTexture(0.9, 0.9, 0.9, 1)
+	thumb:SetSize(8, 16)
+end
+
+local VALUES = { "LeftText", "RightText", "TopText", "MinText", "MaxText" }
+
+--- Números em volta da barra deslizante: brancos; desligada, continua o cinza do jogo.
+local function SliderValues(frame)
+	local function Update(_, enabled)
+		if not enabled then return end
+		for _, key in ipairs(VALUES) do
+			if frame[key] then frame[key]:SetVertexColor(TEXT, TEXT, TEXT) end
+		end
+	end
+	hooksecurefunc(frame, "SetEnabled", Update)
+	Update(frame, frame.sliderEnabled ~= false)
+end
+
+--- Lista suspensa. O texto dourado de um dos modelos do jogo volta a cada mudança de estado.
+local function Dropdown(button)
+	ns.Flat(button, "dropdown")
+	if IsTexture(button.Arrow) then button.Arrow:SetDesaturated(true) end
+	if not (button.GetBackgroundAtlas and button.OnButtonStateChanged and button.Text) then return end
+	local function Update()
+		if button:IsEnabled() then Tone(button.Text, TEXT) end
+	end
+	hooksecurefunc(button, "OnButtonStateChanged", Update)
+	Update()
+end
+
+--- Seta ao lado de uma lista suspensa.
+local function Stepper(button)
+	Hide(button.Background)
+	style.Box(button, 0, 0, 0, 0)
+	style.Hover(button, 1, -1, -1, 1)
+	button.Icon:SetDesaturated(true)
+end
+
+--- Linha de opção: nome em cinza claro. Desligada, continua o cinza do jogo.
+local function OptionRow(row)
+	local function Update(_, enabled)
+		if enabled then Tone(row.Text, TEXT) end
+	end
+	hooksecurefunc(row, "DisplayEnabled", Update)
+	local _, _, blue = row.Text:GetTextColor()
+	Update(row, not issecretvalue(blue) and blue < 0.2) -- dourado: ligada
+end
+
+--- Aviso de novidade: só o texto, sem o brilho azul.
+local function NewTag(tag)
+	seen[tag.Glow] = true
+	tag.Glow:SetColorTexture(0, 0, 0, 0) -- uma animação mexe no alfa dele
+	Hide(tag.BGLabel)
+	Tone(tag.Label, TEXT)
+	tag.Label:SetShadowColor(0, 0, 0, 1)
 end
 
 --- Aba: o próprio jogo mostra e esconde as peças "Active"; a do meio vira o traço da aba escolhida.
@@ -226,20 +451,20 @@ local function Check(box)
 	end
 end
 
---- Barra de rolagem: trilho fino e puxador na cor de destaque.
+--- Barra de rolagem: puxador fino e cinza; não é informação, então não leva a cor de destaque.
 local function ScrollBar(bar)
 	Hide(bar.Backplate)
 	Hide(bar.Background)
+	HideKeys(bar, "Back", "Forward") -- setas: continuam clicáveis
 	HideKeys(bar.Track, "Begin", "Middle", "End")
 	local thumb = bar.Track.Thumb or bar.Thumb
 	if not thumb then return end
 	HideKeys(thumb, "Begin", "Middle", "End")
-	local c = style.Accent()
 	local fill = thumb:CreateTexture(nil, "ARTWORK")
 	fill:SetPoint("TOP")
 	fill:SetPoint("BOTTOM")
 	fill:SetWidth(5)
-	fill:SetColorTexture(c.r, c.g, c.b, 0.8)
+	fill:SetColorTexture(1, 1, 1, 0.3)
 end
 
 M.ScrollBar = ScrollBar
@@ -247,8 +472,7 @@ M.ScrollBar = ScrollBar
 local function OldScrollBar(bar)
 	Hide(bar.ScrollUpButton)
 	Hide(bar.ScrollDownButton)
-	local c = style.Accent()
-	bar.ThumbTexture:SetColorTexture(c.r, c.g, c.b, 0.8)
+	bar.ThumbTexture:SetColorTexture(1, 1, 1, 0.3)
 	bar.ThumbTexture:SetSize(6, 32)
 end
 
@@ -260,10 +484,6 @@ local function Item(button, icon)
 end
 
 local INPUT = { "TopLeftTex", "TopRightTex", "TopTex", "BottomLeftTex", "BottomRightTex", "BottomTex", "LeftTex", "RightTex", "MiddleTex" }
-
-local function IsTexture(part)
-	return type(part) == "table" and part.GetObjectType and part:GetObjectType() == "Texture"
-end
 
 local function IsNineSlice(frame)
 	return IsTexture(frame.TopLeftCorner) and IsTexture(frame.TopEdge)
@@ -290,9 +510,18 @@ local function Dress(frame, kind)
 			Tab(frame)
 		elseif kind == "CheckButton" then
 			if IsCheck(frame) then Check(frame) end
-		elseif kind == "DropdownButton" and IsTexture(frame.Background) then
-			ns.Flat(frame, "dropdown")
-			if IsTexture(frame.Arrow) then frame.Arrow:SetDesaturated(true) end
+		elseif (kind == "DropdownButton" or frame.IsMenuOpen) and IsTexture(frame.Background) then
+			Dropdown(frame) -- o jogo diz "Button" para esse tipo
+		elseif frame.normalAtlas and IsTexture(frame.Background) and IsTexture(frame.Icon) then
+			Stepper(frame)
+		elseif frame.UpdateStateInternal and IsTexture(frame.Texture) and frame.Label and frame.Toggle then
+			MenuRow(frame)
+		elseif IsTexture(frame.TopLeft) and IsTexture(frame.MiddleMiddle) then
+			Stretch(frame)
+		elseif frame.selectedLeftTexture and frame.OnSelected and IsTexture(frame.Left) and frame.Text then
+			PlainTab(frame)
+		elseif IsTexture(frame.Left) and IsTexture(frame.Right) and (Art(frame.Left) or ""):find("options_listexpand") then
+			Section(frame)
 		elseif IsTexture(frame.Left) and IsTexture(frame.Right) and (IsTexture(frame.Middle) or IsTexture(frame.Center)) then
 			Button(frame)
 		else
@@ -311,6 +540,16 @@ local function Dress(frame, kind)
 		ScrollBar(frame)
 	elseif kind == "Slider" and frame.ScrollUpButton and IsTexture(frame.ThumbTexture) then
 		OldScrollBar(frame)
+	elseif kind == "Slider" and IsTexture(frame.Thumb) and IsTexture(frame.Left) and IsTexture(frame.Middle) then
+		Slider(frame)
+	elseif type(frame.Slider) == "table" and frame.Back and frame.Forward and frame.RightText and frame.SetEnabled then
+		SliderValues(frame)
+	elseif frame.DisplayEnabled and frame.Text and type(frame.Tooltip) == "table" and IsTexture(frame.Tooltip.HoverBackground) then
+		OptionRow(frame)
+	elseif IsTexture(frame.ModifierWarning) and frame.Label then
+		Tone(frame.Label, TEXT) -- linha da página de atalhos
+	elseif IsTexture(frame.Glow) and frame.BGLabel and frame.Label then
+		NewTag(frame)
 	elseif kind == "ScrollFrame" and IsTexture(frame.TopLeftTex) then
 		HideKeys(frame, unpack(INPUT))
 		style.Box(frame, -4, 4, 4, -4)
@@ -380,7 +619,7 @@ local clicks = CreateFrame("Frame")
 local waiting
 
 --- Percorre de novo as janelas abertas: abas criam peças ao serem clicadas.
-local function Again()
+local function Revisit()
 	waiting = nil
 	for frame in pairs(open) do
 		if not frame:IsVisible() then
@@ -395,7 +634,7 @@ end
 local function Later()
 	if waiting then return end
 	waiting = true
-	C_Timer.After(0.1, Again)
+	C_Timer.After(0.1, Revisit)
 end
 
 --- Veste uma janela ao abrir.
