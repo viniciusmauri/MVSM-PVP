@@ -6,3 +6,5 @@
 !/MVSM-UI/
 !/MVSM-UI_BGE/
 !/MVSM-UI_Waypoint/
+# vozes da Microsoft: ficam no jogo, fora do repositório
+MVSM-UI/Sounds/
