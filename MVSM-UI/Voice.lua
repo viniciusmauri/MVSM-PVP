@@ -89,12 +89,13 @@ local function Register()
 	for i = 1, 3 do
 		for key, spells in pairs({ voiceOffensive = OFFENSIVE, voiceDefensive = DEFENSIVE }) do
 			for spellID, name in pairs(ns.db[key] and spells or {}) do
-				handles[#handles + 1] = C_UnitAuras.AddAuraSound(Enum.UnitAuraSoundTrigger.Added, {
+				local ok, handle = pcall(C_UnitAuras.AddAuraSound, Enum.UnitAuraSoundTrigger.Added, {
 					unitToken = "arena" .. i,
 					spellID = spellID,
 					soundFileName = File(name),
 					outputChannel = "Master",
 				})
+				if ok then handles[#handles + 1] = handle end
 			end
 		end
 	end
