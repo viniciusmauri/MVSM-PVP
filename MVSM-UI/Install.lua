@@ -99,7 +99,9 @@ local function Create()
 	title:SetText(T("MVSM UI: escolha os módulos"))
 
 	local entries = {}
-	for _, m in ipairs(M.list) do entries[#entries + 1] = { key = m[1], label = m[2], text = m[3] } end
+	for _, m in ipairs(M.list) do
+		if m[1] ~= "voice" or ns.modules.voice.HAS then entries[#entries + 1] = { key = m[1], label = m[2], text = m[3] } end
+	end
 	for _, m in ipairs(M.companions) do
 		if C_AddOns.DoesAddOnExist(m[1]) then
 			entries[#entries + 1] = { key = m[1], label = m[2], text = m[3], companion = true }

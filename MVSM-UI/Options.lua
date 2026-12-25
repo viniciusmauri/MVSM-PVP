@@ -1185,7 +1185,7 @@ local function Build()
 			{ T("Addon"), { { T("Geral"), BuildGeneral }, extra.profiles, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Erros"), BuildBugs, "bugs" } } },
 			{ T("Janelas"), { { T("Visual das janelas"), M.BuildWindows }, { T("Mover janelas"), M.BuildMove, "move" } } } } },
 		{ "PvP", {
-			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, { T("Voz"), BuildVoice, "voice" } } },
+			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, ns.modules.voice.HAS and { T("Voz"), BuildVoice, "voice" } or nil } },
 			{ T("Partida"), { extra.queue, extra.talents, extra.talentcodes, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats } } } } },
 		{ "PvE", {
 			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer, extra.worldquests } } } },
