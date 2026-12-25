@@ -32,6 +32,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	delves = true, delvesKey = true, delvesMap = false, delvesX = 420, delvesY = -120,
 	keytimer = true, keyDock = true, keySlot = true, keyX = 420, keyY = 100, keyBest = {},
 	windowsOff = {}, windowsQuest = true,
+	move = true, moveSave = true, moveShift = false, moveSpots = {},
 	bars = true, barSkin = true, barAlpha = 1, barModes = {}, barCombat = true, hideHotkeys = false, hideNames = false,
 	minimap = true, minimapAngle = 200, bag = true, bagRow = 6, tabAlways = false, scale = 1,
 	conv = true, convJunk = true, convRepair = true, convGuild = false, convLoot = true, convQuest = false, convDuel = false, convRelease = false,
@@ -53,7 +54,7 @@ DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
 DEFAULTS.voiceLang = DEFAULTS.lang
 -- Original que faz a mesma coisa: com ele carregado, o módulo daqui fica desligado.
 local ORIGINAL = { healer = "MiniHealerRange", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates",
-	delves = "DelveCompanion", keytimer = "WarpDeplete", healframes = "DandersFrames",
+	delves = "DelveCompanion", keytimer = "WarpDeplete", healframes = "DandersFrames", move = "BlizzMove",
 	conv = "Leatrix_Plus", queue = "BetterBlizzQueue", arenatime = "Capping", talents = "TalentLoadoutEx", meter = "BetterDamageMeter",
 	chatbox = "Chattynator", lfg = "PremadeGroupsFilter", party = "FrameSort", gold = "MoneyLooter" }
 
@@ -131,7 +132,7 @@ local function Command(input)
 		ns.db[cmd] = not ns.db[cmd]
 		ns.Print(cmd .. (ns.db[cmd] and ns.T(" ligado") or ns.T(" desligado")) .. ns.T(". Use /reload para aplicar."))
 	else
-		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold, /mvsm farm"))
+		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move, /mvsm farm"))
 	end
 end
 

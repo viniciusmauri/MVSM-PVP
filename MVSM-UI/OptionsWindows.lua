@@ -1,4 +1,4 @@
--- Aba das janelas do jogo: o visual moderno de cada grupo de telas. Usa as peças da Options.lua.
+-- Aba das janelas do jogo: o visual moderno de cada grupo de telas e o módulo de mover janelas. Usa as peças da Options.lua.
 local _, ns = ...
 
 local options = ns.modules.options
@@ -17,4 +17,15 @@ function options.BuildWindows(page)
 	end
 	kit.Note(page, 0, -322, T("ON: visual moderno. OFF: como o jogo faz. Use Aplicar (recarregar) depois de mudar."))
 	kit.Note(page, 0, -356, T("Fundo e cor de destaque ficam em Interface moderna, no topo da janela."))
+end
+
+--- Aba do módulo de mover janelas.
+function options.BuildMove(page)
+	local T = ns.T
+	kit.Module(page, "move", T("Mover janelas"), T("Arraste as janelas do jogo para onde quiser"), T("Devolver todas"),
+		function() ns.modules.move.ResetAll() end)
+	kit.Toggle(page, "moveSave", 0, -50, T("Guardar lugar e tamanho"), T("Desligado: vale até recarregar ou sair"))
+	kit.Toggle(page, "moveShift", 270, -50, T("Só mover com Shift"), T("Evita arrastar sem querer"))
+	kit.Note(page, 0, -100, T("Arraste pela barra do título. Ctrl + roda: tamanho. Ctrl + clique direito: volta ao original."))
+	kit.Note(page, 0, -134, T("Retratos, barras e minimapa ficam em Editar UI. O mapa muda de lugar, não de tamanho."))
 end

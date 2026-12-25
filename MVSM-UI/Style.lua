@@ -89,6 +89,7 @@ local function Hover(frame, x1, y1, x2, y2)
 	glow:SetPoint("TOPLEFT", x1, y1)
 	glow:SetPoint("BOTTOMRIGHT", x2, y2)
 	glow:SetColorTexture(c.r, c.g, c.b, 0.25)
+	return glow
 end
 
 local SKIN = {

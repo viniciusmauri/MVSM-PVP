@@ -39,6 +39,7 @@ Autor: Mauri. Versão: 1.2.0.
 - Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), pontos de plantas e minérios no mapa e rota da zona. Preços de um addon de leilões, se houver um ligado; sem eles, do último preço visto na aba Leilões ou do vendedor.
 - Delves: painel (/mvsm delves) com chaves e fragmentos, linha do Great Vault e as Bountiful que faltam hoje, com clique para marcar a entrada; aviso de chaves na janela de dificuldade. Desliga sozinho com outro addon de mesma função ativo.
 - Mítica+: cronômetro com cortes de +2 e +3, tempo de cada chefe comparado à sua melhor corrida, mortes e tropas inimigas, no lugar do bloco do jogo; põe a pedra no pedestal. Desliga sozinho com outro addon de mesma função ativo.
+- Mover janelas: arraste as janelas do jogo, mude o tamanho com Ctrl + roda e volte ao original com Ctrl + clique direito. O lugar fica guardado. Não mexe nas que o Modo de Edição já controla.
 - Perfis de um clique para DPS e healer: acertam o jogo e o addon para PvP e guardam o que você tinha para voltar.
 - Mensagens: guarda até 30 conversas de sussurro (personagem e Battle.net) e responde pela janela. Textos que o jogo esconde dentro de instâncias não são guardados. Desliga sozinho com outro addon de mesma função ativo.
 - Amigos: lista por grupos, usando a anotação "texto#Grupo", com sussurrar, convidar e editar grupos. Desliga sozinho com outro addon de mesma função ativo.
@@ -62,7 +63,7 @@ Textura, cor da vida e moldura escura são escolhidas uma vez só, na aba Identi
 
 ## Interface moderna
 
-O botão Interface moderna, no topo da janela do addon, deixa a interface do jogo escura e lisa: janelas, botões, abas, listas, caixas de texto, tooltips, menus e avisos, além do menu do jogo. Dá para escolher a cor de destaque e a transparência. Em Geral > Janelas dá para desligar tudo ou só um grupo de janelas. As janelas são vestidas quando abrem, fora de combate, e nada roda com elas fechadas. Desliga sozinho com outro addon de visual completo ativo.
+O botão Interface moderna, no topo da janela do addon, deixa a interface do jogo escura e lisa: janelas, botões, abas, listas, caixas de texto, tooltips, menus e avisos, além do menu do jogo. Dá para escolher a cor de destaque e a transparência. Em Geral > Janelas dá para desligar tudo ou só um grupo de janelas. As janelas são vestidas quando abrem, fora de combate, e nada roda com elas fechadas. O menu do MVSM BGE usa o mesmo visual, sem mudar as opções nem o menu de outros addons. Desliga sozinho com outro addon de visual completo ativo.
 
 ## Requisitos
 

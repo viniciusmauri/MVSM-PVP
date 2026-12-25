@@ -24,6 +24,7 @@ M.list = {
 	{ "gameframes", "Retratos do jogo", "Jogador, alvo e foco" },
 	{ "style", "Identidade visual", "Vale para a interface toda" },
 	{ "modern", "Interface moderna", "Janelas e menu escuros e lisos" },
+	{ "move", "Mover janelas", "Arraste as janelas do jogo para onde quiser" },
 	{ "combattext", "Texto de combate", "Fonte e números de dano e cura" },
 	{ "infobar", "Barra de informações", "Topo ou rodapé da tela" },
 	{ "character", "Atributos do personagem", "Painel ao lado da janela" },

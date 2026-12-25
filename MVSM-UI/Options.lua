@@ -1135,7 +1135,7 @@ local function Build()
 	for _, section in ipairs({
 		{ T("Geral"), {
 			{ T("Addon"), { { T("Geral"), BuildGeneral }, extra.profiles, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Erros"), BuildBugs, "bugs" } } },
-			{ T("Janelas"), { { T("Janelas"), M.BuildWindows } } } } },
+			{ T("Janelas"), { { T("Visual das janelas"), M.BuildWindows }, { T("Mover janelas"), M.BuildMove, "move" } } } } },
 		{ "PvP", {
 			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, { T("Voz"), BuildVoice, "voice" } } },
 			{ T("Partida"), { extra.queue, extra.talents, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats } } } } },

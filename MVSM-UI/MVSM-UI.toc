@@ -33,6 +33,8 @@ GameFrames.lua
 InfoBar.lua
 Style.lua
 Windows.lua
+MoveWindows.lua
+BgeMenu.lua
 Media.lua
 CombatText.lua
 AddonList.lua

@@ -39,6 +39,7 @@ Author: Mauri. Version: 1.2.0.
 - Gold farming: session with gold, loot, repair and value per hour (/mvsm farm), herb and ore spots on the map and a zone route. Prices from an auction addon if one is enabled; otherwise the last price seen in the Auctions tab, or the vendor price.
 - Delves: panel (/mvsm delves) with keys and shards, the Great Vault row and today's remaining Bountiful Delves, with a click to mark the entrance; key reminder on the difficulty window. Off while another addon with the same job is enabled.
 - Mythic+: timer with +2 and +3 cutoffs, each boss time compared to your best run, deaths and enemy forces, in place of the game's block; slots the keystone. Off while another addon with the same job is enabled.
+- Move windows: drag the game windows, resize with Ctrl + wheel and go back with Ctrl + right-click. The place is remembered. Leaves alone what Edit Mode already controls.
 - One-click profiles for DPS and healer: set up the game and the addon for PvP and keep what you had so you can go back.
 - Messages: keeps up to 30 whisper conversations (character and Battle.net) and replies from the window. Text the game hides inside instances is not stored. Off while another addon with the same job is enabled.
 - Friends: list by groups using the "text#Group" friend note, with whisper, invite and group editing. Off while another addon with the same job is enabled.
@@ -62,7 +63,7 @@ Bar texture, health color and dark borders are set once, in the Visual identity 
 
 ## Modern interface
 
-The Modern interface button at the top of the addon window gives the game interface a dark flat look: windows, buttons, tabs, lists, text boxes, tooltips, menus and popups, plus the micro menu. You can pick the accent color and the opacity. General > Windows turns off everything or a single group of windows. Windows are styled when they open, out of combat, and nothing runs while they are closed. Off while another full interface skin is enabled.
+The Modern interface button at the top of the addon window gives the game interface a dark flat look: windows, buttons, tabs, lists, text boxes, tooltips, menus and popups, plus the micro menu. You can pick the accent color and the opacity. General > Windows turns off everything or a single group of windows. Windows are styled when they open, out of combat, and nothing runs while they are closed. The MVSM BGE menu uses the same look, with its options and other addons' menus untouched. Off while another full interface skin is enabled.
 
 ## Requirements
 

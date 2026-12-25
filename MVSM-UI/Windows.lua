@@ -45,6 +45,7 @@ M.GROUPS = {
 		"TicketStatusFrame" } },
 	{ "menu", "Menus de opções e clique direito", {} },
 	{ "tooltip", "Tooltips", {} },
+	{ "bge", "Menu do MVSM BGE", {} },
 	{ "other", "Todas as outras janelas", {} },
 }
 
@@ -359,6 +360,8 @@ end
 function Walk(frame)
 	if frame:IsForbidden() then return end
 	local kind = frame:GetObjectType()
+	-- peça de menu dividida entre vários addons (AceGUI): vestida aqui, mudaria o menu dos outros
+	if type(frame.obj) == "table" and frame.obj.frame == frame then return end
 	if SKIP[kind] or kind == "ScrollFrame" and frame.GetCanvasScale or style.done[frame] then return end -- mapa, cena ou componente do próprio addon
 	if not seen[frame] then
 		seen[frame] = true
