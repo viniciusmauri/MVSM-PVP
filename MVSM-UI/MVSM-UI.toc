@@ -42,7 +42,9 @@ Media.lua
 CombatText.lua
 AddonList.lua
 Wardrobe.lua
+AuctionPrices.lua
 Auction.lua
+AuctionCraft.lua
 Convenience.lua
 Dialogue.lua
 Queue.lua

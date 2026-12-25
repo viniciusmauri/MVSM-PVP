@@ -16,10 +16,10 @@ M.TEXTURES = {
 }
 -- posições de texto na barra de vida (chave da opção, ponto de ancoragem, x, y)
 M.SLOTS = {
-	{ "textTopLeft", "TOPLEFT", 6, -5 },
+	{ "textTopLeft", "TOPLEFT", 6, -3 },
 	{ "textBottomLeft", "BOTTOMLEFT", 6, 5 },
 	{ "textRight", "RIGHT", -6, 0 },
-	{ "textCenter", "CENTER", 0, 0 },
+	{ "textCenter", "CENTER", 0, -4 }, -- abaixo do nome, para não encostar
 }
 M.CONTENTS = { "none", "name", "spec", "percent", "health", "full", "number" }
 

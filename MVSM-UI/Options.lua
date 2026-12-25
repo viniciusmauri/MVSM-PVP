@@ -284,8 +284,12 @@ local function BuildAuction(page)
 	Module(page, "auction", T("Casa de leilões"), T("Listas, venda e preços no tooltip"), T("Testar"),
 		function() ns.modules.auction.Test() end)
 	Toggle(page, "auctionTooltip", 0, -44, T("Último preço visto no tooltip"))
-	Toggle(page, "auctionSkin", 0, -76, T("Visual do addon no Auctionator"))
-	Note(page, 0, -116, T("O painel abre ao lado da casa de leilões. Comprar usa a tela do jogo; nada é postado ou cancelado sem o seu clique."))
+	Toggle(page, "auctionCraft", 0, -84, T("Custo e lucro nas receitas"), T("Na janela de profissões; clique cria a lista"))
+	Toggle(page, "auctionAutoScan", 0, -124, T("Busca completa ao abrir"), T("Só com preços de mais de 6 horas"))
+	Toggle(page, "auctionSkin", 0, -164, T("Visual do addon no Auctionator"))
+	Note(page, 0, -212, T("O painel abre ao lado da casa de leilões. Comprar usa a tela do jogo; nada é postado ou cancelado sem o seu clique."))
+	Note(page, 0, -250, T("A busca completa lê a casa de leilões por páginas, no ritmo que o jogo libera. Ficam guardados até 30 mil itens por reino, em 3 reinos."))
+	Note(page, 0, -288, T("Na busca, um nome entre aspas procura o nome exato."))
 end
 
 --- Aba do DR da arena.
@@ -534,11 +538,12 @@ local function BuildPlates(page)
 		local name = entry[1]
 		if C_CVar.GetCVar(name) ~= nil then
 			Text(page, "GameFontHighlight", 0, y - 6, T(entry[2]))
-			local value = Text(page, "GameFontNormal", 146, y - 6, C_CVar.GetCVar(name))
+			local function Shown() return ("%.1f"):format(tonumber(C_CVar.GetCVar(name)) or 1) end
+			local value = Text(page, "GameFontNormal", 146, y - 6, Shown())
 			local function Change(direction)
 				local new = (tonumber(C_CVar.GetCVar(name)) or 1) + direction * 0.1
 				plates.SetCVar(name, ("%.1f"):format(math.min(2, math.max(0.5, new))))
-				value:SetText(C_CVar.GetCVar(name))
+				value:SetText(Shown())
 			end
 			Button(page, "-", 24, function() Change(-1) end):SetPoint("TOPLEFT", 112, y)
 			Button(page, "+", 24, function() Change(1) end):SetPoint("TOPLEFT", 196, y)

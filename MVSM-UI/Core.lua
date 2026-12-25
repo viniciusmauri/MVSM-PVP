@@ -28,7 +28,8 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	statClassColor = true, itemGlow = true, slotLevel = true, slotDurability = true, slotBar = true, slotRepair = false,
 	debuffs = true, debuffSelf = true, debuffParty = false, debuffArena = true, debuffDefensive = true, debuffSize = 64, debuffY = 60,
 	healerX = 0, debuffX = 0,
-	auction = true, auctionTooltip = true, auctionSkin = true, auctionList = {}, auctionDuration = 2, prices = {},
+	auction = true, auctionTooltip = true, auctionSkin = true, auctionLists = {}, auctionListIndex = 1, auctionHistory = {}, auctionDuration = 2, auctionCraft = true, auctionAutoScan = false,
+	auctionScan = {}, prices = {},
 	bags = true, bagTooltip = true, bagWindow = true, inventory = {}, warband = {},
 	era = true, eraTooltip = true, eraProfessions = true, eraTag = false, eraKey = "none", eraUses = {}, eraBuild = {},
 	worldquests = true, wqMap = true, wqKinds = {}, wqSort = "time", wqX = 420, wqY = 120,
@@ -57,7 +58,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
 DEFAULTS.voiceLang = DEFAULTS.lang
 -- Original que faz a mesma coisa: com ele carregado, o módulo daqui fica desligado.
-local ORIGINAL = { healer = "MiniHealerRange", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates",
+local ORIGINAL = { auction = "Auctionator", healer = "MiniHealerRange", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates",
 	worldquests = "WorldQuestTracker", dialogue = "DialogueUI", delves = "DelveCompanion", keytimer = "WarpDeplete", healframes = "DandersFrames", move = "BlizzMove", collections = "MountJournalEnhanced", era = "ItemEra",
 	conv = "Leatrix_Plus", queue = "BetterBlizzQueue", arenatime = "Capping", talents = "TalentLoadoutEx", meter = "BetterDamageMeter",
 	chatbox = "Chattynator", lfg = "PremadeGroupsFilter", regions = "PremadeRegions", party = "FrameSort", gold = "MoneyLooter" }

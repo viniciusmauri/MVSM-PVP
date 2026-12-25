@@ -27,9 +27,7 @@ function M.Price(link)
 		if ok and price then return price end
 	end
 	-- último preço que a aba Leilões do addon viu neste reino
-	local seen = ns.db.prices and ns.db.prices[GetRealmName()]
-	local entry = seen and seen[C_Item.GetItemInfoInstant(link)]
-	return entry and entry[1] or vendor or 0
+	return ns.prices.Seen((C_Item.GetItemInfoInstant(link))) or vendor or 0
 end
 
 --- De onde os preços estão vindo, para a janela.
