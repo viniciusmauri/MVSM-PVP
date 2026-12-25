@@ -286,6 +286,35 @@ local function BuildPlatesExtra(page)
 	end
 end
 
+--- Listas de magias das placas.
+local function BuildPlateAuras(page)
+	local T = ns.T
+	local auras = ns.modules.plateauras
+	local function List(y, key, title)
+		Section(page, 0, y, title)
+		local box = CreateFrame("EditBox", nil, page)
+		box:SetSize(500, 24)
+		box:SetPoint("TOPLEFT", 0, y - 18)
+		box:SetFontObject("GameFontHighlight")
+		box:SetAutoFocus(false)
+		box:SetTextInsets(6, 6, 0, 0)
+		local back = box:CreateTexture(nil, "BACKGROUND")
+		back:SetAllPoints()
+		back:SetColorTexture(0, 0, 0, 0.45)
+		box:SetText(ns.db[key])
+		box:SetScript("OnEnterPressed", function()
+			ns.db[key] = strtrim(box:GetText() or "")
+			auras.Refresh()
+			box:ClearFocus()
+		end)
+		box:SetScript("OnEscapePressed", function() box:SetText(ns.db[key]) box:ClearFocus() end)
+	end
+	List(0, "plateAuraWatch", T("DESTACAR: IDs das magias (Enter para salvar)"))
+	List(-64, "plateAuraHide", T("ESCONDER: IDs das magias (Enter para salvar)"))
+	Note(page, 0, -132, T("Vale para debuffs em inimigos. O jogo não deixa filtrar buffs de inimigo por magia."))
+	Note(page, 0, -170, T("Ao esconder, desligue Meus debuffs nos inimigos na aba Ícones, para não aparecer duas vezes."))
+end
+
 local function BuildProfiles(page)
 	local T = ns.T
 	local profiles = ns.modules.profiles
@@ -318,6 +347,7 @@ function options.Extra()
 		healframes = { T("Frames de cura"), BuildHealFrames, "healframes" },
 		lfg = { T("Filtro de grupos"), BuildLfg, "lfg" },
 		plates = { T("Ícones"), BuildPlatesExtra },
+		plateauras = { T("Auras por magia"), BuildPlateAuras, "plates" },
 		meter = { T("Medidor de dano"), BuildMeter, "meter" },
 		chatbox = { T("Janela de chat"), BuildChatBox, "chatbox" },
 		gold = { T("Farm de gold"), BuildGold, "gold" },

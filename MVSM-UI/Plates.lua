@@ -147,6 +147,7 @@ local function Update(unit)
 	M.Style(set, mark, ArenaNumber(unit))
 	Health(set, unit)
 	ns.modules.platesextra.Update(plate.UnitFrame, unit, enemy)
+	ns.modules.plateauras.Update(plate.UnitFrame, unit, enemy)
 end
 
 --- Redesenha todas as placas visíveis.

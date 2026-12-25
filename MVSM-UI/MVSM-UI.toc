@@ -61,6 +61,7 @@ Delves.lua
 WorldQuests.lua
 KeyTimer.lua
 PlatesExtra.lua
+PlateAuras.lua
 Gold.lua
 Profiles.lua
 Minimap.lua

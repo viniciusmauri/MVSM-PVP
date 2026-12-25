@@ -851,6 +851,17 @@ local function BuildGameFrames(page)
 	Note(page, 0, -394, T("Cor, textura e moldura: aba Identidade visual."))
 end
 
+--- Extras de combate dos retratos e da tela.
+local function BuildGameExtras(page)
+	local T = ns.T
+	local game = ns.modules.gameframes
+	Toggle(page, "gfAbsorb", 0, -10, T("Valor do escudo na vida"), T("Jogador, alvo e foco"), game.Status)
+	Toggle(page, "gfCombatIcon", 0, -52, T("Espadas em alvo e foco"), T("Quando estão em combate"), game.Status)
+	Toggle(page, "gfTrackerArena", 0, -94, T("Sem objetivos na arena"), nil, game.Tracker)
+	Toggle(page, "gfTooltipCombat", 0, -136, T("Sem dica do mundo em combate"))
+	Note(page, 0, -180, T("/gg desiste da arena quando o jogo permite."))
+end
+
 --- Aba da barra de informações.
 local function BuildInfoBar(page)
 	local T = ns.T
@@ -1195,9 +1206,9 @@ local function Build()
 		{ "PvE", {
 			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer, extra.worldquests } } } },
 		{ T("Na tela"), {
-			{ T("Interface"), { { T("Visual"), BuildStyle, "style" },{ T("Retratos"), BuildGameFrames, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
+			{ T("Interface"), { { T("Visual"), BuildStyle, "style" },{ T("Retratos"), BuildGameFrames, "gameframes" }, { T("Extras"), BuildGameExtras, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
 			{ T("Aliados"), { extra.healframes, extra.party, { T("Healer"), BuildHealer, "healer" } } },
-			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates } },
+			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates, extra.plateauras } },
 			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" } } },
 			{ T("Mapa"), { { T("Waypoints"), BuildWay, "way" }, extra.gold } } } },
 		{ T("Social e itens"), {

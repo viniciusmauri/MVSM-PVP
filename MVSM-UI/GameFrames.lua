@@ -39,7 +39,7 @@ function M.Frames()
 			portrait = Child(box, unit == "player" and "PlayerPortrait" or "Portrait"),
 			hide = {
 				gfHidePvp = { Child(context, "PvpIcon"), Child(context, "PVPIcon"), Child(context, "PrestigePortrait"),
-					Child(context, "PrestigeBadge") },
+					Child(context, "PrestigeBadge"), unit == "player" and PlayerPVPTimerText or nil },
 				gfHideLevel = { unit == "player" and PlayerLevelText or Child(content, "LevelText") },
 				gfHideName = { unit == "player" and PlayerName or Child(content, "Name") },
 				gfHideLeader = { Child(context, "LeaderIcon") },
@@ -282,6 +282,58 @@ local function CastTimer(bar, unit)
 	end)
 end
 
+local absorbs = setmetatable({}, { __mode = "k" }) -- barra -> texto
+local swords = setmetatable({}, { __mode = "k" }) -- retrato -> ícone
+
+--- Escudo de absorção escrito na vida e espadas em alvo ou foco em combate.
+function M.Status()
+	if not M.running then return end
+	for _, set in ipairs(M.Frames()) do
+		local bar = set.health
+		if bar and (ns.db.gfAbsorb or absorbs[bar]) then
+			if not absorbs[bar] then
+				absorbs[bar] = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+				absorbs[bar]:SetPoint("BOTTOM", bar, "TOP", 0, 1)
+				absorbs[bar]:SetTextColor(0.6, 0.85, 1)
+			end
+			absorbs[bar]:SetText(ns.db.gfAbsorb and C_StringUtil.TruncateWhenZero(UnitGetTotalAbsorbs(set.unit)) or "")
+		end
+		local portrait = set.portrait
+		if portrait and set.unit ~= "player" and (ns.db.gfCombatIcon or swords[portrait]) then
+			if not swords[portrait] then
+				local icon = set.frame:CreateTexture(nil, "OVERLAY", nil, 7)
+				icon:SetTexture("Interface\\CharacterFrame\\UI-StateIcon")
+				icon:SetTexCoord(0.5, 1, 0, 0.49)
+				icon:SetSize(28, 28)
+				icon:SetPoint("LEFT", portrait, "RIGHT", -6, 0)
+				swords[portrait] = icon
+			end
+			swords[portrait]:SetShown(ns.db.gfCombatIcon and UnitAffectingCombat(set.unit) and true or false)
+		end
+	end
+end
+
+--- Esconde o rastreador de objetivos na arena (só some da tela; fora dela volta).
+local trackerHidden
+function M.Tracker()
+	if not ObjectiveTrackerFrame then return end
+	local _, instanceType = IsInInstance()
+	local hide = M.running and ns.db.gfTrackerArena and instanceType == "arena"
+	if hide or trackerHidden then
+		ObjectiveTrackerFrame:SetAlpha(hide and 0 or 1)
+		trackerHidden = hide or nil
+	end
+end
+
+--- /gg desiste da arena, se o jogo deixar.
+local function Surrender()
+	if IsActiveBattlefieldArena() and CanSurrenderArena() then
+		SurrenderArena()
+	else
+		ns.Print(ns.T("Não dá para desistir agora."))
+	end
+end
+
 --- Liga os ajustes e reaplica quando o jogo redesenha os frames.
 function M.Init()
 	if not ns.Enabled("gameframes") then return end
@@ -299,7 +351,21 @@ function M.Init()
 	events:SetScript("OnEvent", function()
 		M.Refresh()
 		M.Scale()
+		M.Status()
+		M.Tracker()
 	end)
+	local status = CreateFrame("Frame")
+	status:RegisterEvent("UNIT_ABSORB_AMOUNT_CHANGED")
+	status:RegisterEvent("UNIT_FLAGS")
+	status:SetScript("OnEvent", function(_, _, unit)
+		if unit == "player" or unit == "target" or unit == "focus" then M.Status() end
+	end)
+	-- dica do mundo (dono é a tela, não um botão) some em combate
+	GameTooltip:HookScript("OnShow", function(tooltip)
+		if ns.db.gfTooltipCombat and InCombatLockdown() and tooltip:GetOwner() == UIParent then tooltip:Hide() end
+	end)
+	SLASH_MVSMGG1 = "/gg"
+	SlashCmdList.MVSMGG = Surrender
 	-- o jogo repinta a barra e o retrato por conta própria
 	for _, name in ipairs({ "UnitFrameHealthBar_Update", "UnitFramePortrait_Update", "UnitFrameManaBar_UpdateType" }) do
 		if _G[name] then
@@ -314,4 +380,6 @@ function M.Init()
 	if DefaultCompactUnitFrameSetup then hooksecurefunc("DefaultCompactUnitFrameSetup", Compact) end
 	M.Refresh()
 	M.Scale()
+	M.Status()
+	M.Tracker()
 end

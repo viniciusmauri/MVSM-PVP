@@ -15,6 +15,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	gameframes = true, gfPortrait = "game", gfCastTimer = false,
 	gfScalePlayer = 100, gfScaleTarget = 100, gfScaleFocus = 100, gfHidePvp = false, gfHideLevel = false, gfHideName = false,
 	gfHideLeader = false, gfHideGroup = false, gfHideRole = false, gfHideGlow = false, gfHideHits = false, gfHideReputation = false,
+	gfTrackerArena = false, gfTooltipCombat = false, gfAbsorb = false, gfCombatIcon = false, plateAuraWatch = "", plateAuraHide = "",
 	infobar = true, infoBottom = false, infoCenter = false, infoHidden = {},
 	bugs = true, bugLog = {}, bugSound = true, bugChat = true, bugPopup = false, bugSession = 0,
 	style = true, styleFont = 0, styleTexture = 0, styleDark = 0, styleAccent = "class", styleColor = { 0.1, 0.8, 0.6 },
