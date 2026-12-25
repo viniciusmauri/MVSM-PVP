@@ -9,6 +9,7 @@ M.list = {
 	{ "healer", "Healer fora de alcance", "Texto no meio da tela" },
 	{ "voice", "Avisos por voz", "Fala os buffs dos inimigos" },
 	{ "debuffs", "Debuffs grandes", "CC em ícone grande" },
+	{ "burst", "Alerta de burst", "Inimigo com ofensivo grande e o que usar" },
 	{ "dr", "DR da arena", "Diminishing returns nas placas" },
 	{ "plates", "Nameplates", "Texto, número e alvo" },
 	{ "queue", "Fila de PvP", "Espera e contagem para aceitar" },

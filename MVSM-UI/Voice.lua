@@ -67,6 +67,7 @@ local DEFENSIVE = {
 
 local M = {}
 ns.modules.voice = M
+M.OFFENSIVE = OFFENSIVE -- o alerta de burst usa a mesma lista
 
 -- o pacote público sai sem os áudios e sem este campo no .toc: aí o módulo some
 M.HAS = C_AddOns.GetAddOnMetadata("MVSM-UI", "X-Voices") ~= nil

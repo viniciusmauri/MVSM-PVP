@@ -21,6 +21,7 @@ Author: Mauri. Version: 1.3.0.
 ## What the addon does
 
 - Voice alerts: when an arena enemy gains an important buff (offensive or defensive), it plays the corresponding sound, spoken in Portuguese or English (pick it in the Voice tab). It only announces applied auras; it does not announce casts, kicks or trinkets. The audio files are not included: generate them as shown in How to install. Without them, the alerts stay silent.
+- Burst alert: when an arena enemy has a big offensive buff up, shows the buff icon with its time, the enemy's number and your defensives that are ready, in the order you choose per spec (Burst tab). Defensives cast on an ally are marked. Information only: it never casts anything.
 - Healer out of range: writes HEALER OUT OF RANGE (HEALER FORA DE ALCANCE when the addon is set to Portuguese) in the center of the screen when the arena group healer is out of range. It only works in the arena and only if you are not the healer. It stays off automatically if another addon with the same job is active.
 - Healing frames: for groups of up to 5, only on a healer spec unless you choose otherwise. Health, incoming heals, shields, your HoTs, what you can dispel and range. To heal by clicking, use the game's own Click Casting. Off while another addon with the same job is enabled.
 - Action bars: when each bar shows, texts, and keybinds set by hovering a button. Position, size and rows stay in the game's Edit Mode.
@@ -111,6 +112,7 @@ The main command is /mvsm.
 | /mvsm chat | Turns message storage on or off. |
 | /mvsm friends | Turns friend groups on or off. |
 | /mvsm debuffs | Turns big debuffs on or off. |
+| /mvsm burst | Turns the burst alert on or off. |
 | /mvsm bags | Opens the single bag window. |
 | /mvsm character | Turns the character stats and slot info on or off. |
 | /mvsm gameframes | Turns game unit frames on or off. |
@@ -145,6 +147,7 @@ The panel shows, per character: current rating, best rating, wins and matches, w
 - Barely tested in-game: most of it only in simulation, and Arena DR has not been seen in a real arena yet. The auction house module has never been opened in-game.
 - Modules stay off while a known addon with the same job is active. An addon we do not know about is not detected.
 - Voice (Portuguese or English) only announces buffs (applied auras); it does not announce casts, kicks or trinkets.
+- The burst alert shows the buffs the game classifies as important, minus the defensives: the addon cannot read which buff it is, so one that is not a burst may appear. Not seen in a real arena yet.
 - In Midnight the game hides part of the combat data from addons. Some information depends on what the game reveals.
 - No data on players you never met: it only records ratings of players who appeared on the scoreboard of matches you played or whom you inspected with /mvsm inspect, and ratings/MMR only of your own characters.
 - Voice sounds are not included: they must be generated on your computer.

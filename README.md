@@ -21,6 +21,7 @@ Autor: Mauri. Versão: 1.3.0.
 ## O que o addon faz
 
 - Avisos por voz: quando um inimigo da arena ganha um buff importante (ofensivo ou defensivo), toca o som correspondente, falado em português ou em inglês (escolha na aba Voz). Só anuncia auras aplicadas; não anuncia casts, kicks nem trinket. Os áudios não vêm incluídos: gere como mostra Como instalar. Sem eles, os avisos ficam mudos.
+- Alerta de burst: quando um inimigo da arena está com um buff ofensivo grande, mostra o ícone do buff com o tempo, o número dele e os seus defensivos prontos, na ordem que você escolhe por spec (aba Burst). Defensivos que vão num aliado aparecem marcados. Só informa: não usa magia nenhuma.
 - Healer fora de alcance: escreve HEALER FORA DE ALCANCE no centro da tela quando o healer do grupo de arena está fora de alcance. Só funciona na arena e só se você não for o healer. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Frames de cura: para grupos de até 5, só em spec de healer, a menos que você escolha outra coisa. Vida, cura a caminho, escudo, seus HoTs, o que você dissipa e alcance. Para curar com o clique, use o Click Casting do próprio jogo. Desliga sozinho com outro addon de mesma função ativo.
 - Barras de ação: quando cada barra aparece, textos e atalhos definidos com o mouse sobre o botão. Posição, tamanho e linhas continuam no Modo de Edição do jogo.
@@ -111,6 +112,7 @@ O comando principal é /mvsm.
 | /mvsm chat | Liga ou desliga o guardador de mensagens. |
 | /mvsm friends | Liga ou desliga os grupos de amigos. |
 | /mvsm debuffs | Liga ou desliga os debuffs grandes. |
+| /mvsm burst | Liga ou desliga o alerta de burst. |
 | /mvsm bags | Abre a janela única de bolsas. |
 | /mvsm character | Liga ou desliga os atributos e o nível nas peças. |
 | /mvsm gameframes | Liga ou desliga os retratos do jogo. |
@@ -145,6 +147,7 @@ O painel mostra, por personagem: rating atual, melhor rating, vitórias e partid
 - Foi pouco testado dentro do jogo: a maior parte só em simulação, e o DR ainda não foi visto numa arena. O módulo da casa de leilões nunca foi aberto no jogo.
 - Os módulos ficam desligados enquanto um addon conhecido com a mesma função estiver ativo. Um addon que não conhecemos não é detectado.
 - A voz (português ou inglês) só anuncia buffs (auras aplicadas); não anuncia casts, kicks nem trinket.
+- O alerta de burst mostra os buffs que o jogo classifica como importantes, sem os defensivos: o addon não pode ler qual é o buff, então algum que não seja burst pode aparecer. Ainda não foi visto numa arena.
 - Em Midnight, o jogo esconde dos addons parte dos dados de combate. Algumas informações dependem do que o jogo revela.
 - Não guarda dados de jogadores que você nunca encontrou: só registra rating de quem apareceu no placar de partidas que você jogou ou de quem você inspecionou com /mvsm inspect, e rating/MMR só dos seus próprios personagens.
 - Os áudios da voz não vêm incluídos: precisam ser gerados no seu computador.

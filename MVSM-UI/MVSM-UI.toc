@@ -25,6 +25,7 @@ Pulse.lua
 Messages.lua
 Friends.lua
 Debuffs.lua
+Burst.lua
 DR.lua
 Bags.lua
 Era.lua

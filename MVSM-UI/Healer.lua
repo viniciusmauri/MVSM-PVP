@@ -46,7 +46,7 @@ end
 local function Place(frame)
 	frame:SetSize(48, 48)
 	frame:ClearAllPoints()
-	frame:SetPoint("CENTER", UIParent, "CENTER", ns.db.healerX, ns.db.healerY - 70)
+	frame:SetPoint("CENTER", UIParent, "CENTER", ns.db.healerX - 230, ns.db.healerY - 60) -- fora dos debuffs e do burst
 	frame:SetFrameStrata("HIGH")
 end
 

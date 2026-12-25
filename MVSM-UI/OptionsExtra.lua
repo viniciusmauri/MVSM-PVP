@@ -315,6 +315,55 @@ local function BuildPlateAuras(page)
 	Note(page, 0, -170, T("Ao esconder, desligue Meus debuffs nos inimigos na aba Ícones, para não aparecer duas vezes."))
 end
 
+--- Alerta de burst: aparência e a ordem dos defensivos da spec em uso.
+local function BuildBurst(page)
+	local T, burst = ns.T, ns.modules.burst
+	local function Preview() burst.Test() end
+	Module(page, "burst", T("Alerta de burst"), T("Inimigo com ofensivo grande e o que usar"), nil, Preview)
+	Toggle(page, "burstSound", 0, -48, T("Som ao começar"), T("Com a voz ligada, fica só a voz"), burst.Sounds)
+	Stepper(page, 270, -48, T("Tamanho do ícone"), "burstSize", 4, 24, 72, Preview)
+	Stepper(page, 270, -78, T("Quantos mostrar"), "burstCount", 1, 1, 4, Preview)
+	Section(page, 0, -116, T("Seus defensivos, na ordem do aviso"))
+	local empty = Text(page, "GameFontDisable", 0, -138, T("Nenhum defensivo conhecido nesta spec."))
+	local rows = {}
+	for i = 1, 6 do
+		local row = CreateFrame("Frame", nil, page)
+		row:SetSize(530, 28)
+		row:SetPoint("TOPLEFT", 0, -134 - (i - 1) * 32)
+		row.icon = row:CreateTexture(nil, "ARTWORK")
+		row.icon:SetSize(24, 24)
+		row.icon:SetPoint("LEFT")
+		row.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+		row.text = Text(row, "GameFontHighlight", 34, -8, "")
+		row.up = Button(row, T("Subir"), 80, function() burst.Up(i) page.Refresh() end)
+		row.up:SetPoint("TOPLEFT", 300, -2)
+		row.use = Button(row, "", 110, function() burst.Switch(row.id) page.Refresh() end)
+		row.use:SetPoint("TOPLEFT", 388, -2)
+		rows[i] = row
+	end
+	Button(page, T("Ordem sugerida"), 150, function() burst.Default() page.Refresh() end):SetPoint("TOPLEFT", 0, -332)
+	Note(page, 0, -370, T("Aparecem só os que estão prontos. A lista é da spec em uso: troque de spec para mudar a outra."))
+	Note(page, 0, -404, T("Quem decide o que é buff importante é o jogo: o addon não lê o nome dele. Se o jogo travar o painel na luta, a lista fica fixa, na sua ordem."))
+	page.Refresh = function()
+		local list = burst.List()
+		empty:SetShown(#list == 0)
+		for i, row in ipairs(rows) do
+			local spell = list[i]
+			row:SetShown(spell ~= nil)
+			if spell then
+				row.id = spell.id
+				row.icon:SetTexture(spell.icon)
+				row.icon:SetDesaturated(not spell.on)
+				row.text:SetText(spell.name .. (burst.ALLY[spell.id] and " |cffadadad" .. T("(aliado)") .. "|r" or ""))
+				row.text:SetAlpha(spell.on and 1 or 0.5)
+				row.up:SetShown(i > 1)
+				row.use.text:SetText(spell.on and T("Não mostrar") or T("Mostrar"))
+			end
+		end
+	end
+	page.Refresh()
+end
+
 local function BuildProfiles(page)
 	local T = ns.T
 	local profiles = ns.modules.profiles
@@ -348,6 +397,7 @@ function options.Extra()
 		lfg = { T("Filtro de grupos"), BuildLfg, "lfg" },
 		plates = { T("Ícones"), BuildPlatesExtra },
 		plateauras = { T("Auras por magia"), BuildPlateAuras, "plates" },
+		burst = { T("Burst"), BuildBurst, "burst" },
 		meter = { T("Medidor de dano"), BuildMeter, "meter" },
 		chatbox = { T("Janela de chat"), BuildChatBox, "chatbox" },
 		gold = { T("Farm de gold"), BuildGold, "gold" },
