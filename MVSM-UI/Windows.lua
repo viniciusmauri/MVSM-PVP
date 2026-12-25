@@ -692,7 +692,9 @@ end
 
 --- Texto claro sobre fundo escuro nas missões: é uma opção do próprio jogo. Guarda e devolve a sua escolha.
 function M.QuestText()
-	local db, on = ns.db, M.Running() and not ns.db.windowsOff.map and ns.db.windowsQuest
+	local db, running, rival = ns.db, M.Running()
+	-- a tela de conversa e missões tira o pergaminho, então também precisa do texto claro
+	local on = running and not db.windowsOff.map and db.windowsQuest or not rival and ns.Enabled("dialogue")
 	if C_CVar.GetCVar("questTextContrast") == nil then return end
 	if on and db.questTextBefore == nil then
 		db.questTextBefore = C_CVar.GetCVar("questTextContrast")

@@ -1197,7 +1197,7 @@ local function Build()
 			{ T("Mapa"), { { T("Waypoints"), BuildWay, "way" }, extra.gold } } } },
 		{ T("Social e itens"), {
 			{ T("Conversa e grupos"), { extra.chatbox, { T("Mensagens"), BuildChat, "chat" }, { T("Amigos"), BuildFriends, "friends" }, extra.lfg } },
-			{ T("Itens"), { { T("Bolsas"), BuildBags, "bags" }, { T("Coleções"), BuildCollections, "collections" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" }, { T("Leilões"), BuildAuction, "auction" }, extra.conv } } } },
+			{ T("Itens"), { { T("Bolsas"), BuildBags, "bags" }, { T("Coleções"), BuildCollections, "collections" }, { T("Conjuntos"), BuildWardrobe, "wardrobe" }, { T("Leilões"), BuildAuction, "auction" }, extra.conv, extra.dialogue } } } },
 	}) do
 		Text(panel, "GameFontNormalSmall", 14, y - 8, section[1]):SetTextColor(BRASS[1], BRASS[2], BRASS[3])
 		y = y - 26

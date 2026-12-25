@@ -20,6 +20,21 @@ local function BuildConv(page)
 	Toggle(page, "convRelease", 270, -218, T("Soltar o espírito em BG"), T("Nunca na arena"))
 end
 
+local function BuildDialogue(page)
+	local T, dialogue = ns.T, ns.modules.dialogue
+	Module(page, "dialogue", T("Conversa e missões"), T("Janelas de NPC pelo teclado, com letra maior"))
+	Toggle(page, "dialogueKeys", 0, -50, T("Usar o teclado"), T("Números respondem, a tecla principal aceita"))
+	Text(page, "GameFontHighlight", 270, -56, T("Tecla principal"))
+	Choice(page, 380, -52, 150, { { "space", T("Espaço") }, { "enter", "Enter" }, { "interact", T("A de interagir do jogo") } }, "dialogueKey")
+	Stepper(page, 0, -100, T("Tamanho da letra das missões"), "dialogueSize", 1, 12, 22, function()
+		if ns.Enabled("dialogue") then dialogue.Fonts() end
+	end)
+	Toggle(page, "dialogueRewards", 270, -96, T("Comparar recompensas"), T("Moeda: melhor venda. Verde: níveis a mais"))
+	Note(page, 0, -150, T("Na entrega, o número marca a recompensa e a tecla principal confirma. Missão que liga o PvP ou cobra ouro só pelo botão."))
+	Note(page, 0, -190, T("Ctrl + C copia o texto da missão. Em combate as teclas ficam com o jogo."))
+	Note(page, 0, -216, T("Para aceitar e entregar sem ler, há a opção de Conveniências. Segurar Shift abre a missão normalmente."))
+end
+
 local function BuildQueue(page)
 	local T = ns.T
 	Module(page, "queue", T("Fila de PvP"), T("Espera e contagem para aceitar"), nil, function() ns.modules.queue.Test() end)
@@ -295,6 +310,7 @@ function options.Extra()
 	return {
 		profiles = { T("Perfis"), BuildProfiles },
 		conv = { T("Conveniências"), BuildConv, "conv" },
+		dialogue = { T("Conversa e missões"), BuildDialogue, "dialogue" },
 		queue = { T("Fila e tempo"), BuildQueue, "queue" },
 		talents = { T("Talentos"), BuildTalents, "talents" },
 		talentcodes = { T("Exemplos"), BuildExamples },

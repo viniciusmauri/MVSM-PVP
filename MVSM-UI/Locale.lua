@@ -6,8 +6,8 @@ local EN = {
 	[" ligado"] = " on",
 	[" desligado"] = " off",
 	[". Use /reload para aplicar."] = ". Type /reload to apply.",
-	["/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era, /mvsm farm, /mvsm wq"] =
-		"/mvsm (window), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y name, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era, /mvsm farm, /mvsm wq",
+	["/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue, /mvsm farm, /mvsm wq"] =
+		"/mvsm (window), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y name, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue, /mvsm farm, /mvsm wq",
 	["%s desligado porque %s está ativo."] = "%s is off because %s is enabled.",
 	["este cliente não tem AddAuraSound, avisos de voz desligados."] = "this client has no AddAuraSound, voice alerts are off.",
 	["HEALER FORA DE ALCANCE"] = "HEALER OUT OF RANGE",
@@ -27,6 +27,21 @@ local EN = {
 	["FRAMES DE ARENA"] = "ARENA FRAMES",
 	["Idioma"] = "Language",
 	["Coleções"] = "Collections",
+	["Conversa e missões"] = "Dialogue and quests",
+	["Janelas de NPC pelo teclado, com letra maior"] = "NPC windows by keyboard, with larger text",
+	["Usar o teclado"] = "Use the keyboard",
+	["Números respondem, a tecla principal aceita"] = "Numbers answer, the main key accepts",
+	["Tecla principal"] = "Main key",
+	["Espaço"] = "Space",
+	["A de interagir do jogo"] = "The game's interact key",
+	["Tamanho da letra das missões"] = "Quest text size",
+	["Comparar recompensas"] = "Compare rewards",
+	["Moeda: melhor venda. Verde: níveis a mais"] = "Coin: best sale. Green: item levels gained",
+	["Na entrega, o número marca a recompensa e a tecla principal confirma. Missão que liga o PvP ou cobra ouro só pelo botão."] =
+		"On turn-in, the number picks the reward and the main key confirms. Quests that flag PvP or cost gold only work by the button.",
+	["Ctrl + C copia o texto da missão. Em combate as teclas ficam com o jogo."] = "Ctrl + C copies the quest text. In combat the keys stay with the game.",
+	["Para aceitar e entregar sem ler, há a opção de Conveniências. Segurar Shift abre a missão normalmente."] =
+		"To accept and turn in without reading, use the option in Conveniences. Holding Shift opens the quest normally.",
 	["Montarias de PvP e brinquedos favoritos"] = "PvP mounts and favorite toys",
 	["Brinquedos favoritos primeiro"] = "Favorite toys first",
 	["Em combate vale a ordem do jogo"] = "In combat the game's order applies",
