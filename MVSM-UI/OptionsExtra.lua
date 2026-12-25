@@ -169,6 +169,9 @@ local function BuildLfg(page)
 	local T = ns.T
 	Module(page, "lfg", T("Filtro de grupos"), T("Painel ao lado da busca de grupos"))
 	Note(page, 0, -50, T("Os filtros ficam na própria tela de grupos: rating do líder, vaga para você, healer, tank e classe."))
+	Toggle(page, "regions", 0, -110, T("Região dos grupos"), T("Na busca e em quem se inscreve no seu grupo"))
+	Toggle(page, "regionRealm", 270, -110, T("Mostrar o reino também"), nil, ns.modules.lfg.Refresh)
+	Note(page, 0, -160, T("Brasil, América Latina, EUA Central, EUA Oeste e Oceania, pelo reino do líder. Com o filtro ligado, dá para escolher as regiões na própria tela."))
 end
 
 local function BuildMeter(page)
@@ -304,5 +307,6 @@ function options.Extra()
 		gold = { T("Farm de gold"), BuildGold, "gold" },
 		delves = { T("Delves"), options.BuildDelves, "delves" },
 		keytimer = { T("Cronômetro de M+"), options.BuildKeyTimer, "keytimer" },
+		worldquests = { T("Missões mundiais"), options.BuildWorldQuests, "worldquests" },
 	}
 end

@@ -34,10 +34,12 @@ Author: Mauri. Version: 1.2.0.
 - Talents: applies the game's saved loadouts together with the PvP talents saved with them, and reminds you of the build chosen for arena, BG, dungeon or world. Under Examples, by spec and content (Solo Shuffle, 2v2, 3v3, Rated Battleground and PvE): a link to look up, and codes you paste, with date and patch, become new loadouts in the game with one click.
 - Party order: you on top, in the middle or at the bottom of the game's raid-style party frames. Out of combat only.
 - Group filter: panel next to the group search, by leader rating, M+ score, age, spot for your role, healer, tank and class.
+- Group region: Brazil, Latin America, US Central, US West or Oceania in the group search and on applicants to yours, with a region filter (Americas realms).
 - Damage meter: the game's own, with flat bars, a clean header and the addon's texture, font and colour.
 - Chat window: clickable links, copy chat, hide buttons, 1000 lines of history, timestamps and font size.
 - Nameplates, extras: icon on important totems, class icon, arrow on party members, colored casts, focus color, dimmed minions and the game's aura, cast, style and size settings. Totems and minions depend on what the game reveals in each place.
 - Gold farming: session with gold, loot, repair and value per hour (/mvsm farm), herb and ore spots on the map and a zone route. Prices from an auction addon if one is enabled; otherwise the last price seen in the Auctions tab, or the vendor price.
+- World quests: list next to the windowed map (/mvsm wq) with reward, zone and time left, for the open continent or zone, with a reward filter and sorting. A click follows it in the game's tracker.
 - Delves: panel (/mvsm delves) with keys and shards, the Great Vault row and today's remaining Bountiful Delves, with a click to mark the entrance; key reminder on the difficulty window. Off while another addon with the same job is enabled.
 - Mythic+: timer with +2 and +3 cutoffs, each boss time compared to your best run, deaths and enemy forces, in place of the game's block; slots the keystone. Off while another addon with the same job is enabled.
 - Move windows: drag the game windows, resize with Ctrl + wheel and go back with Ctrl + right-click. The place is remembered. Leaves alone what Edit Mode already controls.

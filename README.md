@@ -34,10 +34,12 @@ Autor: Mauri. Versão: 1.2.0.
 - Talentos: aplica os builds salvos no jogo com os talentos de PvP guardados junto e lembra o build escolhido para arena, BG, dungeon ou mundo. Em Exemplos, por spec e conteúdo (Solo Shuffle, 2v2, 3v3, Rated Battleground e PvE): link para consultar e códigos que você colar, com data e patch, viram builds novos no jogo com um clique.
 - Ordem do grupo: você em cima, no meio ou embaixo nos frames de grupo do jogo em estilo de raide. Só fora de combate.
 - Filtro de grupos: painel ao lado da busca de grupos, por rating do líder, pontos de M+, idade, vaga para a sua função, healer, tank e classe.
+- Região dos grupos: Brasil, América Latina, EUA Central, EUA Oeste ou Oceania na busca de grupos e em quem se inscreve no seu, com filtro por região (reinos das Américas).
 - Medidor de dano: o do próprio jogo, com barras lisas, cabeçalho limpo e a textura, a fonte e a cor do addon.
 - Janela de chat: links clicáveis, copiar a conversa, esconder botões, histórico de 1000 linhas, horário e tamanho da letra.
 - Nameplates, extras: ícone nos totens importantes, ícone de classe, seta nos aliados, cast colorido, cor do foco, lacaios apagados e os ajustes de auras, cast, estilo e tamanho do jogo. Totem e lacaio dependem do que o jogo revela em cada lugar.
 - Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), pontos de plantas e minérios no mapa e rota da zona. Preços de um addon de leilões, se houver um ligado; sem eles, do último preço visto na aba Leilões ou do vendedor.
+- Missões mundiais: lista ao lado do mapa em janela (/mvsm wq) com recompensa, zona e tempo que falta, do continente ou da zona aberta, com filtro por recompensa e ordem. Clique segue no rastreador do jogo.
 - Delves: painel (/mvsm delves) com chaves e fragmentos, linha do Great Vault e as Bountiful que faltam hoje, com clique para marcar a entrada; aviso de chaves na janela de dificuldade. Desliga sozinho com outro addon de mesma função ativo.
 - Mítica+: cronômetro com cortes de +2 e +3, tempo de cada chefe comparado à sua melhor corrida, mortes e tropas inimigas, no lugar do bloco do jogo; põe a pedra no pedestal. Desliga sozinho com outro addon de mesma função ativo.
 - Mover janelas: arraste as janelas do jogo, mude o tamanho com Ctrl + roda e volte ao original com Ctrl + clique direito. O lugar fica guardado. Não mexe nas que o Modo de Edição já controla.

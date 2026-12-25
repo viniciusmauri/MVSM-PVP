@@ -50,9 +50,11 @@ TalentCodes.lua
 Meter.lua
 ChatBox.lua
 GroupFilter.lua
+Regions.lua
 PartyOrder.lua
 HealFrames.lua
 Delves.lua
+WorldQuests.lua
 KeyTimer.lua
 PlatesExtra.lua
 Gold.lua

@@ -1188,7 +1188,7 @@ local function Build()
 			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, { T("Voz"), BuildVoice, "voice" } } },
 			{ T("Partida"), { extra.queue, extra.talents, extra.talentcodes, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats } } } } },
 		{ "PvE", {
-			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer } } } },
+			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer, extra.worldquests } } } },
 		{ T("Na tela"), {
 			{ T("Interface"), { { T("Visual"), BuildStyle, "style" },{ T("Retratos"), BuildGameFrames, "gameframes" }, { T("Barras"), BuildBars, "bars" }, { T("Cooldowns"), BuildPulse, "pulse" }, { T("Combate"), BuildCombatText, "combattext" } } },
 			{ T("Aliados"), { extra.healframes, extra.party, { T("Healer"), BuildHealer, "healer" } } },

@@ -36,6 +36,7 @@ function M.Fits(id)
 		local rating = LeaderRating(info)
 		if rating and rating < db.lfgRating then return false end
 	end
+	if not ns.modules.regions.Fits(info.leaderName) then return false end
 	if db.lfgScore > 0 then
 		local score = Read(info.leaderOverallDungeonScore)
 		if score and score < db.lfgScore then return false end
@@ -68,6 +69,7 @@ end
 local function Active()
 	local db = ns.db
 	return db.lfgRating > 0 or db.lfgScore > 0 or db.lfgAge > 0 or db.lfgHealer or db.lfgTank or db.lfgRole or db.lfgClass
+		or next(db.lfgRegions) ~= nil and ns.modules.regions.Running()
 end
 
 --- Apaga a linha que não serve.
@@ -99,14 +101,34 @@ function M.Refresh()
 	for _, id in ipairs(search.results) do
 		if M.Fits(id) then fit = fit + 1 end
 	end
-	count:SetText(Active() and ns.T("Servem: %d"):format(fit) or "")
+	if count then count:SetText(Active() and ns.T("Servem: %d"):format(fit) or "") end
+end
+
+--- Regiões aceitas; nenhuma marcada é qualquer uma.
+local function Regions(y)
+	local T, regions = ns.T, ns.modules.regions
+	local menu = ns.Flat(CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate"), "dropdown")
+	menu:SetPoint("TOPLEFT", 14, y)
+	menu:SetWidth(262)
+	menu:SetDefaultText(T("Região: qualquer uma"))
+	menu:SetupMenu(function(_, root)
+		for _, region in ipairs(regions.LIST) do
+			local key = region[1]
+			root:CreateCheckbox(T(region[2]), function() return ns.db.lfgRegions[key] == true end, function()
+				ns.db.lfgRegions[key] = not ns.db.lfgRegions[key] or nil
+				M.Refresh()
+			end)
+		end
+	end)
 end
 
 --- Painel com os filtros, encostado na janela de grupos.
 local function Create()
 	local T, kit = ns.T, ns.modules.options.kit
 	panel = CreateFrame("Frame", "MVSMPVPGroupFilter", LFGListFrame.SearchPanel)
-	panel:SetSize(290, 396)
+	local regions = ns.modules.regions.Running() and GetCurrentRegion() == 1 -- a lista de reinos é a das Américas
+	local extra = regions and 36 or 0
+	panel:SetSize(290, 396 + extra)
 	panel:SetPoint("TOPLEFT", PVEFrame, "TOPRIGHT", 4, 0)
 	panel:EnableMouse(true)
 	ns.Skin(panel)
@@ -119,8 +141,9 @@ local function Create()
 	kit.Toggle(panel, "lfgTank", 14, -212, T("Já tem tank"), nil, M.Refresh)
 	kit.Toggle(panel, "lfgClass", 14, -248, T("Sem a minha classe"), nil, M.Refresh)
 	kit.Toggle(panel, "lfgHide", 14, -290, T("Esconder em vez de apagar"), T("Vale na próxima busca"), M.Refresh)
-	count = kit.Text(panel, "GameFontHighlight", 14, -336, "")
-	kit.Text(panel, "GameFontDisableSmall", 14, -362, T("0 = sem limite"))
+	if regions then Regions(-332) end
+	count = kit.Text(panel, "GameFontHighlight", 14, -336 - extra, "")
+	kit.Text(panel, "GameFontDisableSmall", 14, -362 - extra, T("0 = sem limite"))
 end
 
 function M.Init()
