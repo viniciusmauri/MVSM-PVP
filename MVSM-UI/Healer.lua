@@ -29,8 +29,18 @@ local function Create()
 	warning:Hide()
 end
 
-local LOW = 0.3 -- fração de mana abaixo da qual o aviso aparece
-local mana, curve
+local mana, curve, limit
+
+--- Curva em degrau no limite escolhido (em %): 1 abaixo, 0 dali para cima.
+local function Curve()
+	if limit == ns.db.healerManaAt then return curve end
+	limit = ns.db.healerManaAt
+	curve = C_CurveUtil.CreateCurve()
+	curve:SetType(Enum.LuaCurveType.Step)
+	curve:AddPoint(0, 1)
+	curve:AddPoint(limit / 100, 0)
+	return curve
+end
 
 --- Aviso piscando. Quem decide a transparência é o quadro; quem pisca é o texto, e as duas se multiplicam.
 local function CreateMana()
@@ -48,11 +58,6 @@ local function CreateMana()
 	blink:SetLooping("BOUNCE")
 	blink:Play()
 	mana:Hide()
-	-- em degrau: 1 abaixo do limite, 0 dali para cima
-	curve = C_CurveUtil.CreateCurve()
-	curve:SetType(Enum.LuaCurveType.Step)
-	curve:AddPoint(0, 1)
-	curve:AddPoint(LOW, 0)
 end
 
 --- A mana de outro jogador pode ser secreta: o jogo a passa pela curva e o resultado vai direto para a transparência.
@@ -62,7 +67,7 @@ local function Mana(healer)
 		mana:Hide()
 		return
 	end
-	local low = UnitPowerPercent(healer, Enum.PowerType.Mana, false, curve)
+	local low = UnitPowerPercent(healer, Enum.PowerType.Mana, false, Curve())
 	if not issecretvalue(low) and not low then return mana:Hide() end
 	mana:Show()
 	mana:SetAlpha(low)
