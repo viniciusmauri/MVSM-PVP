@@ -32,6 +32,11 @@ local function Alpha(bar, mode)
 	return ns.db.barAlpha
 end
 
+local function Fade(bar, alpha)
+	bar:SetAlpha(alpha)
+	if ns.modules.borders then ns.modules.borders.Fade(bar, alpha) end
+end
+
 --- Aplica visibilidade e opacidade. Barra no padrão não é tocada, para não brigar com o jogo.
 local function Update()
 	if binding or GetTime() < testUntil then return end
@@ -40,10 +45,10 @@ local function Update()
 		if bar then
 			local mode = ns.db.barModes[entry[1]] or "show"
 			if mode ~= "show" or ns.db.barAlpha < 1 then
-				bar:SetAlpha(Alpha(bar, mode))
+				Fade(bar, Alpha(bar, mode))
 				touched[bar] = true
 			elseif touched[bar] then
-				bar:SetAlpha(1)
+				Fade(bar, 1)
 				touched[bar] = nil
 			end
 		end
@@ -84,7 +89,7 @@ function M.Test()
 			end
 			label.text:SetText(ns.T(entry[3]) .. ": " .. MODES[ns.db.barModes[entry[1]] or "show"])
 			label:Show()
-			bar:SetAlpha(1)
+			Fade(bar, 1)
 		end
 	end
 	C_Timer.After(5.1, function()
@@ -279,7 +284,7 @@ function M.Keys()
 	for _, entry in ipairs(M.LIST) do
 		local bar = _G[entry[1]]
 		if bar and bar:IsVisible() then
-			if touched[bar] then bar:SetAlpha(1) end
+			if touched[bar] then Fade(bar, 1) end
 			for i = 1, 12 do
 				local button = _G[entry[2] .. i]
 				if button and button.commandName and not covers[button] then

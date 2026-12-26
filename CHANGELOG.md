@@ -2,6 +2,24 @@
 
 World of Warcraft Retail. English first, português logo abaixo.
 
+## 1.9.0
+
+**What's new**
+
+- Low mana alert: blinking text when your team's healer is low on mana, in arena. It starts at 30% and you choose the limit in the Healer tab.
+- Borders in more places: chat, action bars, micro menu and bags. The Borders page is now in the Interface tab, and each place can be left without one.
+- New border, Horde: iron, a red band and spikes. The counterpart of Alliance; Spikes stays.
+- Reload now works again: the game was blocking the reload asked by the addon.
+- The on-screen critical hit callout and its shout were removed. The kill streak stays.
+
+**O que há de novo**
+
+- Alerta de pouca mana: texto piscando quando o healer do seu time está com pouca mana, na arena. Começa em 30% e você escolhe o limite na aba Healer.
+- Molduras em mais lugares: chat, barras de ação, micro menu e bolsas. A página Molduras agora fica na aba Interface, e cada lugar pode ficar sem moldura.
+- Moldura nova, Horda: ferro, faixa vermelha e pontas. Par da Aliança, e a Espinhos continua.
+- Recarregar agora voltou a funcionar: o jogo bloqueava o recarregar pedido pelo addon.
+- O aviso de crítico na tela e o grito foram retirados do addon. A sequência de abates continua.
+
 ## 1.8.0
 
 **What's new**

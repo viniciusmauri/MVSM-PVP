@@ -6,7 +6,7 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 **Português** | [English](README.en.md)
 
-Autor: Mauri. Versão: 1.8.0.
+Autor: Mauri. Versão: 1.9.0.
 
 ## Telas
 
@@ -18,6 +18,14 @@ Autor: Mauri. Versão: 1.8.0.
 | ![Tema, fonte e texturas](media/04-visual.jpg)<br>Tema, fonte e texturas | ![Personagem e painel de atributos](media/05-personagem.jpg)<br>Personagem e painel de atributos |
 | ![Conjuntos de transmog](media/06-conjuntos.jpg)<br>Conjuntos de transmog | ![Bolsas](media/07-bolsas.jpg)<br>Bolsas |
 | ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
+## Novidades da 1.9.0
+
+- Alerta de pouca mana: texto piscando quando o healer do seu time está com pouca mana, na arena. Começa em 30% e você escolhe o limite na aba Healer.
+- Molduras em mais lugares: chat, barras de ação, micro menu e bolsas. A página Molduras agora fica na aba Interface, e cada lugar pode ficar sem moldura.
+- Moldura nova, Horda: ferro, faixa vermelha e pontas. Par da Aliança, e a Espinhos continua.
+- Recarregar agora voltou a funcionar: o jogo bloqueava o recarregar pedido pelo addon.
+- O aviso de crítico na tela e o grito foram retirados do addon. A sequência de abates continua.
 
 ## Novidades da 1.8.0
 
@@ -42,7 +50,6 @@ Autor: Mauri. Versão: 1.8.0.
 ## Novidades da 1.6.0
 
 - Sequência de abates: Double Kill, Triple Kill, Multi Kill e Monster Kill quando o golpe final em um jogador é seu, com estouro na tela e locutor. Fica em PvP, aba Abates.
-- Aviso de crítico no estilo gibi, com um grito. Dá para tirar o som, o estouro ou o aviso inteiro na mesma aba.
 
 ## Novidades da 1.5.2
 
@@ -53,7 +60,7 @@ Autor: Mauri. Versão: 1.8.0.
 
 - Meu frame, em Interface: barras de vida e recurso do seu retrato no tamanho que você quiser, puxando o canto na tela, com escolha de moldura, cor, texto e retrato.
 - O guia abre sozinho quando você aceita uma missão. Em combate, espera a luta acabar; dá para desligar na aba Guia.
-- Molduras também no minimapa: os oito desenhos, em Interface moderna > Moldura do minimapa.
+- Molduras também no minimapa: os oito desenhos, em Interface > Molduras.
 - Correção dos erros de ação bloqueada e de vida dos frames em combate: menu do jogo, dicas e tela do personagem não são mais tocados pelo código do addon.
 - Clicar na honra ou nas moedas da barra de informações abre a tela do personagem, não mais direto a aba de moedas.
 
@@ -100,11 +107,11 @@ Autor: Mauri. Versão: 1.8.0.
 - Extras de retratos e nameplates (opções novas): layout sem retrato, marca de healer no alvo, no foco e nas nameplates inimigas, ícone da racial no alvo e no foco, ícone na sua barra de cast e nomes das nameplates sem o reino. A racial é só o ícone, sem a recarga. Só testado em simulação; com o BetterBlizzFrames e o BetterBlizzPlates ligados, estes módulos ficam desligados.
 - Barras de cast do grupo (party1 e party2) e do pet: desligadas por padrão, em Retratos > Extras. A posição delas muda no modo de edição do addon. Só testado em simulação.
 - Melhoria de itens: compara cada peça com a que você usa, para a spec em uso, em PvP ou PvE. Avisa quando você coleta uma melhor (fora de combate), com botão de equipar, e marca nas bolsas, no banco, no tooltip e nas recompensas de missão. Mostra a ordem dos atributos na tela de personagem e a gema sugerida. A ordem inicial de PvP vem de guias, com a data na tela; você muda os pesos ou cola os seus.
-- Healer fora de alcance: escreve HEALER FORA DE ALCANCE no centro da tela quando o healer do grupo de arena está fora de alcance. Só funciona na arena e só se você não for o healer. Fica desligado sozinho se houver outro addon ativo com a mesma função.
+- Healer fora de alcance: escreve HEALER FORA DE ALCANCE no centro da tela quando o healer do grupo de arena está fora de alcance. Também avisa, piscando, quando a mana dele está baixa (abaixo de 30%, ou o limite que você escolher na aba Healer). Só funciona na arena e só se você não for o healer. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Frames de cura: para grupos de até 5, só em spec de healer, a menos que você escolha outra coisa. Vida, cura a caminho, escudo, seus HoTs, o que você dissipa e alcance. Para curar com o clique, use o Click Casting do próprio jogo. Desliga sozinho com outro addon de mesma função ativo.
 - Barras de ação: quando cada barra aparece, textos e atalhos definidos com o mouse sobre o botão. Posição, tamanho e linhas continuam no Modo de Edição do jogo.
 - Copiar perfil: cada personagem e spec tem um perfil que se salva sozinho alguns segundos depois de cada mudança (há também o botão Salvar perfil agora). Um clique copia para outro personagem a configuração inteira do addon, o layout do Modo de Edição, as barras ligadas, os ajustes do jogo mexidos pelo addon, as barras, as teclas e as macros usadas nelas, e dá para escolher o que vai. No começo a conta toda usa a mesma interface; quem é separado, ou recebe a de um personagem separado, passa a ter a sua, e suas mudanças valem só para ele até você escolher A conta inteira. Barras na mesma classe são cópia exata; em outra, kick, defensivos, stun, CC, mobilidade, dispel, purge e burst vão para os mesmos botões. Ouro, histórico e preços não são copiados. Desfazer volta ao que havia antes. Só testado em simulação.
-- Abates e crítico: conta os seus golpes finais em jogadores até você morrer (ou só os seguidos, com até 15 segundos entre eles) e avisa os críticos no alvo. O combat log é fechado para addons: em grupo, o crítico é atribuído a você quando chega logo depois de uma magia sua, e pode errar. Só testado em simulação.
+- Abates: conta os seus golpes finais em jogadores até você morrer (ou só os seguidos, com até 15 segundos entre eles). Só testado em simulação.
 - Cor dos botões: o ícone fica vermelho fora de alcance e azul sem recurso, nas barras 1 a 8, com cores à sua escolha. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Barra de recurso: a barra pessoal do próprio jogo (vida, recurso e combo points, runas, Holy Power, Chi, essência ou soul shards), com a textura e a fonte do addon. É ligada uma vez; depois vale a sua escolha. Tamanho e quando aparece ficam no layout MVSM UI do Modo de Edição. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Anel no cursor: círculo para achar o mouse na luta, com o global cooldown e a sua conjuração em volta. Em combate, também em arena e BG, ou sempre. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
@@ -159,7 +166,7 @@ Autor: Mauri. Versão: 1.8.0.
 - Temas, em Interface > Visual: o do MVSM; Quadrinhos (contorno de tinta, retícula, letras de gibi, quatro texturas de barra de gibi e um POW! opcional a cada abate com honra); e Pixel, no estilo do ElvUI (contorno preto de 1 pixel, cinza neutro e letra estreita). Código e texturas próprios. A troca vale depois de Aplicar (recarregar), e voltar ao MVSM devolve a sua fonte e textura. Testado só em simulação.
 - Textura de fundo das janelas, no botão Interface moderna: 20 texturas próprias em miniatura para escolher, na cor de destaque e em três intensidades. Vale na hora em todas as janelas que o MVSM UI veste, as do jogo (inclusive a do personagem, tecla C) e as do addon, com qualquer tema. De início acompanha a textura das barras, quando ela é uma das nossas; dá para escolher outra ou nenhuma. Testado só em simulação.
 - Linhas e colunas separadas nas janelas do jogo e do addon: cada linha de lista vira um bloco com contorno, o menu da esquerda ganha cor e margem próprias, e o item escolhido fica na cor de destaque (a da sua classe, de início). Na tela do personagem, cada atributo tem o seu bloco. Faz parte da Interface moderna. Grades de ícones, cartões grandes, árvore de talentos, mapa e textos corridos ficam como estão. Testado só em simulação.
-- Molduras, no botão Interface moderna, aba Molduras: nove desenhos próprios (Tinta, Quadrinho, Metal, Ouro, Pedra, Neon, Cantos, Espinhos e Aliança) em volta das janelas e, em separado, dos retratos do jogador, do alvo e do foco e do minimapa (aba Moldura do minimapa). Na cor original ou na de destaque. Vale na hora e vem sem moldura. Testado só em simulação.
+- Molduras, em Interface > Molduras: dez desenhos próprios (Tinta, Quadrinho, Metal, Ouro, Pedra, Neon, Cantos, Espinhos, Aliança e Horda) em volta das janelas, dos retratos do jogador, do alvo e do foco, do minimapa e do chat, barras de ação, micro menu e bolsas, cada lugar em separado. Na cor original ou na de destaque. Vale na hora e vem sem moldura. Testado só em simulação.
 - Identidade visual: estilos prontos, fonte, textura das barras, molduras escuras e cor de destaque. Desliga sozinho com outro addon de mesma função ativo.
 - Texturas de barra próprias e as compartilhadas por bibliotecas, em retratos, recurso, grupo e raide, ajudante, alvo do alvo, casts, nameplates e frames de arena.
 - Texto de combate: fonte, tamanho e movimento dos números e o que aparece. Fontes suas em Fonts\custom1.ttf a custom3.ttf.

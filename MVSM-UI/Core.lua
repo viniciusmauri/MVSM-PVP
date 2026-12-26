@@ -69,7 +69,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	combattext = true, ctFont = 0, addonlist = true, addonHideDeps = false, dr = true, drPlates = true, drTarget = false, drFocus = false, drSelf = false, drTrinket = true, drSize = 26, drGap = 4,
 	drAnchor = "top", drVertical = false, drTimer = true, drStage = true, drTargetX = -240, drTargetY = -60, drFocusX = -240,
 	drFocusY = 0, drSelfX = 0, drSelfY = -150,
-	modern = true, modernWindows = true, modernMicro = true, modernMenu = true, modernAlpha = 94, windowArt = "bars", windowArtAlpha = 22, windowBorder = "none", portraitBorder = "none", mapBorder = "none", borderColor = "own",
+	modern = true, modernWindows = true, modernMicro = true, modernMenu = true, modernAlpha = 94, windowArt = "bars", windowArtAlpha = 22, windowBorder = "none", portraitBorder = "none", mapBorder = "none", borderColor = "own", hudBorder = "none", borderChat = true, borderBars = true, borderMicro = true, borderBags = true,
 	wardrobe = true, wardrobeTab = true, wardrobeFilters = {}, wardrobeKind = "all", wardrobeOwned = "all", wardrobeList = {}, wardrobeSort = "new",
 	collections = true, toyFavorites = true,
 	character = true, statPanel = false, statHidden = {}, statDecimals = 2, statRating = true, statRelevant = true,
@@ -111,12 +111,12 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	goldbank = true, goldTargets = {}, goldTargetAll = false, goldbankMode = "both",
 	barsets = true, barSets = {}, barUndo = {}, barSetKeys = true, barSetMacros = true, barSetBars = true, barSetUi = true, barSetGame = true, barSetAuto = true,
 	kills = true, killPop = true, killSound = true, killFast = false,
-	crit = true, critPop = true, critSound = "voice", critHeal = true, critGap = 4,
+	
 	cooldownNumbers = {}, barcolor = true, barColorRange = { 0.9, 0.2, 0.15 }, barColorPower = { 0.3, 0.45, 1 },
 	resource = true, resStarted = false, resSize = 100, resWidth = 100, resHeight = 15, resHealth = true, resText = true, resCombat = false, resPlayer = true, resClass = true, resAsked = false,
 	ring = true, ringWhere = "combat", ringSize = 56, ringBase = true, ringGcd = true, ringCast = true,
 	matches = true, matchLog = {}, matchTab = "summary", matchBracket = "shuffle", matchScope = "spec",
-	healerCC = true, trinketglow = true, trinketGlowCombat = true, healerText = "", healerSize = 24, healerY = 140, healerColor = 1 }
+	healerCC = true, healerMana = true, healerManaAt = 30, trinketglow = true, trinketGlowCombat = true, healerText = "", healerSize = 24, healerY = 140, healerColor = 1 }
 -- Idioma do primeiro uso segue o do cliente.
 DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
 DEFAULTS.voiceLang = DEFAULTS.lang

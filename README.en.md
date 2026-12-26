@@ -6,7 +6,7 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 [Português](README.md) | **English**
 
-Author: Mauri. Version: 1.8.0.
+Author: Mauri. Version: 1.9.0.
 
 ## Screenshots
 
@@ -18,6 +18,14 @@ Author: Mauri. Version: 1.8.0.
 | ![Theme, font and textures](media/04-visual.jpg)<br>Theme, font and textures | ![Character and stat panel](media/05-personagem.jpg)<br>Character and stat panel |
 | ![Transmog sets](media/06-conjuntos.jpg)<br>Transmog sets | ![Bags](media/07-bolsas.jpg)<br>Bags |
 | ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
+## New in 1.9.0
+
+- Low mana alert: blinking text when your team's healer is low on mana, in arena. It starts at 30% and you choose the limit in the Healer tab.
+- Borders in more places: chat, action bars, micro menu and bags. The Borders page is now in the Interface tab, and each place can be left without one.
+- New border, Horde: iron, a red band and spikes. The counterpart of Alliance; Spikes stays.
+- Reload now works again: the game was blocking the reload asked by the addon.
+- The on-screen critical hit callout and its shout were removed. The kill streak stays.
 
 ## New in 1.8.0
 
@@ -42,7 +50,6 @@ Author: Mauri. Version: 1.8.0.
 ## New in 1.6.0
 
 - Kill streak: Double Kill, Triple Kill, Multi Kill and Monster Kill when you land the killing blow on a player, with a burst on screen and an announcer. Under PvP, Kills tab.
-- Comic-style critical hit callout, with a shout. You can turn off the sound, the burst or the whole callout in the same tab.
 
 ## New in 1.5.2
 
@@ -53,7 +60,7 @@ Author: Mauri. Version: 1.8.0.
 
 - My frame, under Interface: health and resource bars on your unit frame in any size, pulling the corner on screen, with a choice of border, color, text and portrait.
 - The guide opens by itself when you accept a quest. In combat it waits for the fight to end; you can turn it off in the Guide tab.
-- Borders on the minimap too: the eight designs, under Modern interface > Minimap border.
+- Borders on the minimap too: the eight designs, under Interface > Borders.
 - Fixed the blocked action and unit frame health errors in combat: the addon code no longer touches the game menu, tooltips and character screen.
 - Clicking honor or currencies on the info bar opens the character screen, no longer the currency tab directly.
 
@@ -100,11 +107,11 @@ Author: Mauri. Version: 1.8.0.
 - Portrait and nameplate extras (new options): no-portrait layout, healer mark on target, focus and enemy nameplates, racial icon on target and focus, an icon on your cast bar and nameplate names without the realm. The racial is an icon only, with no cooldown. Only tested in simulation; with BetterBlizzFrames and BetterBlizzPlates enabled, these modules stay off.
 - Party (party1 and party2) and pet cast bars: off by default, under Portraits > Extras. They are moved in the addon's edit mode. Only tested in simulation.
 - Item upgrades: compares each piece with the one you wear, for your current spec, in PvP or PvE. Alerts you when you loot a better one (outside combat), with an equip button, and marks bags, bank, tooltips and quest rewards. Shows the stat order on the character screen and the suggested gem. The initial PvP order comes from guides, dated on screen; you can change the weights or paste your own.
-- Healer out of range: writes HEALER OUT OF RANGE (HEALER FORA DE ALCANCE when the addon is set to Portuguese) in the center of the screen when the arena group healer is out of range. It only works in the arena and only if you are not the healer. It stays off automatically if another addon with the same job is active.
+- Healer out of range: writes HEALER OUT OF RANGE (HEALER FORA DE ALCANCE when the addon is set to Portuguese) in the center of the screen when the arena group healer is out of range. It also warns, blinking, when their mana is low (below 30%, or the limit you choose in the Healer tab). It only works in the arena and only if you are not the healer. It stays off automatically if another addon with the same job is active.
 - Healing frames: for groups of up to 5, only on a healer spec unless you choose otherwise. Health, incoming heals, shields, your HoTs, what you can dispel and range. To heal by clicking, use the game's own Click Casting. Off while another addon with the same job is enabled.
 - Action bars: when each bar shows, texts, and keybinds set by hovering a button. Position, size and rows stay in the game's Edit Mode.
 - Copy profile: each character and spec has a profile that saves itself a few seconds after each change (there is also a Save profile now button). One click copies to another character the whole addon configuration, the Edit Mode layout, the enabled bars, the game settings the addon changed, the bars, the keys and the macros used on them, and you choose what goes. At first the whole account shares one interface; a character that is separated, or receives a separated one's, gets its own, and its changes stay with it until you choose The whole account. Bars within the same class are an exact copy; on another class, kick, defensives, stun, CC, mobility, dispel, purge and burst go to the same buttons. Gold, history and prices are not copied. Undo restores what was there before. Tested only in simulation.
-- Kills and crits: counts your killing blows on players until you die (or only quick ones, up to 15 seconds apart) and calls out critical hits on your target. The combat log is closed to addons: in a group, a crit is credited to you when it lands right after your own spell, and it can be wrong. Only tested in simulation.
+- Kills: counts your killing blows on players until you die (or only quick ones, up to 15 seconds apart). Only tested in simulation.
 - Button colors: the icon turns red when out of range and blue when out of resource, on bars 1 to 8, with colors of your choice. Tested only in simulation. Turns itself off when another addon with the same function is active.
 - Resource bar: the game's own personal bar (health, resource and combo points, runes, Holy Power, Chi, essence or soul shards), with the addon's texture and font. It is switched on once; after that your choice stands. Size and when it shows live in the MVSM UI layout in Edit Mode. Tested only in simulation. Turns itself off when another addon with the same function is active.
 - Cursor ring: a circle to find the mouse in a fight, with the global cooldown and your cast around it. In combat, also in arena and BG, or always. Tested only in simulation. Turns itself off when another addon with the same function is active.
@@ -159,7 +166,7 @@ Author: Mauri. Version: 1.8.0.
 - Themes, under Interface > Look: the MVSM one; Comic book (ink outlines, halftone dots, comic lettering, four comic bar textures and an optional POW! on every honorable kill); and Pixel, in the style of ElvUI (1 pixel black outline, neutral gray and narrow type). Own code and textures. Switching takes effect after Apply (reload), and going back to MVSM restores your font and texture. Only tested in simulation.
 - Window background texture, under the Modern interface button: pick one of 20 original textures from thumbnails, tinted with the accent color, in three strengths. It applies right away to every window MVSM UI styles, both the game's (including the character window, C key) and the addon's, with any theme. By default it follows the bar texture when that is one of ours; you can pick another one or none. Only tested in simulation.
 - Separate rows and columns in the game's and the addon's windows: each list row becomes an outlined block, the left menu gets its own color and margin, and the selected item takes the accent color (your class color by default). On the character screen each stat has its own block. Part of the Modern interface. Icon grids, large cards, the talent tree, the map and long text stay as they are. Only tested in simulation.
-- Borders, under the Modern interface button, Borders tab: nine original designs (Ink, Comic panel, Metal, Gold, Stone, Neon, Corners, Spikes and Alliance) around the windows and, separately, around the player, target and focus portraits and the minimap (Minimap border tab). In their own color or the accent color. Takes effect right away and is off by default. Only tested in simulation.
+- Borders, under Interface > Borders: ten original designs (Ink, Comic panel, Metal, Gold, Stone, Neon, Corners, Spikes, Alliance and Horde) around the windows, the player, target and focus portraits, the minimap, and the chat, action bars, micro menu and bags, each place on its own. In their own color or the accent color. Takes effect right away and is off by default. Only tested in simulation.
 - Visual identity: presets, font, bar texture, dark borders and accent color. Off while another addon with the same job is enabled.
 - Own bar textures plus the ones shared by libraries, on unit frames, power, party and raid, pet, target of target, cast bars, nameplates and arena frames.
 - Combat text: number font, size and motion, and what shows. Your own fonts as Fonts\custom1.ttf to custom3.ttf.

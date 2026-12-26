@@ -11,7 +11,7 @@ local ROOT = "Interface\\AddOns\\MVSM-UI\\Textures\\moldura-"
 M.LIST = {
 	{ "none", "Sem moldura" }, { "tinta", "Tinta" }, { "gibi", "Quadrinho" }, { "metal", "Metal" }, { "ouro", "Ouro" },
 	{ "pedra", "Pedra" }, { "neon", "Neon", true }, { "cantos", "Cantos" }, { "espinhos", "Espinhos" },
-	{ "alianca", "Aliança" },
+	{ "alianca", "Aliança" }, { "horda", "Horda" },
 }
 
 local byKey = {}
@@ -168,19 +168,73 @@ function M.Map()
 	cleared = target
 end
 
+-- peças da interface do jogo que podem ganhar a moldura: opção que liga, nome na tela e quadros
+M.AREAS = {
+	{ "borderChat", "Chat", {} },
+	{ "borderBars", "Barras de ação", { "MainActionBar", "MultiBarBottomLeft", "MultiBarBottomRight", "MultiBarRight",
+		"MultiBarLeft", "MultiBar5", "MultiBar6", "MultiBar7", "StanceBar", "PetActionBar" } },
+	{ "borderMicro", "Micro menu", { "MicroMenuContainer" } },
+	{ "borderBags", "Bolsas", { "BagsBar" } },
+}
+for i = 1, 10 do M.AREAS[1][3][i] = "ChatFrame" .. i end
+
+local huds = {} -- quadro do jogo -> quadro nosso, por cima dele
+local waiting
+
+local function Hud(target, key)
+	local holder = huds[target]
+	if not holder then
+		if not byKey[key] then return end
+		-- solto no UIParent e só ancorado: filho do micro menu ou de uma barra contamina o Layout deles
+		holder = CreateFrame("Frame", nil, UIParent)
+		holder:SetAllPoints(target.Background or target)
+		holder:SetFrameStrata(target:GetFrameStrata())
+		holder:SetFrameLevel(target:GetFrameLevel() + 5)
+		holder:EnableMouse(false)
+		huds[target] = holder
+		local function Follow() holder:SetShown(target:IsVisible()) end
+		target:HookScript("OnShow", Follow)
+		target:HookScript("OnHide", Follow)
+		Follow()
+	end
+	M.Bar(holder, key)
+end
+
+--- A barra escondida por transparência (aba Barras) leva a moldura junto.
+function M.Fade(target, alpha)
+	if huds[target] then huds[target]:SetAlpha(alpha) end
+end
+
+--- Moldura no chat, nas barras de ação, no micro menu e nas bolsas. Em combate espera: as barras são protegidas.
+function M.Hud()
+	if InCombatLockdown() then waiting = true return end
+	waiting = nil
+	for _, area in ipairs(M.AREAS) do
+		local key = ns.db[area[1]] and ns.db.hudBorder or "none"
+		for _, name in ipairs(area[3]) do
+			if _G[name] then Hud(_G[name], key) end
+		end
+	end
+end
+
 --- Aplica a escolha nova na hora, inclusive nas janelas abertas.
 function M.Refresh()
 	for frame, window in pairs(windows) do Draw(frame, window) end
 	for portrait, ring in pairs(rings) do DrawRing(portrait, ring) end
 	for _, bar in pairs(bars) do M.Paint(bar.art, bar.entry) end -- só a cor muda aqui
 	M.Map()
+	M.Hud()
 end
 
 function M.Init()
 	M.Map()
+	M.Hud()
 	local events = CreateFrame("Frame")
 	events:RegisterEvent("CVAR_UPDATE")
-	events:SetScript("OnEvent", function(_, _, name)
-		if name == "rotateMinimap" then M.Map() end
+	events:RegisterEvent("PLAYER_REGEN_ENABLED")
+	events:SetScript("OnEvent", function(_, event, name)
+		if event == "PLAYER_REGEN_ENABLED" then
+			if waiting then M.Hud() end
+		elseif name == "rotateMinimap" then M.Map() end
 	end)
 end
