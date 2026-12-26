@@ -3,6 +3,7 @@
 !/.gitignore
 !/.pkgmeta
 !/.github/
+!/CHANGELOG.md
 !/README.md
 !/README.en.md
 !/media/
