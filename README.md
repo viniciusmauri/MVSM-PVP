@@ -6,7 +6,7 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 **Português** | [English](README.en.md)
 
-Autor: Mauri. Versão: 1.5.1.
+Autor: Mauri. Versão: 1.5.2.
 
 ## Telas
 
@@ -18,6 +18,11 @@ Autor: Mauri. Versão: 1.5.1.
 | ![Tema, fonte e texturas](media/04-visual.jpg)<br>Tema, fonte e texturas | ![Personagem e painel de atributos](media/05-personagem.jpg)<br>Personagem e painel de atributos |
 | ![Conjuntos de transmog](media/06-conjuntos.jpg)<br>Conjuntos de transmog | ![Bolsas](media/07-bolsas.jpg)<br>Bolsas |
 | ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
+## Novidades da 1.5.2
+
+- Segundos do cooldown nos botões das barras: a opção do próprio jogo agora vem ligada. Para desligar: Options > Action Bars > Show Numbers for Cooldowns.
+- Opções do jogo: a prévia do quadro de raide tem espaço próprio, sem as linhas passando por trás dela.
 
 ## Novidades da 1.5.1
 

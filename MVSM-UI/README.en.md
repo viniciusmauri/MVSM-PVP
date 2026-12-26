@@ -6,7 +6,12 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 See the Portuguese version: README.md
 
-Author: Mauri. Version: 1.5.1.
+Author: Mauri. Version: 1.5.2.
+
+## New in 1.5.2
+
+- Cooldown seconds on the bar buttons: the game's own option now comes turned on. To turn it off: Options > Action Bars > Show Numbers for Cooldowns.
+- Game options: the raid frame preview has its own space, with no lines running behind it.
 
 ## New in 1.5.1
 

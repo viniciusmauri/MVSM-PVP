@@ -6,7 +6,12 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Mauri. Versão: 1.5.1.
+Autor: Mauri. Versão: 1.5.2.
+
+## Novidades da 1.5.2
+
+- Segundos do cooldown nos botões das barras: a opção do próprio jogo agora vem ligada. Para desligar: Options > Action Bars > Show Numbers for Cooldowns.
+- Opções do jogo: a prévia do quadro de raide tem espaço próprio, sem as linhas passando por trás dela.
 
 ## Novidades da 1.5.1
 
