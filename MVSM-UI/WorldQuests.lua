@@ -220,13 +220,13 @@ end
 local function Tooltip(row)
 	local quest = row.quest
 	if not quest then return end
-	GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
-	GameTooltip:SetText(quest.name)
-	GameTooltip:AddLine(quest.zone .. ", " .. M.Time(quest.minutes), 0.8, 0.8, 0.8)
-	for _, line in ipairs(quest.lines) do GameTooltip:AddLine(line, 1, 1, 1) end
-	if quest.waiting then GameTooltip:AddLine(ns.T("Carregando a recompensa..."), 0.6, 0.6, 0.6) end
-	GameTooltip:AddLine(ns.T("Clique: seguir. Direito: deixar de seguir. Shift: marcador no mapa. Ctrl: pôr ou tirar da rota."), 0.6, 0.6, 0.6, true)
-	GameTooltip:Show()
+	ns.Tip:SetOwner(row, "ANCHOR_RIGHT")
+	ns.Tip:SetText(quest.name)
+	ns.Tip:AddLine(quest.zone .. ", " .. M.Time(quest.minutes), 0.8, 0.8, 0.8)
+	for _, line in ipairs(quest.lines) do ns.Tip:AddLine(line, 1, 1, 1) end
+	if quest.waiting then ns.Tip:AddLine(ns.T("Carregando a recompensa..."), 0.6, 0.6, 0.6) end
+	ns.Tip:AddLine(ns.T("Clique: seguir. Direito: deixar de seguir. Shift: marcador no mapa. Ctrl: pôr ou tirar da rota."), 0.6, 0.6, 0.6, true)
+	ns.Tip:Show()
 end
 
 local function Click(row, mouse)
@@ -278,7 +278,7 @@ local function Row(i)
 	ns.modules.own.Grip(row, window)
 	row:SetScript("OnClick", Click)
 	row:SetScript("OnEnter", Tooltip)
-	row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	row:SetScript("OnLeave", function() ns.Tip:Hide() end)
 	return row
 end
 

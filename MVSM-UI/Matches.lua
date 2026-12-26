@@ -413,29 +413,29 @@ end
 local function Tip(_, item)
 	local tab = ns.db.matchTab
 	if tab == "list" then
-		GameTooltip:SetText(MapName(item.map))
-		if item.m and item.m > 0 then GameTooltip:AddLine("MMR " .. item.m, 1, 1, 1) end
+		ns.Tip:SetText(MapName(item.map))
+		if item.m and item.m > 0 then ns.Tip:AddLine("MMR " .. item.m, 1, 1, 1) end
 		for _, player in ipairs(item.players) do
-			GameTooltip:AddDoubleLine(("%s  %s"):format(player.n:match("^[^-]+") or player.n, (Spec(player.s))),
+			ns.Tip:AddDoubleLine(("%s  %s"):format(player.n:match("^[^-]+") or player.n, (Spec(player.s))),
 				ns.T("%d  dano %s  cura %s"):format(player.r, Short(player.dmg), Short(player.heal)), 1, 1, 1, 0.8, 0.8, 0.8)
 		end
 		if #item.rounds > 1 then
-			GameTooltip:AddLine(" ")
+			ns.Tip:AddLine(" ")
 			for i, round in ipairs(item.rounds) do
 				local names = {}
 				for _, index in ipairs(round.a) do names[#names + 1] = (Spec(item.players[index].s)) end
 				local result = round.w == 1 and "|cff4fbf4f" .. ns.T("ganho") or round.w == 0 and "|cffd8524a" .. ns.T("perdido") or "|cffaaaaaa?"
-				GameTooltip:AddDoubleLine(ns.T("Round %d com %s"):format(i, table.concat(names, ", ")), result .. "|r", 1, 1, 1)
+				ns.Tip:AddDoubleLine(ns.T("Round %d com %s"):format(i, table.concat(names, ", ")), result .. "|r", 1, 1, 1)
 			end
 		end
 	elseif tab == "summary" then
-		GameTooltip:SetText(item.char)
-		GameTooltip:AddLine(item.bracket, 1, 1, 1)
+		ns.Tip:SetText(item.char)
+		ns.Tip:AddLine(item.bracket, 1, 1, 1)
 	elseif tab == "comp" then
-		for _, id in ipairs(item.comp) do GameTooltip:AddLine((Spec(id))) end
+		for _, id in ipairs(item.comp) do ns.Tip:AddLine((Spec(id))) end
 	else
-		GameTooltip:SetText(tab == "map" and MapName(item.key) or (Spec(item.key)))
-		GameTooltip:AddLine(ns.T("%d rounds ganhos de %d"):format(item.won, item.played), 1, 1, 1)
+		ns.Tip:SetText(tab == "map" and MapName(item.key) or (Spec(item.key)))
+		ns.Tip:AddLine(ns.T("%d rounds ganhos de %d"):format(item.won, item.played), 1, 1, 1)
 	end
 end
 

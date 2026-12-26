@@ -142,10 +142,10 @@ local function Tooltip(row)
 	local entry = row.entry
 	if not entry or not entry.char.week then return end -- linha de um personagem já removido
 	local week, fresh = entry.char.week, M.Fresh(entry.char.week)
-	GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
-	GameTooltip:AddLine(entry.name)
-	GameTooltip:AddDoubleLine(ns.T("Visto em"), date("%d/%m %H:%M", week.seen), 1, 1, 1, 1, 1, 1)
-	if week.pvpLevel then GameTooltip:AddDoubleLine(ns.T("iLvl em PvP"), ("%.1f"):format(week.pvpLevel), 1, 1, 1, 1, 1, 1) end
+	ns.Tip:SetOwner(row, "ANCHOR_RIGHT")
+	ns.Tip:AddLine(entry.name)
+	ns.Tip:AddDoubleLine(ns.T("Visto em"), date("%d/%m %H:%M", week.seen), 1, 1, 1, 1, 1, 1)
+	if week.pvpLevel then ns.Tip:AddDoubleLine(ns.T("iLvl em PvP"), ("%.1f"):format(week.pvpLevel), 1, 1, 1, 1, 1, 1) end
 	local keys = {}
 	for key, rating in pairs(entry.char.ratings or {}) do
 		if rating.played > 0 then keys[#keys + 1] = key end
@@ -153,11 +153,11 @@ local function Tooltip(row)
 	table.sort(keys)
 	for _, key in ipairs(keys) do
 		local games = fresh and week.games and week.games[key]
-		GameTooltip:AddDoubleLine(key, ("%d  |cff999999%s|r"):format(entry.char.ratings[key].rating,
+		ns.Tip:AddDoubleLine(key, ("%d  |cff999999%s|r"):format(entry.char.ratings[key].rating,
 			games and ns.T("semana: %d de %d"):format(games.won, games.played) or ns.T("sem jogar na semana")), 1, 1, 1, 1, 1, 1)
 	end
-	if not entry.me then GameTooltip:AddLine(ns.T("Clique direito: tirar do painel"), 0.6, 0.6, 0.6) end
-	GameTooltip:Show()
+	if not entry.me then ns.Tip:AddLine(ns.T("Clique direito: tirar do painel"), 0.6, 0.6, 0.6) end
+	ns.Tip:Show()
 end
 
 --- Redesenha o painel aberto.
@@ -240,9 +240,9 @@ local function Create()
 		end
 		ns.modules.own.Grip(row, window)
 		row:SetScript("OnEnter", Tooltip)
-		row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+		row:SetScript("OnLeave", function() ns.Tip:Hide() end)
 		row:SetScript("OnClick", function(self)
-			GameTooltip:Hide()
+			ns.Tip:Hide()
 			if self.entry then M.Forget(self.entry.name) end
 		end)
 		window.rows[i] = row
