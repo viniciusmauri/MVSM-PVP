@@ -21,7 +21,7 @@ Autor: Mauri. Versão: 1.5.0.
 
 ## Novidades da 1.5.0
 
-- Copiar barras: guarde barras, teclas e macros e aplique em outro personagem. Entre classes, kick, defensivos e outras funções vão para os mesmos botões.
+- Copiar perfil: cada personagem tem um perfil que se salva sozinho, e um clique copia a interface inteira, com barras, teclas e macros, em outro. As mudanças valem só para ele ou para a conta.
 - Análise das partidas (`/mvsm partidas`): Solo Shuffle, 2v2 e 3v3 por spec inimiga, comp, aliado e mapa, e o rating de todos os personagens.
 - Barra de recurso da classe, a do próprio jogo com o visual do addon.
 - Botões das barras mudam de cor fora de alcance ou sem recurso.
@@ -63,7 +63,7 @@ Autor: Mauri. Versão: 1.5.0.
 - Healer fora de alcance: escreve HEALER FORA DE ALCANCE no centro da tela quando o healer do grupo de arena está fora de alcance. Só funciona na arena e só se você não for o healer. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Frames de cura: para grupos de até 5, só em spec de healer, a menos que você escolha outra coisa. Vida, cura a caminho, escudo, seus HoTs, o que você dissipa e alcance. Para curar com o clique, use o Click Casting do próprio jogo. Desliga sozinho com outro addon de mesma função ativo.
 - Barras de ação: quando cada barra aparece, textos e atalhos definidos com o mouse sobre o botão. Posição, tamanho e linhas continuam no Modo de Edição do jogo.
-- Copiar barras: guarda as barras, as teclas e as macros usadas nelas, por personagem e spec, e aplica em outro com um clique, fora de combate. Na mesma classe é cópia exata, e cria as macros que faltam sem mexer nas suas. Em outra classe, kick, defensivos, stun, CC, mobilidade, dispel, purge e burst vão para os mesmos botões, trocando de lugar com o que estava lá. As teclas passam a valer só no personagem que recebeu. Desfazer volta ao que havia antes. Só testado em simulação.
+- Copiar perfil: cada personagem e spec tem um perfil que se salva sozinho alguns segundos depois de cada mudança (há também o botão Salvar perfil agora). Um clique copia para outro personagem a configuração inteira do addon, o layout do Modo de Edição, as barras ligadas, os ajustes do jogo mexidos pelo addon, as barras, as teclas e as macros usadas nelas, e dá para escolher o que vai. No começo a conta toda usa a mesma interface; quem é separado, ou recebe a de um personagem separado, passa a ter a sua, e suas mudanças valem só para ele até você escolher A conta inteira. Barras na mesma classe são cópia exata; em outra, kick, defensivos, stun, CC, mobilidade, dispel, purge e burst vão para os mesmos botões. Ouro, histórico e preços não são copiados. Desfazer volta ao que havia antes. Só testado em simulação.
 - Cor dos botões: o ícone fica vermelho fora de alcance e azul sem recurso, nas barras 1 a 8, com cores à sua escolha. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Barra de recurso: a barra pessoal do próprio jogo (vida, recurso e combo points, runas, Holy Power, Chi, essência ou soul shards), com a textura e a fonte do addon. É ligada uma vez; depois vale a sua escolha. Tamanho e quando aparece ficam no layout MVSM UI do Modo de Edição. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Anel no cursor: círculo para achar o mouse na luta, com o global cooldown e a sua conjuração em volta. Em combate, também em arena e BG, ou sempre. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
@@ -213,7 +213,7 @@ O painel mostra, por personagem: rating atual, melhor rating, vitórias e partid
 - Os módulos ficam desligados enquanto um addon conhecido com a mesma função estiver ativo. Um addon que não conhecemos não é detectado.
 - A voz (português ou inglês) só anuncia buffs (auras aplicadas); não anuncia casts, kicks nem trinket.
 - A melhoria de itens é uma conta de atributos com pesos estimados, não uma simulação: efeito de berloque e bônus de conjunto ficam de fora. Em PvP, os atributos são estimados para o nível de item de PvP. Specs sem guia conferido começam neutras.
-- As magias de cada função em Copiar barras foram escritas à mão e ainda não foram conferidas no jogo: a que estiver errada só não é movida.
+- As magias de cada função em Copiar perfil foram escritas à mão e ainda não foram conferidas no jogo: a que estiver errada só não é movida.
 - O alerta de burst mostra os buffs que o jogo classifica como importantes, sem os defensivos: o addon não pode ler qual é o buff, então algum que não seja burst pode aparecer. Ainda não foi visto numa arena.
 - Em Midnight, o jogo esconde dos addons parte dos dados de combate. Algumas informações dependem do que o jogo revela.
 - Não guarda dados de jogadores que você nunca encontrou: só registra rating de quem apareceu no placar de partidas que você jogou ou de quem você inspecionou com /mvsm inspect, e rating/MMR só dos seus próprios personagens.

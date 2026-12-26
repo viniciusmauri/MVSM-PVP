@@ -549,7 +549,7 @@ end
 function options.Extra()
 	local T = ns.T
 	return {
-		profiles = { T("Perfis"), BuildProfiles },
+		profiles = { T("DPS, healer e tanque"), BuildProfiles },
 		graphics = { T("Gráficos"), BuildGraphics, "graphics" },
 		weekly = { T("Semana"), BuildWeekly, "weekly" },
 		goldbank = { T("Ouro alvo"), BuildGoldBank, "goldbank" },
@@ -571,7 +571,7 @@ function options.Extra()
 		delves = { T("Delves"), options.BuildDelves, "delves" },
 		keytimer = { T("Cronômetro de M+"), options.BuildKeyTimer, "keytimer" },
 		guide = { T("Guia"), options.BuildGuide, "guide" },
-		barsets = { T("Copiar barras"), options.BuildBarSets, "barsets" },
+		barsets = { T("Copiar perfil"), options.BuildBarSets, "barsets" },
 		barcolor = { T("Cores"), options.BuildBarColors, "barcolor" },
 		resource = { T("Recurso"), options.BuildResource, "resource" },
 		ring = { T("Cursor"), options.BuildRing, "ring" },

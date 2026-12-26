@@ -63,7 +63,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	graphics = true, gfxPlaces = {},
 	weekly = true, weeklyX = 0, weeklyY = 60,
 	goldbank = true, goldTargets = {}, goldTargetAll = false, goldbankMode = "both",
-	barsets = true, barSets = {}, barUndo = {}, barSetKeys = true, barSetMacros = true,
+	barsets = true, barSets = {}, barUndo = {}, barSetKeys = true, barSetMacros = true, barSetBars = true, barSetUi = true, barSetGame = true, barSetAuto = true,
 	barcolor = true, barColorRange = { 0.9, 0.2, 0.15 }, barColorPower = { 0.3, 0.45, 1 },
 	resource = true, resStarted = false, resSize = 100, resWidth = 100, resHeight = 15, resHealth = true, resText = true, resCombat = false, resPlayer = true,
 	ring = true, ringWhere = "combat", ringSize = 56, ringBase = true, ringGcd = true, ringCast = true,
@@ -72,6 +72,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 -- Idioma do primeiro uso segue o do cliente.
 DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
 DEFAULTS.voiceLang = DEFAULTS.lang
+ns.DEFAULTS = DEFAULTS
 -- Original que faz a mesma coisa: com ele carregado, o módulo daqui fica desligado.
 local ORIGINAL = { auction = "Auctionator", healer = "MiniHealerRange", trinketglow = "MiniTrinketGlow", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates",
 	guide = "ZygorGuidesViewer", worldquests = "WorldQuestTracker", dialogue = "DialogueUI", upgrade = "Pawn", delves = "DelveCompanion", keytimer = "WarpDeplete", healframes = "DandersFrames", move = "BlizzMove", collections = "MountJournalEnhanced", era = "ItemEra",
@@ -203,6 +204,7 @@ events:SetScript("OnEvent", function(_, event, arg1)
 	if event == "ADDON_LOADED" then
 		if arg1 == "MVSM-UI" then
 			MVSMPVPDB = MVSMPVPDB or {}
+			ns.modules.settings.Load(MVSMPVPDB) -- antes das migrações, que valem para o que está em uso
 			ns.Migrate(MVSMPVPDB)
 			for key, value in pairs(DEFAULTS) do
 				if MVSMPVPDB[key] == nil then MVSMPVPDB[key] = value end

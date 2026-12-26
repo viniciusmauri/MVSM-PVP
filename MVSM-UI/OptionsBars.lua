@@ -1,25 +1,51 @@
--- Abas das barras (copiar, cores e recurso) e do anel no cursor. Usam as peças da Options.lua.
+-- Abas do perfil, das barras (cores e recurso) e do anel no cursor. Usam as peças da Options.lua.
 local _, ns = ...
 
 local options = ns.modules.options
 local kit = options.kit
 
---- Guardar e aplicar barras, teclas e macros.
+--- Perfil dos personagens: guardar, copiar e escolher para quem valem as mudanças.
 function options.BuildBarSets(page)
-	local T, sets = ns.T, ns.modules.barsets
-	kit.Module(page, "barsets", T("Copiar barras"), T("Barras, teclas e macros entre personagens"), T("Guardar as de agora"), function()
+	local T, sets, settings = ns.T, ns.modules.barsets, ns.modules.settings
+	kit.Module(page, "barsets", T("Copiar perfil"), T("A interface inteira, de um personagem para outro"), T("Salvar perfil agora"), function()
 		if sets.Save() then page.Refresh() end
 	end)
-	kit.Toggle(page, "barSetKeys", 0, -48, T("Levar as teclas"), T("Passam a valer só neste personagem"))
-	kit.Toggle(page, "barSetMacros", 270, -48, T("Criar as macros que faltam"), T("Só na mesma classe"))
-	kit.Section(page, 0, -98, T("Guardadas"))
-	local empty = kit.Text(page, "GameFontDisable", 0, -122, T("Nada guardado ainda. Entre no personagem com as barras prontas e guarde."))
+	kit.Button(page, T("Editar UI"), 90, function()
+		MVSMPVPPanel:Hide()
+		ns.modules.unlock.Open()
+	end):SetPoint("TOPRIGHT", -156, -4)
+
+	kit.Section(page, 0, -46, T("As mudanças que eu fizer aqui valem para"))
+	local scope = {}
+	for i, entry in ipairs({ { "own", T("Só este personagem") }, { "account", T("A conta inteira") } }) do
+		scope[i] = kit.Button(page, entry[2], 170, function()
+			sets.Scope(entry[1])
+			page.Refresh()
+		end)
+		scope[i]:SetPoint("TOPLEFT", (i - 1) * 178, -64)
+	end
+	local back = kit.Button(page, T("Voltar à da conta"), 150, function()
+		sets.Scope("back")
+		page.Refresh()
+	end)
+	back:SetPoint("TOPLEFT", 356, -64)
+
+	kit.Section(page, 0, -106, T("O que copiar"))
+	kit.Toggle(page, "barSetUi", 0, -122, T("Interface do addon"), T("Todas as opções, cores e posições"))
+	kit.Toggle(page, "barSetGame", 270, -122, T("Modo de Edição e jogo"), T("Layout, barras ligadas e ajustes"))
+	kit.Toggle(page, "barSetBars", 0, -160, T("Barras de ação"), T("Entre classes, por função"))
+	kit.Toggle(page, "barSetKeys", 270, -160, T("Teclas"), T("Passam a valer só neste personagem"))
+	kit.Toggle(page, "barSetMacros", 0, -198, T("Macros das barras"), T("Só na mesma classe"))
+	kit.Toggle(page, "barSetAuto", 270, -198, T("Salvar sozinho"), T("Alguns segundos depois de cada mudança"))
+
+	kit.Section(page, 0, -248, T("Perfis dos personagens"))
+	local empty = kit.Text(page, "GameFontDisable", 0, -276, T("Nenhum perfil ainda. Ele se cria sozinho alguns segundos depois de entrar no personagem."))
 	local undo = kit.Button(page, T("Desfazer o último"), 150, function()
 		sets.Undo()
 		page.Refresh()
 	end)
-	undo:SetPoint("TOPRIGHT", 0, -94)
-	local content, rows = kit.Scroll(page, 0, -124, 506, 270), {}
+	undo:SetPoint("TOPRIGHT", 0, -242)
+	local content, rows = kit.Scroll(page, 0, -274, 506, 200), {}
 
 	local function Row(i)
 		local row = CreateFrame("Frame", nil, content)
@@ -28,10 +54,11 @@ function options.BuildBarSets(page)
 		row.text = kit.Text(row, "GameFontHighlight", 0, -6, "")
 		row.text:SetWidth(312)
 		row.text:SetWordWrap(false)
-		kit.Button(row, T("Aplicar"), 90, function()
+		row.copy = kit.Button(row, T("Copiar aqui"), 90, function()
 			sets.Apply(row.key)
 			page.Refresh()
-		end):SetPoint("TOPLEFT", 318, 0)
+		end)
+		row.copy:SetPoint("TOPLEFT", 318, 0)
 		kit.Button(row, T("Apagar"), 86, function()
 			sets.Delete(row.key)
 			page.Refresh()
@@ -41,7 +68,10 @@ function options.BuildBarSets(page)
 	end
 
 	function page.Refresh()
-		local list = sets.List()
+		local list, mine, own = sets.List(), sets.Mine(), settings.IsOwn()
+		kit.Choose(scope[1], own)
+		kit.Choose(scope[2], not own)
+		back:SetShown(own)
 		empty:SetShown(#list == 0)
 		undo:SetShown(sets.CanUndo())
 		for i, entry in ipairs(list) do
@@ -50,15 +80,15 @@ function options.BuildBarSets(page)
 			local _, spec = GetSpecializationInfoByID(set.spec)
 			row.key = entry[1]
 			row.text:SetText(("%s, %s, %s"):format(color and color:WrapTextInColorCode(set.name) or set.name, spec or "?", date("%d/%m/%Y", set.time)))
+			row.copy:SetShown(entry[1] ~= mine) -- em si mesmo não há o que copiar
 			row:Show()
 		end
 		for i = #list + 1, #rows do rows[i]:Hide() end
 		content:SetHeight(math.max(1, #list * 30))
 	end
 	page.Refresh()
-	kit.Note(page, 0, -406, T("Mesma classe: cópia exata, com as macros. O que o personagem não tiver fica como está."))
-	kit.Note(page, 0, -440, T("Outra classe: o kick, os defensivos, o stun, o CC, a mobilidade, o dispel e o burst vão para os mesmos botões, trocando de lugar com o que estava lá."))
-	kit.Note(page, 0, -490, T("Nada é aplicado sozinho. Antes de cada Aplicar, o addon guarda o que havia, para o Desfazer."))
+	kit.Note(page, 0, -486, T("No começo todos usam a interface da conta. Copiar a de quem tem uma própria separa este personagem; para levar as mudanças a todos, escolha A conta inteira."))
+	kit.Note(page, 0, -522, T("Quem já tem interface própria continua com ela. O Desfazer volta ao que havia antes da última cópia."))
 end
 
 --- Cor do botão fora de alcance e sem recurso.

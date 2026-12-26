@@ -1,7 +1,8 @@
--- Barras, teclas e macros guardadas por personagem e spec, para levar a outro personagem.
--- Mesma classe: cópia exata. Outra classe: o kick, os defensivos, o stun e as outras funções vão para os mesmos
--- botões, trocando de lugar com o que estava lá. Tudo parte de um clique, fora de combate, e guarda antes o que
--- havia, para o Desfazer.
+-- Perfil de cada personagem e spec, para copiar em outro: barras, teclas, macros, a configuração do addon, o layout
+-- do Modo de Edição e os ajustes do jogo que o addon mexe. O perfil se atualiza sozinho; copiar parte de um clique,
+-- fora de combate, e guarda antes o que havia, para o Desfazer.
+-- Barras na mesma classe: cópia exata. Em outra: o kick, os defensivos, o stun e as outras funções vão para os
+-- mesmos botões, trocando de lugar com o que estava lá.
 local _, ns = ...
 
 local M = {}
@@ -352,27 +353,63 @@ local function WriteKeys(keys)
 	return count
 end
 
+-- Ajustes do jogo ---------------------------------------------------------------------------------------
+
+--- O que o addon já mudou no jogo por este personagem, mais as barras ligadas e o layout do Modo de Edição.
+local function ReadGame()
+	local cvars = { nameplateShowSelf = true }
+	for name in pairs(ns.db.cvarBackup) do cvars[name] = true end
+	for name in pairs(ns.db.profileBackup and ns.db.profileBackup.game or {}) do cvars[name] = true end
+	for name in pairs(cvars) do cvars[name] = C_CVar.GetCVar(name) end
+	return { cvars = cvars, bars = { GetActionBarToggles() }, layout = ns.modules.unlock.ReadLayout() }
+end
+
+--- true se algo mudou.
+local function WriteGame(game)
+	local changed = false
+	for name, value in pairs(game.cvars) do
+		if C_CVar.GetCVar(name) ~= value then
+			ns.modules.plates.SetCVar(name, value) -- guarda o original, para o Restaurar das nameplates
+			changed = true
+		end
+	end
+	local now = { GetActionBarToggles() }
+	for i, on in ipairs(game.bars) do
+		if on ~= now[i] then
+			SetActionBarToggles(unpack(game.bars))
+			changed = true
+			break
+		end
+	end
+	return ns.modules.unlock.UseLayout(game.layout) or changed
+end
+
 -- Guardar e aplicar ------------------------------------------------------------------------------------
 
 local function Me()
 	return ns.modules.stats.Me() .. " " .. (PlayerUtil.GetCurrentSpecID() or 0)
 end
+M.Mine = Me
 
 --- Fotografa as barras e teclas de agora.
 local function Snapshot()
 	local set = { slots = {}, keys = ReadKeys(), time = time(), spec = PlayerUtil.GetCurrentSpecID() }
 	set.class = select(2, UnitClass("player"))
 	set.name = ns.modules.stats.Me()
+	set.who = ns.modules.settings.Me()
+	set.game = ReadGame()
 	local roles = RoleIndex((MyRoles()))
 	for _, slot in ipairs(SLOTS) do set.slots[slot] = Read(slot, roles) end
 	return set
 end
 
---- Guarda as barras do personagem e da spec de agora, no lugar das que havia dele.
-function M.Save()
+--- Atualiza o perfil do personagem e da spec de agora.
+function M.Save(quiet)
 	if not PlayerUtil.GetCurrentSpecID() then return end
-	ns.db.barSets[Me()] = Snapshot()
-	ns.Print(ns.T("barras, teclas e macros guardadas."))
+	local set = Snapshot()
+	if quiet and not next(set.slots) then return end -- barras ainda não carregadas
+	ns.db.barSets[Me()] = set
+	if not quiet then ns.Print(ns.T("perfil deste personagem guardado.")) end
 	return true
 end
 
@@ -402,6 +439,7 @@ local function Finish(report, keys)
 	ClearCursor()
 	ns.Print(ns.T("barras prontas: %d botões postos, %d limpos, %d macros criadas, %d teclas mudadas."):format(
 		report.placed, report.cleared, report.macros, keys))
+	if report.interface then ns.Print(ns.T("a interface e os ajustes do jogo também foram copiados.")) end
 	if #report.missing > 0 then
 		local names, seen = {}, {}
 		for _, name in ipairs(report.missing) do
@@ -409,6 +447,10 @@ local function Finish(report, keys)
 			seen[name] = true
 		end
 		ns.Print(ns.T("ficou de fora, porque este personagem não tem ou não há botão livre: %s."):format(table.concat(names, ", ")))
+	end
+	if report.interface then
+		if MVSMPVPPanel then MVSMPVPPanel:Hide() end -- ela mostra as escolhas antigas
+		ns.modules.unlock.AskReload()
 	end
 	return report
 end
@@ -422,11 +464,41 @@ function M.Apply(key)
 	local set = ns.db.barSets[key]
 	if not set or not ns.Enabled("barsets") then return end
 	if InCombatLockdown() then return ns.Print(ns.T("saia do combate para mudar as barras.")) end
-	ns.db.barUndo[Me()] = Snapshot()
+	local db, settings = ns.db, ns.modules.settings
+	-- as escolhas do que copiar são lidas antes: a configuração copiada pode trazer outras
+	local bars, wantKeys, game, ui = db.barSetBars, db.barSetKeys, db.barSetGame and set.game, db.barSetUi and set.who
+	local undo = Snapshot()
+	undo.ui = settings.IsOwn() and settings.Of(settings.Me()) or nil
+	db.barUndo[Me()] = undo
 	local report, keys = Report(), 0
-	if set.class == select(2, UnitClass("player")) then Exact(set.slots, report) else ByRole(set, report) end
-	if ns.db.barSetKeys then keys = WriteKeys(set.keys) end
+	if game and WriteGame(game) then report.interface = true end
+	if bars and set.class == select(2, UnitClass("player")) then Exact(set.slots, report) elseif bars then ByRole(set, report) end
+	if wantKeys then keys = WriteKeys(set.keys) end
+	if ui and not settings.SameAs(ui) then
+		settings.Use(settings.Of(ui))
+		report.interface = true
+	end
 	return Finish(report, keys)
+end
+
+--- As mudanças passam a valer só neste personagem ("own") ou na conta inteira ("account").
+-- "back" larga a deste personagem e volta à da conta.
+function M.Scope(kind)
+	local settings = ns.modules.settings
+	if InCombatLockdown() then return ns.Print(ns.T("saia do combate para editar.")) end
+	if kind == "own" then
+		settings.SetOwn(true) -- igual ao que está em uso: nada a recarregar
+	elseif settings.IsOwn() then
+		local undo = { ui = settings.Of(settings.Me()) }
+		if kind == "account" then
+			undo.shared = settings.ToAccount()
+		else
+			settings.SetOwn(false)
+			if MVSMPVPPanel then MVSMPVPPanel:Hide() end
+			ns.modules.unlock.AskReload()
+		end
+		ns.db.barUndo[Me()] = undo
+	end
 end
 
 --- Volta ao que havia antes do último Aplicar. As macros criadas ficam.
@@ -434,9 +506,51 @@ function M.Undo()
 	local old = ns.db.barUndo[Me()]
 	if not old then return end
 	if InCombatLockdown() then return ns.Print(ns.T("saia do combate para mudar as barras.")) end
-	local report = Report()
-	Exact(old.slots, report)
-	local keys = WriteKeys(old.keys)
+	local report, keys, settings = Report(), 0, ns.modules.settings
+	if old.shared then
+		-- só tinha mudado de quem é a configuração
+		settings.FromAccount(old.shared)
+		ns.db.barUndo[Me()] = nil
+		return report
+	end
+	if old.slots then
+		Exact(old.slots, report)
+		keys = WriteKeys(old.keys)
+	end
+	if old.game and WriteGame(old.game) then report.interface = true end
+	if old.ui then
+		settings.Use(old.ui)
+		report.interface = true
+	elseif settings.IsOwn() and old.game then
+		settings.SetOwn(false)
+		report.interface = true
+	end
 	ns.db.barUndo[Me()] = nil
 	return Finish(report, keys)
+end
+
+-- Atualizar sozinho -------------------------------------------------------------------------------------
+
+local waiting
+
+--- Uma leitura só, alguns segundos depois da última mudança e fora de combate.
+local Later
+function Later()
+	if waiting then waiting:Cancel() end
+	waiting = C_Timer.NewTimer(8, function()
+		waiting = nil
+		if not ns.db.barSetAuto then return end
+		if InCombatLockdown() then return Later() end
+		M.Save(true)
+	end)
+end
+
+function M.Init()
+	if not ns.Enabled("barsets") then return end
+	local events = CreateFrame("Frame")
+	for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_SPECIALIZATION_CHANGED", "ACTIONBAR_SLOT_CHANGED", "UPDATE_BINDINGS",
+		"UPDATE_MACROS", "EDIT_MODE_LAYOUTS_UPDATED" }) do
+		events:RegisterEvent(event)
+	end
+	events:SetScript("OnEvent", Later)
 end

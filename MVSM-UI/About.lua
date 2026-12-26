@@ -17,7 +17,7 @@ M.IDEA = {
 
 M.NEWS = {
 	{ "1.5.0", {
-		"Copiar barras: guarde barras, teclas e macros e aplique em outro personagem. Entre classes, kick, defensivos e outras funções vão para os mesmos botões.",
+		"Copiar perfil: cada personagem tem um perfil que se salva sozinho, e um clique copia a interface inteira, com barras, teclas e macros, em outro. As mudanças valem só para ele ou para a conta.",
 		"Análise das partidas (/mvsm partidas): Solo Shuffle, 2v2 e 3v3 por spec inimiga, comp, aliado e mapa, e o rating de todos os personagens.",
 		"Barra de recurso da classe, a do próprio jogo com o visual do addon.",
 		"Botões das barras mudam de cor fora de alcance ou sem recurso.",

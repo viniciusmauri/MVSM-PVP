@@ -10,7 +10,7 @@ Author: Mauri. Version: 1.5.0.
 
 ## New in 1.5.0
 
-- Copy bars: save bars, keys and macros and apply them on another character. Across classes, the kick, defensives and other roles go to the same buttons.
+- Copy profile: each character has a profile that saves itself, and one click copies the whole interface, with bars, keys and macros, to another. Changes apply to that character only or to the account.
 - Match analysis (`/mvsm matches`): Solo Shuffle, 2v2 and 3v3 by enemy spec, comp, ally and map, plus the rating of all your characters.
 - Class resource bar: the game's own, with the addon's look.
 - Bar buttons change color when out of range or out of resource.
@@ -52,7 +52,7 @@ Author: Mauri. Version: 1.5.0.
 - Healer out of range: writes HEALER OUT OF RANGE (HEALER FORA DE ALCANCE when the addon is set to Portuguese) in the center of the screen when the arena group healer is out of range. It only works in the arena and only if you are not the healer. It stays off automatically if another addon with the same job is active.
 - Healing frames: for groups of up to 5, only on a healer spec unless you choose otherwise. Health, incoming heals, shields, your HoTs, what you can dispel and range. To heal by clicking, use the game's own Click Casting. Off while another addon with the same job is enabled.
 - Action bars: when each bar shows, texts, and keybinds set by hovering a button. Position, size and rows stay in the game's Edit Mode.
-- Copy bars: saves the bars, the keys and the macros used on them, per character and spec, and applies them on another one with a click, out of combat. Within the same class it is an exact copy, and it creates missing macros without touching yours. On another class, kick, defensives, stun, CC, mobility, dispel, purge and burst go to the same buttons, swapping places with what was there. The keys become specific to the receiving character. Undo restores what was there before. Tested only in simulation.
+- Copy profile: each character and spec has a profile that saves itself a few seconds after each change (there is also a Save profile now button). One click copies to another character the whole addon configuration, the Edit Mode layout, the enabled bars, the game settings the addon changed, the bars, the keys and the macros used on them, and you choose what goes. At first the whole account shares one interface; a character that is separated, or receives a separated one's, gets its own, and its changes stay with it until you choose The whole account. Bars within the same class are an exact copy; on another class, kick, defensives, stun, CC, mobility, dispel, purge and burst go to the same buttons. Gold, history and prices are not copied. Undo restores what was there before. Tested only in simulation.
 - Button colors: the icon turns red when out of range and blue when out of resource, on bars 1 to 8, with colors of your choice. Tested only in simulation. Turns itself off when another addon with the same function is active.
 - Resource bar: the game's own personal bar (health, resource and combo points, runes, Holy Power, Chi, essence or soul shards), with the addon's texture and font. It is switched on once; after that your choice stands. Size and when it shows live in the MVSM UI layout in Edit Mode. Tested only in simulation. Turns itself off when another addon with the same function is active.
 - Cursor ring: a circle to find the mouse in a fight, with the global cooldown and your cast around it. In combat, also in arena and BG, or always. Tested only in simulation. Turns itself off when another addon with the same function is active.
@@ -202,7 +202,7 @@ The panel shows, per character: current rating, best rating, wins and matches, w
 - Modules stay off while a known addon with the same job is active. An addon we do not know about is not detected.
 - Voice (Portuguese or English) only announces buffs (applied auras); it does not announce casts, kicks or trinkets.
 - Item upgrades add up stats with estimated weights; this is not a simulation, and trinket effects and set bonuses are left out. In PvP, stats are estimated at the PvP item level. Specs without a verified guide start neutral.
-- The spells for each role in Copy bars were written by hand and not yet checked in the game: a wrong one is simply not moved.
+- The spells for each role in Copy profile were written by hand and not yet checked in the game: a wrong one is simply not moved.
 - The burst alert shows the buffs the game classifies as important, minus the defensives: the addon cannot read which buff it is, so one that is not a burst may appear. Not seen in a real arena yet.
 - In Midnight the game hides part of the combat data from addons. Some information depends on what the game reveals.
 - No data on players you never met: it only records ratings of players who appeared on the scoreboard of matches you played or whom you inspected with /mvsm inspect, and ratings/MMR only of your own characters.

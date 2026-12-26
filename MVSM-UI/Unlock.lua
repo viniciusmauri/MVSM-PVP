@@ -203,6 +203,43 @@ function M.SaveSettings(frame, values)
 	return Activate(info, index)
 end
 
+--- Layout em uso, para levar a outro personagem. Os da conta já existem em todos: basta o nome.
+function M.ReadLayout()
+	local info = Layouts()
+	local active = info.layouts[info.activeLayout]
+	if not active then return end
+	local own = active.layoutType == Enum.EditModeLayoutType.Character
+	return { name = active.layoutName, own = own or nil, who = own and UnitName("player") or nil, layout = own and CopyTable(active) or nil }
+end
+
+--- Usa um layout lido por ReadLayout. Um que era só do outro personagem vira um da conta. true se mudou algo.
+function M.UseLayout(saved)
+	if InCombatLockdown() or not saved then return end
+	local info, presets = Layouts()
+	local name, mine = saved.name, saved.own and saved.who == UnitName("player")
+	if saved.own and not mine then name = ("%s (%s)"):format(saved.name, saved.who) end
+	local index = Find(info.layouts, name)
+	if not index and saved.layout then
+		local count, last = 0, presets
+		for i, layout in ipairs(info.layouts) do
+			if layout.layoutType == Enum.EditModeLayoutType.Account then count, last = count + 1, i end
+		end
+		if count >= Constants.EditModeConsts.EditModeMaxLayoutsPerType then
+			ns.Print(ns.T("você já tem o máximo de layouts no Modo de Edição; apague um e tente de novo."))
+			return
+		end
+		index = last + 1
+		table.insert(info.layouts, index, { layoutName = name, layoutType = Enum.EditModeLayoutType.Account, systems = CopyTable(saved.layout.systems) })
+		return Activate(info, index)
+	elseif index and saved.layout and not mine then
+		info.layouts[index].systems = CopyTable(saved.layout.systems) -- cópia de antes: atualiza
+		return Activate(info, index)
+	elseif index and index ~= info.activeLayout then
+		C_EditMode.SetActiveLayout(index)
+		return true
+	end
+end
+
 --- Volta para o layout que estava em uso antes do MVSM UI (o MVSM UI fica guardado).
 function M.OriginalLayout()
 	if InCombatLockdown() or not ns.db.uiPrevious then return end
@@ -271,7 +308,7 @@ function M.AskReload()
 		local text = ask:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 		text:SetPoint("TOP", 0, -18)
 		text:SetWidth(300)
-		text:SetText(ns.T("Layout aplicado. Recarregue a interface para terminar."))
+		text:SetText(ns.T("Ajustes aplicados. Recarregue a interface para terminar."))
 		local function Add(label, x, onClick)
 			local button = ns.Flat(CreateFrame("Button", nil, ask, "UIPanelButtonTemplate"), "button")
 			button:SetSize(150, 26)

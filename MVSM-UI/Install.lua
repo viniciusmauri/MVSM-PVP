@@ -25,7 +25,7 @@ M.list = {
 	{ "pulse", "Aviso de cooldown pronto", "O ícone pisca quando a habilidade volta" },
 	{ "log", "Combat log na arena", "Liga ao entrar e desliga ao sair" },
 	{ "bars", "Barras de habilidade", "Visibilidade e textos" },
-	{ "barsets", "Copiar barras", "Barras, teclas e macros entre personagens" },
+	{ "barsets", "Copiar perfil", "A interface inteira, de um personagem para outro" },
 	{ "barcolor", "Cor dos botões", "Fora de alcance ou sem recurso" },
 	{ "resource", "Barra de recurso", "A do jogo, com o visual do addon" },
 	{ "ring", "Anel no cursor", "Global cooldown e a sua conjuração" },

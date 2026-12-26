@@ -1182,7 +1182,7 @@ end
 -- peças usadas pelas abas da OptionsExtra.lua e pelo filtro de grupos
 M.kit = { Text = Text, Button = Button, Toggle = Toggle, Stepper = Stepper, Dropdown = Dropdown, Choice = Choice,
 	Section = Section, Note = Note, Module = Module, ColorButton = ColorButton, Switcher = Switcher, Input = Input,
-	Scroll = Scroll }
+	Scroll = Scroll, Choose = Choose }
 
 --- Botão do menu lateral: nome à esquerda e faixa de destaque quando aberto.
 local function Tab(parent, label, y, onClick)
@@ -1328,7 +1328,8 @@ local function Build()
 	local y = -72
 	for _, section in ipairs({
 		{ T("Geral"), {
-			{ T("Addon"), { { T("Geral"), BuildGeneral }, extra.profiles, extra.graphics, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Erros"), BuildBugs, "bugs" } } },
+			{ T("Addon"), { { T("Geral"), BuildGeneral }, extra.graphics, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Erros"), BuildBugs, "bugs" } } },
+			{ T("Perfis"), { extra.barsets, extra.profiles } },
 			{ T("Janelas"), { { T("Visual das janelas"), M.BuildWindows }, { T("Mover janelas"), M.BuildMove, "move" } } } } },
 		{ "PvP", {
 			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, extra.burst, ns.modules.voice.HAS and { T("Voz"), BuildVoice, "voice" } or nil } },
@@ -1338,7 +1339,7 @@ local function Build()
 			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer, extra.worldquests } } } },
 		{ T("Na tela"), {
 			{ T("Interface"), { { T("Visual"), BuildStyle, "style" },{ T("Retratos"), BuildGameFrames, "gameframes" }, { T("Extras"), BuildGameExtras, "gameframes" }, { T("Combate"), BuildCombatText, "combattext" }, extra.ring } },
-			{ T("Barras de ação"), { { T("Barras"), BuildBars, "bars" }, extra.barsets, extra.barcolor, extra.resource, { T("Cooldowns"), BuildPulse, "pulse" } } },
+			{ T("Barras de ação"), { { T("Barras"), BuildBars, "bars" }, extra.barcolor, extra.resource, { T("Cooldowns"), BuildPulse, "pulse" } } },
 			{ T("Aliados"), { extra.healframes, extra.party, { T("Healer"), BuildHealer, "healer" } } },
 			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates, extra.plateauras } },
 			{ T("Painéis"), { { T("Barra de info"), BuildInfoBar, "infobar" }, extra.meter, { T("Personagem"), BuildCharacter, "character" }, extra.upgrade, extra.weekly } },
