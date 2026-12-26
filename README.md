@@ -19,6 +19,13 @@ Autor: Mauri. Versão: 1.8.0.
 | ![Conjuntos de transmog](media/06-conjuntos.jpg)<br>Conjuntos de transmog | ![Bolsas](media/07-bolsas.jpg)<br>Bolsas |
 | ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
 
+## Novidades da 1.9.0
+
+- Molduras em mais lugares: chat, barras de ação, micro menu e bolsas. A página Molduras agora fica na aba Interface, e cada lugar pode ficar sem moldura.
+- Moldura nova, Horda: ferro, faixa vermelha e pontas. Par da Aliança, e a Espinhos continua.
+- Recarregar agora voltou a funcionar: o jogo bloqueava o recarregar pedido pelo addon.
+- O aviso de crítico na tela e o grito foram retirados do addon. A sequência de abates continua.
+
 ## Novidades da 1.8.0
 
 - Guia de level refeito: rota numerada a partir de onde você está, por distância, XP, entregas e campanha, com as próximas missões da mesma história logo abaixo.
@@ -42,7 +49,6 @@ Autor: Mauri. Versão: 1.8.0.
 ## Novidades da 1.6.0
 
 - Sequência de abates: Double Kill, Triple Kill, Multi Kill e Monster Kill quando o golpe final em um jogador é seu, com estouro na tela e locutor. Fica em PvP, aba Abates.
-- Aviso de crítico no estilo gibi, com um grito. Dá para tirar o som, o estouro ou o aviso inteiro na mesma aba.
 
 ## Novidades da 1.5.2
 
@@ -53,7 +59,7 @@ Autor: Mauri. Versão: 1.8.0.
 
 - Meu frame, em Interface: barras de vida e recurso do seu retrato no tamanho que você quiser, puxando o canto na tela, com escolha de moldura, cor, texto e retrato.
 - O guia abre sozinho quando você aceita uma missão. Em combate, espera a luta acabar; dá para desligar na aba Guia.
-- Molduras também no minimapa: os oito desenhos, em Interface moderna > Moldura do minimapa.
+- Molduras também no minimapa: os oito desenhos, em Interface > Molduras.
 - Correção dos erros de ação bloqueada e de vida dos frames em combate: menu do jogo, dicas e tela do personagem não são mais tocados pelo código do addon.
 - Clicar na honra ou nas moedas da barra de informações abre a tela do personagem, não mais direto a aba de moedas.
 
@@ -104,7 +110,7 @@ Autor: Mauri. Versão: 1.8.0.
 - Frames de cura: para grupos de até 5, só em spec de healer, a menos que você escolha outra coisa. Vida, cura a caminho, escudo, seus HoTs, o que você dissipa e alcance. Para curar com o clique, use o Click Casting do próprio jogo. Desliga sozinho com outro addon de mesma função ativo.
 - Barras de ação: quando cada barra aparece, textos e atalhos definidos com o mouse sobre o botão. Posição, tamanho e linhas continuam no Modo de Edição do jogo.
 - Copiar perfil: cada personagem e spec tem um perfil que se salva sozinho alguns segundos depois de cada mudança (há também o botão Salvar perfil agora). Um clique copia para outro personagem a configuração inteira do addon, o layout do Modo de Edição, as barras ligadas, os ajustes do jogo mexidos pelo addon, as barras, as teclas e as macros usadas nelas, e dá para escolher o que vai. No começo a conta toda usa a mesma interface; quem é separado, ou recebe a de um personagem separado, passa a ter a sua, e suas mudanças valem só para ele até você escolher A conta inteira. Barras na mesma classe são cópia exata; em outra, kick, defensivos, stun, CC, mobilidade, dispel, purge e burst vão para os mesmos botões. Ouro, histórico e preços não são copiados. Desfazer volta ao que havia antes. Só testado em simulação.
-- Abates e crítico: conta os seus golpes finais em jogadores até você morrer (ou só os seguidos, com até 15 segundos entre eles) e avisa os críticos no alvo. O combat log é fechado para addons: em grupo, o crítico é atribuído a você quando chega logo depois de uma magia sua, e pode errar. Só testado em simulação.
+- Abates: conta os seus golpes finais em jogadores até você morrer (ou só os seguidos, com até 15 segundos entre eles). Só testado em simulação.
 - Cor dos botões: o ícone fica vermelho fora de alcance e azul sem recurso, nas barras 1 a 8, com cores à sua escolha. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Barra de recurso: a barra pessoal do próprio jogo (vida, recurso e combo points, runas, Holy Power, Chi, essência ou soul shards), com a textura e a fonte do addon. É ligada uma vez; depois vale a sua escolha. Tamanho e quando aparece ficam no layout MVSM UI do Modo de Edição. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Anel no cursor: círculo para achar o mouse na luta, com o global cooldown e a sua conjuração em volta. Em combate, também em arena e BG, ou sempre. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.

@@ -22,7 +22,6 @@ M.list = {
 	{ "lfg", "Filtro de grupos", "Painel ao lado da busca de grupos" },
 	{ "regions", "Região dos grupos", "Brasil, América Latina, EUA ou Oceania" },
 	{ "kills", "Sequência de abates", "Double Kill, Triple Kill, Multi Kill, Monster Kill" },
-	{ "crit", "Aviso de crítico", "Estouro de gibi e um grito" },
 	{ "tab", "Tab só em jogadores", "Em arena, BG e combate PvP" },
 	{ "pulse", "Aviso de cooldown pronto", "O ícone pisca quando a habilidade volta" },
 	{ "log", "Combat log na arena", "Liga ao entrar e desliga ao sair" },
@@ -97,7 +96,8 @@ function M.Apply()
 		end
 	end
 	ns.db.configured = true
-	C_UI.Reload()
+	window:Hide()
+	ns.modules.unlock.AskReload()
 end
 
 --- Monta a janela uma vez.

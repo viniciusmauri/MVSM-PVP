@@ -268,7 +268,7 @@ local function BuildGeneral(page)
 	local T = ns.T
 	Section(page, 0, 0, T("Idioma"))
 	Note(page, 0, -130, T("Para mover os elementos, use Editar UI, no topo da janela. Também por /mvsm unlock."))
-	Choice(page, 0, -18, 200, { { "pt", "Português" }, { "en", "English" } }, "lang", function() C_UI.Reload() end)
+	Choice(page, 0, -18, 200, { { "pt", "Português" }, { "en", "English" } }, "lang", function() ns.modules.unlock.AskReload() end)
 	Note(page, 0, -60, T("Cada módulo tem a sua aba, com liga/desliga, ajustes e teste. O losango mostra o que está ligado."))
 	Note(page, 0, -92, T("Depois de ligar ou desligar um módulo, use Aplicar (recarregar)."))
 	Button(page, T("Escolher módulos"), 150, function() ns.modules.install.Open() end):SetPoint("TOPLEFT", 280, -22)
@@ -424,7 +424,7 @@ local function BuildFrames(page)
 		Button(page, T("ATIVAR BGE"), 130, function()
 			if InCombatLockdown() then return end
 			C_AddOns.EnableAddOn("MVSM-UI_BGE")
-			C_UI.Reload()
+			ns.modules.unlock.AskReload()
 		end):SetPoint("TOPRIGHT", -156, -4)
 	end
 	Section(page, 0, -50, T("Tamanho"))
@@ -575,7 +575,7 @@ local function BuildPlates(page)
 			return
 		end
 		plates.Restore()
-		C_UI.Reload()
+		ns.modules.unlock.AskReload()
 	end):SetPoint("TOPLEFT", 0, y - 4)
 
 	Section(page, 260, -44, T("Aparência"))
@@ -1041,33 +1041,30 @@ local function BorderGrid(page, top, title, key, shape, size)
 			if entry[1] == ns.db[key] then return T(entry[2]) end
 		end
 	end
-	return Swatches(page, 0, top - 44, 5, size, size, borders.LIST, key, name, { none = T("Nenhuma"), Name = Name, tone = 0.24 }, -- claro o bastante para a moldura preta aparecer
+	return Swatches(page, 0, top - 44, 11, size, size, borders.LIST, key, name, { none = T("Nenhuma"), Name = Name, tone = 0.24 }, -- claro o bastante para a moldura preta aparecer
 		function(art, entry) borders.Paint(art, entry, shape) end, borders.Refresh)
 end
 
---- Molduras do minimapa, nas mesmas opções das outras.
-local function BuildMapBorder(page)
-	local T = ns.T
-	page.Refresh = BorderGrid(page, 0, T("MOLDURA DO MINIMAPA"), "mapBorder", "mapa", 100)
-	Note(page, 0, -272, T("Vale na hora e fica no lugar da borda do jogo. A cor é a da aba Molduras."))
-	Note(page, 0, -304, T("Com o minimapa girando junto com o personagem, a marca do norte do jogo continua por cima."))
-end
-
---- Página das molduras, ao lado da interface moderna.
+--- Página das molduras, na aba Interface: um desenho para cada lugar.
 local function BuildBorders(page)
 	local T, borders = ns.T, ns.modules.borders
 	local marks = {}
 	local function Refresh()
 		for _, mark in ipairs(marks) do mark() end
 	end
-	marks[1] = BorderGrid(page, 0, T("MOLDURA DAS JANELAS"), "windowBorder", nil, 88)
-	marks[2] = BorderGrid(page, -242, T("MOLDURA DOS RETRATOS (jogador, alvo e foco)"), "portraitBorder", "retrato", 88)
-	Text(page, "GameFontHighlight", 0, -492, T("Cor das molduras"))
-	Choice(page, 150, -486, 200, { { "own", T("Original") }, { "accent", T("Cor de destaque") } }, "borderColor", function()
+	marks[1] = BorderGrid(page, 0, T("JANELAS"), "windowBorder", nil, 42)
+	marks[2] = BorderGrid(page, -96, T("RETRATOS (jogador, alvo e foco)"), "portraitBorder", "retrato", 42)
+	marks[3] = BorderGrid(page, -192, T("MINIMAPA"), "mapBorder", "mapa", 42)
+	marks[4] = BorderGrid(page, -288, T("CHAT, BARRAS, MICRO MENU E BOLSAS"), "hudBorder", nil, 42)
+	for i, area in ipairs(borders.AREAS) do
+		Toggle(page, area[1], (i - 1) % 2 * 270, -386 - math.floor((i - 1) / 2) * 38, T(area[2]), nil, borders.Refresh)
+	end
+	Text(page, "GameFontHighlight", 0, -472, T("Cor das molduras"))
+	Choice(page, 150, -466, 200, { { "own", T("Original") }, { "accent", T("Cor de destaque") } }, "borderColor", function()
 		borders.Refresh()
 		Refresh()
 	end)
-	Note(page, 0, -522, T("Vale na hora. As janelas pedem a Interface moderna ligada; os retratos, o módulo Retratos do jogo. O Neon usa sempre a cor de destaque."))
+	Note(page, 0, -504, T("Vale na hora. Para tirar de um lugar, escolha Nenhuma ou desligue a chave. As janelas pedem a Interface moderna; os retratos, o módulo Retratos do jogo."))
 	page.Refresh = Refresh
 end
 
@@ -1168,7 +1165,7 @@ local function BuildMinimap(page)
 	Toggle(page, "bag", 0, -68, T("Juntar botões (como o MBB)"), T("Botão direito no ícone"))
 	Stepper(page, 0, -112, T("Botões por linha"), "bagRow", 1, 2, 12)
 	Button(page, T("Voltar o ícone ao lugar"), 200, function() minimap.Reset() end):SetPoint("TOPLEFT", 0, -148)
-	Note(page, 0, -190, T("Moldura do minimapa: Interface moderna, no topo da janela."))
+	Note(page, 0, -190, T("Moldura do minimapa: Interface > Molduras."))
 end
 
 --- Aba do combat log.
@@ -1281,7 +1278,7 @@ local function Build()
 		panel:Hide()
 		ns.modules.unlock.Open()
 	end):SetPoint("TOPRIGHT", -68, -10)
-	Button(panel, T("Aplicar (recarregar)"), 170, function() C_UI.Reload() end):SetPoint("BOTTOMLEFT", 220, 12)
+	Button(panel, T("Aplicar (recarregar)"), 170, function() ns.modules.unlock.AskReload() end):SetPoint("BOTTOMLEFT", 220, 12)
 	Button(panel, T("Fechar"), 120, function() panel:Hide() end):SetPoint("BOTTOMRIGHT", -18, 12)
 
 	-- Menu lateral curto (sem rolagem): cada linha é um grupo, e as páginas dele viram abas no topo.
@@ -1360,7 +1357,7 @@ local function Build()
 			{ T("Guia"), { extra.guide, extra.travel, extra.reputation } },
 			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer, extra.worldquests } } } },
 		{ T("Na tela"), {
-			{ T("Interface"), { { T("Visual"), BuildStyle, "style" }, { T("Frames"), M.BuildMyFrame, "myframe" }, { T("Retratos"), BuildGameFrames, "gameframes" }, { T("Extras"), BuildGameExtras, "gameframes" }, { T("Combate"), BuildCombatText, "combattext" }, extra.ring } },
+			{ T("Interface"), { { T("Visual"), BuildStyle, "style" }, { T("Molduras"), BuildBorders }, { T("Frames"), M.BuildMyFrame, "myframe" }, { T("Retratos"), BuildGameFrames, "gameframes" }, { T("Extras"), BuildGameExtras, "gameframes" }, { T("Combate"), BuildCombatText, "combattext" }, extra.ring } },
 			{ T("Barras de ação"), { { T("Barras"), BuildBars, "bars" }, extra.barcolor, extra.resource, { T("Cooldowns"), BuildPulse, "pulse" } } },
 			{ T("Aliados"), { extra.healframes, extra.party, { T("Healer"), BuildHealer, "healer" } } },
 			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates, extra.plateauras } },
@@ -1391,7 +1388,7 @@ local function Build()
 	-- a interface moderna abre pelo botão do topo, fora do menu lateral
 	local modern = { group = T("Geral"), pages = {}, subs = {} }
 	hubs[#hubs + 1] = modern
-	for i, entry in ipairs({ { T("Interface moderna"), BuildModern, "modern" }, { T("Molduras"), BuildBorders }, { T("Moldura do minimapa"), BuildMapBorder } }) do
+	for i, entry in ipairs({ { T("Interface moderna"), BuildModern, "modern" } }) do
 		modern.pages[i] = Page(entry)
 		modern.subs[i] = Sub(modern, i, entry, 177)
 	end

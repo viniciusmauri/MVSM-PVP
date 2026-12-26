@@ -17,6 +17,12 @@ M.IDEA = {
 }
 
 M.NEWS = {
+	{ "1.9.0", {
+		"Molduras em mais lugares: chat, barras de ação, micro menu e bolsas. A página Molduras agora fica na aba Interface, e cada lugar pode ficar sem moldura.",
+		"Moldura nova, Horda: ferro, faixa vermelha e pontas. Par da Aliança, e a Espinhos continua.",
+		"Recarregar agora voltou a funcionar: o jogo bloqueava o recarregar pedido pelo addon.",
+		"O aviso de crítico na tela e o grito foram retirados do addon. A sequência de abates continua.",
+	} },
 	{ "1.8.0", {
 		"Guia de level refeito: rota numerada a partir de onde você está, por distância, XP, entregas e campanha, com as próximas missões da mesma história logo abaixo.",
 		"O guia começa ao aceitar uma missão, e a seta passa sozinha ao próximo passo quando você completa ou entrega. Se você marcar outra missão, ele espera.",
