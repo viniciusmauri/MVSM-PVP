@@ -6,7 +6,7 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 **Português** | [English](README.en.md)
 
-Autor: Mauri. Versão: 1.7.0.
+Autor: Mauri. Versão: 1.7.1.
 
 ## Telas
 
@@ -18,6 +18,14 @@ Autor: Mauri. Versão: 1.7.0.
 | ![Tema, fonte e texturas](media/04-visual.jpg)<br>Tema, fonte e texturas | ![Personagem e painel de atributos](media/05-personagem.jpg)<br>Personagem e painel de atributos |
 | ![Conjuntos de transmog](media/06-conjuntos.jpg)<br>Conjuntos de transmog | ![Bolsas](media/07-bolsas.jpg)<br>Bolsas |
 | ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
+## Novidades da 1.7.1
+
+- As molduras do MVSM UI (Tinta, Quadrinho, Metal, Ouro, Pedra, Neon, Cantos, Espinhos e Aliança) agora também nas barras: aba Frames, opção Moldura, em meu frame, alvo, foco, arena, party e raid. A do retrato se escolhe na mesma aba.
+- Moldura nova, Aliança: azul com frisos de ouro. Serve às barras, janelas, retratos e minimapa.
+- Letras dos frames mais legíveis, com contorno, sombra e tamanho maior. A aba Frames > Letras muda fonte, contorno, tamanho e o quanto a barra escurece atrás delas.
+- Barra de recurso: a vida usa a cor da sua classe, e um botão põe a barra no centro, embaixo do personagem. Quem nunca a moveu recebe a pergunta ao entrar.
+- Animação de crítico: a chave que desliga tudo e a que tira só a animação ficaram com nome claro, em PvP > Abates e crítico.
 
 ## Novidades da 1.7.0
 
@@ -145,7 +153,7 @@ Autor: Mauri. Versão: 1.7.0.
 - Temas, em Interface > Visual: o do MVSM; Quadrinhos (contorno de tinta, retícula, letras de gibi, quatro texturas de barra de gibi e um POW! opcional a cada abate com honra); e Pixel, no estilo do ElvUI (contorno preto de 1 pixel, cinza neutro e letra estreita). Código e texturas próprios. A troca vale depois de Aplicar (recarregar), e voltar ao MVSM devolve a sua fonte e textura. Testado só em simulação.
 - Textura de fundo das janelas, no botão Interface moderna: 20 texturas próprias em miniatura para escolher, na cor de destaque e em três intensidades. Vale na hora em todas as janelas que o MVSM UI veste, as do jogo (inclusive a do personagem, tecla C) e as do addon, com qualquer tema. De início acompanha a textura das barras, quando ela é uma das nossas; dá para escolher outra ou nenhuma. Testado só em simulação.
 - Linhas e colunas separadas nas janelas do jogo e do addon: cada linha de lista vira um bloco com contorno, o menu da esquerda ganha cor e margem próprias, e o item escolhido fica na cor de destaque (a da sua classe, de início). Na tela do personagem, cada atributo tem o seu bloco. Faz parte da Interface moderna. Grades de ícones, cartões grandes, árvore de talentos, mapa e textos corridos ficam como estão. Testado só em simulação.
-- Molduras, no botão Interface moderna, aba Molduras: oito desenhos próprios (Tinta, Quadrinho, Metal, Ouro, Pedra, Neon, Cantos e Espinhos) em volta das janelas e, em separado, dos retratos do jogador, do alvo e do foco e do minimapa (aba Moldura do minimapa). Na cor original ou na de destaque. Vale na hora e vem sem moldura. Testado só em simulação.
+- Molduras, no botão Interface moderna, aba Molduras: nove desenhos próprios (Tinta, Quadrinho, Metal, Ouro, Pedra, Neon, Cantos, Espinhos e Aliança) em volta das janelas e, em separado, dos retratos do jogador, do alvo e do foco e do minimapa (aba Moldura do minimapa). Na cor original ou na de destaque. Vale na hora e vem sem moldura. Testado só em simulação.
 - Identidade visual: estilos prontos, fonte, textura das barras, molduras escuras e cor de destaque. Desliga sozinho com outro addon de mesma função ativo.
 - Texturas de barra próprias e as compartilhadas por bibliotecas, em retratos, recurso, grupo e raide, ajudante, alvo do alvo, casts, nameplates e frames de arena.
 - Texto de combate: fonte, tamanho e movimento dos números e o que aparece. Fontes suas em Fonts\custom1.ttf a custom3.ttf.

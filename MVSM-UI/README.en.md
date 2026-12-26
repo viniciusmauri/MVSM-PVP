@@ -6,7 +6,15 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 See the Portuguese version: README.md
 
-Author: Mauri. Version: 1.7.0.
+Author: Mauri. Version: 1.7.1.
+
+## New in 1.7.1
+
+- The MVSM UI borders (Ink, Comic panel, Metal, Gold, Stone, Neon, Corners, Spikes and Alliance) now on the bars too: Frames tab, Border option, for my frame, target, focus, arena, party and raid. The portrait one is chosen in the same tab.
+- New border, Alliance: blue with gold trim. For bars, windows, portraits and the minimap.
+- Easier to read text on the frames, with outline, shadow and a larger size. The Frames > Text tab changes font, outline, size and how much the bar darkens behind it.
+- Resource bar: health uses your class color, and a button puts the bar in the center, below your character. If you never moved it, you are asked on login.
+- Critical hit animation: the switch that turns it all off and the one that removes only the animation now have clear names, in PvP > Kills and crits.
 
 ## New in 1.7.0
 
@@ -134,7 +142,7 @@ Author: Mauri. Version: 1.7.0.
 - Themes, under Interface > Look: the MVSM one; Comic book (ink outlines, halftone dots, comic lettering, four comic bar textures and an optional POW! on every honorable kill); and Pixel, in the style of ElvUI (1 pixel black outline, neutral gray and narrow type). Own code and textures. Switching takes effect after Apply (reload), and going back to MVSM restores your font and texture. Only tested in simulation.
 - Window background texture, under the Modern interface button: pick one of 20 original textures from thumbnails, tinted with the accent color, in three strengths. It applies right away to every window MVSM UI styles, both the game's (including the character window, C key) and the addon's, with any theme. By default it follows the bar texture when that is one of ours; you can pick another one or none. Only tested in simulation.
 - Separate rows and columns in the game's and the addon's windows: each list row becomes an outlined block, the left menu gets its own color and margin, and the selected item takes the accent color (your class color by default). On the character screen each stat has its own block. Part of the Modern interface. Icon grids, large cards, the talent tree, the map and long text stay as they are. Only tested in simulation.
-- Borders, under the Modern interface button, Borders tab: eight original designs (Ink, Comic panel, Metal, Gold, Stone, Neon, Corners and Spikes) around the windows and, separately, around the player, target and focus portraits and the minimap (Minimap border tab). In their own color or the accent color. Takes effect right away and is off by default. Only tested in simulation.
+- Borders, under the Modern interface button, Borders tab: nine original designs (Ink, Comic panel, Metal, Gold, Stone, Neon, Corners, Spikes and Alliance) around the windows and, separately, around the player, target and focus portraits and the minimap (Minimap border tab). In their own color or the accent color. Takes effect right away and is off by default. Only tested in simulation.
 - Visual identity: presets, font, bar texture, dark borders and accent color. Off while another addon with the same job is enabled.
 - Own bar textures plus the ones shared by libraries, on unit frames, power, party and raid, pet, target of target, cast bars, nameplates and arena frames.
 - Combat text: number font, size and motion, and what shows. Your own fonts as Fonts\custom1.ttf to custom3.ttf.

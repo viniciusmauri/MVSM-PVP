@@ -271,7 +271,8 @@ function M.Layout()
 		b.health:SetStatusBarTexture(texture)
 		b.cast:SetStatusBarTexture(texture)
 		b.cast:SetStatusBarColor(db.castColor[1], db.castColor[2], db.castColor[3])
-		for _, label in pairs(b.texts) do label:SetFont(STANDARD_TEXT_FONT, db.fontSize, "OUTLINE") end
+		for _, label in pairs(b.texts) do ns.FrameFont(label, db.fontSize) end
+		ns.FrameShade(b.health)
 		b.back:SetColorTexture(0.05, 0.06, 0.08, db.backOpacity / 100)
 		ns.modules.myframe.Outline(b, db.frameStyle)
 		b.back:ClearAllPoints()
