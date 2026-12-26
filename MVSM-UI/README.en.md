@@ -6,7 +6,13 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 See the Portuguese version: README.md
 
-Author: Mauri. Version: 1.7.1.
+Author: Mauri. Version: 1.8.0.
+
+## New in 1.8.0
+
+- Leveling guide rebuilt: a numbered route from where you are, by distance, XP, turn-ins and campaign, with the next quests of the same storyline right below.
+- The guide starts when you accept a quest, and the arrow moves to the next step by itself when you complete or turn one in. If you track another quest, it waits.
+- Zones tab in the guide: the continent's zones with level, story and quests to pick up. When a zone runs out, the guide points to the next one.
 
 ## New in 1.7.1
 
@@ -111,7 +117,7 @@ Author: Mauri. Version: 1.7.1.
 - Chat window: clickable links, copy chat, hide buttons, 1000 lines of history, short channel names ([2] instead of [2. Trade]; off by default), timestamps and font size.
 - Nameplates, extras: icon on important totems, class icon, arrow on party members, colored casts, focus color, dimmed minions and the game's aura, cast, style and size settings. Totems and minions depend on what the game reveals in each place.
 - Gold farming: session with gold, loot, repair and value per hour (/mvsm farm), a list of looted items with amount and value, herb and ore spots on the map and minimap, and a zone route. Prices from an auction addon if one is enabled; otherwise the last price saved by the auction module, or the vendor price.
-- Guide (/mvsm guide), in three tabs. Leveling: sorts the quests you have and the ones the zone offers, points the game's marker at the next one and moves on when it ends; shows the zone story and the time to the next level. It opens by itself when you accept a quest, outside combat and instances (you can turn it off). Profession: recipes that still skill up, cheapest first (prices from the auction module; the chance on yellow and green ones is an estimate), first crafts, and where to learn the missing ones. Farm: materials the marked recipes still need and the zone where you have already gathered each one. Everything comes from the game's data, with no written route or drop list. Only tested in simulation. Off while Zygor is enabled.
+- Guide (/mvsm guide), in four tabs. Leveling: a numbered route of the quests you have and the ones the zone offers, in path order (distance between stops, XP, turn-ins and campaign), with the next ones of the same storyline; the arrow moves to the next step by itself, and when the zone runs out it points to another at your level. Shows the zone story and the time to the next level. Zones: level, story and quests to pick up in each zone of the continent. It opens by itself when you accept a quest, outside combat and instances (you can turn it off). Profession: recipes that still skill up, cheapest first (prices from the auction module; the chance on yellow and green ones is an estimate), first crafts, and where to learn the missing ones. Farm: materials the marked recipes still need and the zone where you have already gathered each one. Everything comes from the game's data, with no written route or drop list. Only tested in simulation. Off while Zygor is enabled.
 - Quick travel (/mvsm viagem): hearthstone, house, toys, class and racial spells, mage teleports and portals and dungeon teleports in one window, with cooldowns. Shows only what the character already has, with this season's dungeons on top. Works out of combat. Only tested in simulation. Off while TeleportMenu is enabled.
 - Reputation and dailies (/mvsm rep): what each faction of the current expansion (or all of them) still needs, with ready rewards first, and the open daily and weekly quests with the reputation they give. Only tested in simulation.
 - World quests: list next to the windowed map (/mvsm wq) with reward, zone and time left, for the open continent or zone, with a reward filter and sorting. A click follows it in the game's tracker. Route: Ctrl + click picks the quests (or use the whole list), the order follows the shortest straight-line path and the marker moves to the next one when you finish one. Only tested in simulation.

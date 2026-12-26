@@ -6,7 +6,13 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Mauri. Versão: 1.7.1.
+Autor: Mauri. Versão: 1.8.0.
+
+## Novidades da 1.8.0
+
+- Guia de level refeito: rota numerada a partir de onde você está, por distância, XP, entregas e campanha, com as próximas missões da mesma história logo abaixo.
+- O guia começa ao aceitar uma missão, e a seta passa sozinha ao próximo passo quando você completa ou entrega. Se você marcar outra missão, ele espera.
+- Aba Zonas no guia: as zonas do continente com nível, história e missões para pegar. Quando a zona acaba, o guia aponta a próxima.
 
 ## Novidades da 1.7.1
 
@@ -111,7 +117,7 @@ Autor: Mauri. Versão: 1.7.1.
 - Janela de chat: links clicáveis, copiar a conversa, esconder botões, histórico de 1000 linhas, nomes curtos de canal ([2] no lugar de [2. Comércio]; vem desligado), horário e tamanho da letra.
 - Nameplates, extras: ícone nos totens importantes, ícone de classe, seta nos aliados, cast colorido, cor do foco, lacaios apagados e os ajustes de auras, cast, estilo e tamanho do jogo. Totem e lacaio dependem do que o jogo revela em cada lugar.
 - Farm de gold: sessão com ouro, saque, reparo e valor por hora (/mvsm farm), lista dos itens saqueados com quantidade e valor, pontos de plantas e minérios no mapa e no minimapa e rota da zona. Preços de um addon de leilões, se houver um ligado; sem eles, do último preço guardado pelo módulo de leilões ou do vendedor.
-- Guia (/mvsm guide), em três abas. Level: ordena as missões que você tem e as que a zona oferece, aponta o marcador do jogo para a próxima e, quando ela termina, segue para a seguinte; mostra a história da zona e o tempo até o próximo nível. Abre sozinho quando você aceita uma missão, fora de combate e de instância (dá para desligar). Profissão: as receitas que ainda sobem, da mais barata para a mais cara (preços do módulo de leilões; a chance das amarelas e verdes é estimada), as de primeira vez e onde aprender as que faltam. Farm: materiais que faltam das receitas marcadas e a zona em que você já coletou cada um. Tudo vem dos dados do jogo, sem roteiro pronto nem lista de drops. Só testado em simulação. Desliga sozinho com o Zygor ativo.
+- Guia (/mvsm guide), em quatro abas. Level: rota numerada das missões que você tem e das que a zona oferece, na ordem do caminho (distância entre paradas, XP, entregas e campanha), com as próximas da mesma história; a seta passa sozinha ao próximo passo, e no fim da zona aponta outra do seu nível. Mostra a história da zona e o tempo até o próximo nível. Zonas: nível, história e missões para pegar em cada zona do continente. Abre sozinho quando você aceita uma missão, fora de combate e de instância (dá para desligar). Profissão: as receitas que ainda sobem, da mais barata para a mais cara (preços do módulo de leilões; a chance das amarelas e verdes é estimada), as de primeira vez e onde aprender as que faltam. Farm: materiais que faltam das receitas marcadas e a zona em que você já coletou cada um. Tudo vem dos dados do jogo, sem roteiro pronto nem lista de drops. Só testado em simulação. Desliga sozinho com o Zygor ativo.
 - Viagem rápida (/mvsm viagem): pedra de regresso, casa, brinquedos, feitiços de classe e raça, teleportes e portais de mago e os de masmorra, em uma janela, com a recarga. Mostra só o que o personagem já tem, com as masmorras da temporada no topo. Funciona fora de combate. Só testado em simulação. Desliga sozinho com o TeleportMenu ativo.
 - Reputação e diárias (/mvsm rep): quanto falta em cada facção da expansão atual (ou de todas), com o baú pronto em primeiro, e as missões diárias e semanais em aberto, com a reputação que dão. Só testado em simulação.
 - Missões mundiais: lista ao lado do mapa em janela (/mvsm wq) com recompensa, zona e tempo que falta, do continente ou da zona aberta, com filtro por recompensa e ordem. Clique segue no rastreador do jogo. Rota: Ctrl + clique escolhe as missões (ou use a lista inteira), a ordem segue o caminho mais curto em linha reta e o marcador passa para a próxima quando você termina uma. Só testado em simulação.
