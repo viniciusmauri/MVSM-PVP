@@ -18,6 +18,7 @@ M.IDEA = {
 
 M.NEWS = {
 	{ "1.9.0", {
+		"Alerta de pouca mana: texto piscando quando o healer do seu time está abaixo de 30%, na arena. Liga e desliga na aba Healer.",
 		"Molduras em mais lugares: chat, barras de ação, micro menu e bolsas. A página Molduras agora fica na aba Interface, e cada lugar pode ficar sem moldura.",
 		"Moldura nova, Horda: ferro, faixa vermelha e pontas. Par da Aliança, e a Espinhos continua.",
 		"Recarregar agora voltou a funcionar: o jogo bloqueava o recarregar pedido pelo addon.",

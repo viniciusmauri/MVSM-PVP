@@ -200,6 +200,11 @@ local function Hud(target, key)
 	M.Bar(holder, key)
 end
 
+--- A barra escondida por transparência (aba Barras) leva a moldura junto.
+function M.Fade(target, alpha)
+	if huds[target] then huds[target]:SetAlpha(alpha) end
+end
+
 --- Moldura no chat, nas barras de ação, no micro menu e nas bolsas. Em combate espera: as barras são protegidas.
 function M.Hud()
 	if InCombatLockdown() then waiting = true return end

@@ -1,4 +1,4 @@
--- Texto na tela quando o healer do grupo está fora de alcance, só na arena e só se você não for o healer.
+-- Texto na tela quando o healer do grupo está fora de alcance ou com pouca mana, só na arena e só se você não for o healer.
 -- Mensagem, tamanho, altura e cor são escolhidos na aba Healer.
 local _, ns = ...
 
@@ -27,6 +27,45 @@ local function Create()
 	text = warning:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
 	text:SetPoint("CENTER")
 	warning:Hide()
+end
+
+local LOW = 0.3 -- fração de mana abaixo da qual o aviso aparece
+local mana, curve
+
+--- Aviso piscando. Quem decide a transparência é o quadro; quem pisca é o texto, e as duas se multiplicam.
+local function CreateMana()
+	if mana then return end
+	mana = CreateFrame("Frame", nil, UIParent)
+	mana:SetSize(1, 1)
+	mana:SetFrameStrata("FULLSCREEN_DIALOG")
+	mana.text = mana:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
+	mana.text:SetPoint("CENTER")
+	local blink = mana.text:CreateAnimationGroup()
+	local fade = blink:CreateAnimation("Alpha")
+	fade:SetFromAlpha(1)
+	fade:SetToAlpha(0.25)
+	fade:SetDuration(0.5)
+	blink:SetLooping("BOUNCE")
+	blink:Play()
+	mana:Hide()
+	-- em degrau: 1 abaixo do limite, 0 dali para cima
+	curve = C_CurveUtil.CreateCurve()
+	curve:SetType(Enum.LuaCurveType.Step)
+	curve:AddPoint(0, 1)
+	curve:AddPoint(LOW, 0)
+end
+
+--- A mana de outro jogador pode ser secreta: o jogo a passa pela curva e o resultado vai direto para a transparência.
+local function Mana(healer)
+	local dead = healer and UnitIsDeadOrGhost(healer)
+	if not healer or not ns.db.healerMana or not issecretvalue(dead) and dead then
+		mana:Hide()
+		return
+	end
+	local low = UnitPowerPercent(healer, Enum.PowerType.Mana, false, curve)
+	if not issecretvalue(low) and not low then return mana:Hide() end
+	mana:Show()
+	mana:SetAlpha(low)
 end
 
 local cc, sample -- contêiner do controle no healer e o ícone de teste
@@ -85,6 +124,7 @@ end
 --- Aplica a mensagem e a aparência escolhidas.
 function M.Style()
 	if not warning then return end
+	CreateMana()
 	local db = ns.db
 	warning:ClearAllPoints()
 	warning:SetPoint("CENTER", UIParent, "CENTER", db.healerX, db.healerY)
@@ -92,6 +132,11 @@ function M.Style()
 	local color = M.COLORS[db.healerColor] or M.COLORS[1]
 	text:SetTextColor(color[1], color[2], color[3])
 	text:SetText(db.healerText ~= "" and db.healerText or ns.T("HEALER FORA DE ALCANCE"))
+	mana:ClearAllPoints()
+	mana:SetPoint("CENTER", UIParent, "CENTER", db.healerX, db.healerY - db.healerSize - 8) -- logo abaixo do de alcance
+	mana.text:SetFont(STANDARD_TEXT_FONT, db.healerSize, "OUTLINE")
+	mana.text:SetTextColor(0.35, 0.65, 1)
+	mana.text:SetText(ns.T("HEALER COM POUCA MANA"))
 end
 
 --- Atualiza o aviso. O valor de UnitInRange pode ser secreto, então só é repassado, nunca testado.
@@ -100,6 +145,7 @@ local function Update()
 	local _, instanceType = IsInInstance()
 	local healer = ns.Enabled("healer") and instanceType == "arena"
 		and UnitGroupRolesAssigned("player") ~= "HEALER" and FindHealer()
+	Mana(healer or nil)
 	if not healer then
 		warning:Hide()
 		return
@@ -112,6 +158,7 @@ end
 --- Mostra a mensagem configurada por alguns segundos, em qualquer lugar.
 function M.Test()
 	Create()
+	CreateMana()
 	M.Style()
 	testUntil = GetTime() + 4
 	if ns.db.healerCC then
@@ -125,6 +172,10 @@ function M.Test()
 	end
 	warning:SetAlpha(1)
 	warning:Show()
+	if ns.db.healerMana then
+		mana:SetAlpha(1)
+		mana:Show()
+	end
 	C_Timer.After(4.1, Update)
 end
 
@@ -132,6 +183,7 @@ end
 function M.Init()
 	if not ns.Enabled("healer") then return end
 	Create()
+	CreateMana()
 	M.Style()
 	C_Timer.NewTicker(0.3, Update)
 	local events = CreateFrame("Frame")

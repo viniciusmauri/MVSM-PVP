@@ -385,6 +385,7 @@ local function BuildHealer(page)
 	Text(page, "GameFontHighlight", 0, -198, T("Cor da letra"))
 	Choice(page, 142, -192, 160, colors, "healerColor", Preview)
 	Toggle(page, "healerCC", 0, -236, T("Avisar quando o healer estiver em CC"), T("Ícone e texto, só na arena"), healer.CC)
+	Toggle(page, "healerMana", 0, -276, T("Avisar quando o healer estiver com menos de 30% de mana"), T("Texto piscando, só na arena"), healer.Test)
 end
 
 --- Aba dos frames de arena. Tudo vale na hora, fora de combate.
