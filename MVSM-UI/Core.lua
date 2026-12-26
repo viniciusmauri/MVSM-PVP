@@ -162,7 +162,7 @@ local function Command(input)
 	elseif cmd == "sobre" or cmd == "about" then
 		ns.modules.options.About()
 	elseif cmd == "patch" or cmd == "patches" then
-		ns.modules.options.About(2)
+		ns.modules.options.Open("gamepatches")
 	elseif cmd == "inspect" then
 		ns.modules.stats.Inspect()
 	elseif cmd == "som" then

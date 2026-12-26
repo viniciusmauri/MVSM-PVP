@@ -116,7 +116,7 @@ function options.BuildAbout(page)
 	kit.Text(page, "GameFontDisable", 0, -20, T("Versão %s, para o WoW Retail"):format(M.Version()))
 	M.Address(page, -44, M.URL)
 
-	local Title, Lines, Fit = M.Stack(kit.Scroll(page, 0, -84, 506, 478))
+	local Title, Lines, Fit = M.Stack(kit.Scroll(page, 0, -84, 506, 506))
 	Title(T("A IDEIA DO PROJETO"))
 	Lines(M.IDEA)
 	for _, version in ipairs(M.NEWS) do

@@ -1299,6 +1299,9 @@ local function Build()
 		return page
 	end
 
+	--- Página única no grupo: sem abas, ela sobe para o lugar da faixa.
+	local function Alone(page) page:SetPoint("TOPLEFT", 220, -96) end
+
 	--- Aba no topo da página, com o losango de estado do módulo.
 	local function Sub(hub, i, entry, width)
 		local sub = CreateFrame("Button", nil, panel)
@@ -1333,7 +1336,8 @@ local function Build()
 		{ T("Geral"), {
 			{ T("Addon"), { { T("Geral"), BuildGeneral }, extra.graphics, { T("Minimapa"), BuildMinimap, "minimap" }, { T("Erros"), BuildBugs, "bugs" } } },
 			{ T("Perfis"), { extra.barsets, extra.profiles } },
-			{ T("Janelas"), { { T("Visual das janelas"), M.BuildWindows }, { T("Mover janelas"), M.BuildMove, "move" } } } } },
+			{ T("Janelas"), { { T("Visual das janelas"), M.BuildWindows }, { T("Mover janelas"), M.BuildMove, "move" } } },
+			{ T("Patches do jogo"), { { T("Patches do jogo"), M.BuildGamePatches, "gamepatches" } } } } },
 		{ "PvP", {
 			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, extra.burst, ns.modules.voice.HAS and { T("Voz"), BuildVoice, "voice" } or nil } },
 			{ T("Partida"), { extra.queue, extra.talents, extra.talentcodes, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats, "matches" } } } } },
@@ -1361,7 +1365,11 @@ local function Build()
 			local width = math.min(180, math.floor(532 / #entry[2]))
 			for i, page in ipairs(entry[2]) do
 				hub.pages[i] = Page(page)
-				hub.subs[i] = Sub(hub, i, page, width)
+				if #entry[2] > 1 then
+					hub.subs[i] = Sub(hub, i, page, width)
+				else
+					Alone(hub.pages[i])
+				end
 			end
 		end
 	end
@@ -1374,15 +1382,12 @@ local function Build()
 	end
 	modern.tab = Button(panel, T("Interface moderna"), 140, function() Show(modern) end)
 	modern.tab:SetPoint("TOPRIGHT", -174, -10)
-	local about = { group = "MVSM UI", pages = {}, subs = {} }
+	local about = { group = "MVSM UI", pages = { Page({ T("Sobre"), M.BuildAbout }) }, subs = {} }
 	hubs[#hubs + 1] = about
-	for i, entry in ipairs({ { T("Sobre"), M.BuildAbout }, { T("Patches do jogo"), M.BuildGamePatches } }) do
-		about.pages[i] = Page(entry)
-		about.subs[i] = Sub(about, i, entry, 180)
-	end
-	about.tab = Button(panel, T("Sobre"), 70, function() Show(about, 1) end)
+	Alone(about.pages[1])
+	about.tab = Button(panel, T("Sobre"), 70, function() Show(about) end)
 	about.tab:SetPoint("TOPRIGHT", -320, -10)
-	panel.ShowAbout = function(index) Show(about, index) end
+	panel.ShowAbout = function() Show(about) end
 	panel.ShowFirst = function() Show(hubs[1], 1) end
 	panel.ShowKey = function(key)
 		for _, hub in ipairs(hubs) do
@@ -1403,10 +1408,10 @@ function M.Open(key)
 	panel:Show()
 end
 
---- Abre a janela na página Sobre (1) ou na dos patches do jogo (2).
-function M.About(index)
+--- Abre a janela na página Sobre.
+function M.About()
 	if not panel then Build() end
-	panel.ShowAbout(index or 1)
+	panel.ShowAbout()
 	panel:Show()
 end
 

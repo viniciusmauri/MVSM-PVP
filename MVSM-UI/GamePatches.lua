@@ -171,7 +171,7 @@ local function View(page, patch)
 	view:SetPoint("BOTTOMRIGHT")
 	kit.Text(view, "GameFontHighlight", 0, 0, ("%s, %s"):format(patch.name or "Patch " .. patch.version, patch.date))
 	ns.modules.about.Address(view, -22, patch.url)
-	local Title, Lines, Fit = ns.modules.about.Stack(kit.Scroll(view, 0, -58, 506, 400))
+	local Title, Lines, Fit = ns.modules.about.Stack(kit.Scroll(view, 0, -58, 506, 440))
 	for _, group in ipairs({ { "PVP E CLASSES", patch.pvp }, { "CONTEÚDO", patch.new }, { "INTERFACE", patch.ui } }) do
 		if group[2] then
 			Title(T(group[1]))
