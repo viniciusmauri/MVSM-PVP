@@ -152,7 +152,7 @@ end
 
 function options.BuildAbout(page)
 	local T = ns.T
-	kit.Text(page, "GameFontHighlight", 0, 0, T("Desenvolvido por Mauri (viniciusmauri)"))
+	kit.Text(page, "GameFontHighlight", 0, 0, T("Desenvolvido por Vimanael (viniciusmauri)"))
 	kit.Text(page, "GameFontDisable", 0, -20, T("Versão %s, para o WoW Retail"):format(M.Version()))
 	M.Address(page, -44, M.URL)
 
