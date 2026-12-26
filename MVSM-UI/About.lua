@@ -17,6 +17,9 @@ M.IDEA = {
 }
 
 M.NEWS = {
+	{ "1.9.1", {
+		"O autor do addon passa a aparecer como Vimanael.",
+	} },
 	{ "1.9.0", {
 		"Alerta de pouca mana: texto piscando quando o healer do seu time está com pouca mana, na arena. Começa em 30% e você escolhe o limite na aba Healer.",
 		"Molduras em mais lugares: chat, barras de ação, micro menu e bolsas. A página Molduras agora fica na aba Interface, e cada lugar pode ficar sem moldura.",
@@ -152,7 +155,7 @@ end
 
 function options.BuildAbout(page)
 	local T = ns.T
-	kit.Text(page, "GameFontHighlight", 0, 0, T("Desenvolvido por Mauri (viniciusmauri)"))
+	kit.Text(page, "GameFontHighlight", 0, 0, T("Desenvolvido por Vimanael (viniciusmauri)"))
 	kit.Text(page, "GameFontDisable", 0, -20, T("Versão %s, para o WoW Retail"):format(M.Version()))
 	M.Address(page, -44, M.URL)
 

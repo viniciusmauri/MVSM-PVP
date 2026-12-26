@@ -6,7 +6,7 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 [Português](README.md) | **English**
 
-Author: Mauri. Version: 1.9.0.
+Author: Vimanael. Version: 1.9.1.
 
 ## Screenshots
 
@@ -18,6 +18,10 @@ Author: Mauri. Version: 1.9.0.
 | ![Theme, font and textures](media/04-visual.jpg)<br>Theme, font and textures | ![Character and stat panel](media/05-personagem.jpg)<br>Character and stat panel |
 | ![Transmog sets](media/06-conjuntos.jpg)<br>Transmog sets | ![Bags](media/07-bolsas.jpg)<br>Bags |
 | ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
+## New in 1.9.1
+
+- The addon author is now shown as Vimanael.
 
 ## New in 1.9.0
 
@@ -283,4 +287,4 @@ The panel shows, per character: current rating, best rating, wins and matches, w
 
 The companion folders are copies of GPL addons, with notices in CREDITS-MVSM.txt: WaypointUI (AdaptiveX, GPLv3) and BattleGroundEnemiesFixed (RBGDEV, GPL v2/v3), based on BattleGroundEnemies.
 
-MVSM UI is by Mauri, under the GPLv3. Licenses for the bundled libraries and fonts are in Libs\LICENCAS.txt and Fonts\LICENCAS.txt.
+MVSM UI is by Vimanael, under the GPLv3. Licenses for the bundled libraries and fonts are in Libs\LICENCAS.txt and Fonts\LICENCAS.txt.

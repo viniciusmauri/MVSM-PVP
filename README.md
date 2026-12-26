@@ -6,7 +6,7 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 **Português** | [English](README.en.md)
 
-Autor: Mauri. Versão: 1.9.0.
+Autor: Vimanael. Versão: 1.9.1.
 
 ## Telas
 
@@ -18,6 +18,10 @@ Autor: Mauri. Versão: 1.9.0.
 | ![Tema, fonte e texturas](media/04-visual.jpg)<br>Tema, fonte e texturas | ![Personagem e painel de atributos](media/05-personagem.jpg)<br>Personagem e painel de atributos |
 | ![Conjuntos de transmog](media/06-conjuntos.jpg)<br>Conjuntos de transmog | ![Bolsas](media/07-bolsas.jpg)<br>Bolsas |
 | ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
+## Novidades da 1.9.1
+
+- O autor do addon passa a aparecer como Vimanael.
 
 ## Novidades da 1.9.0
 
@@ -283,4 +287,4 @@ O painel mostra, por personagem: rating atual, melhor rating, vitórias e partid
 
 Os complementos são cópias de addons GPL, com os avisos em CREDITS-MVSM.txt: WaypointUI (AdaptiveX, GPLv3) e BattleGroundEnemiesFixed (RBGDEV, GPL v2/v3), baseado no BattleGroundEnemies.
 
-O MVSM UI é de Mauri, sob a GPLv3. As licenças das bibliotecas e fontes incluídas estão em Libs\LICENCAS.txt e Fonts\LICENCAS.txt.
+O MVSM UI é de Vimanael, sob a GPLv3. As licenças das bibliotecas e fontes incluídas estão em Libs\LICENCAS.txt e Fonts\LICENCAS.txt.
