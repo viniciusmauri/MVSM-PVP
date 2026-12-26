@@ -488,7 +488,7 @@ local function BuildGraphics(page)
 			page.Refresh()
 		end)
 	end
-	Button(page, T("Usar a sugestão: leve em arena e BG, os meus no resto"), 400, function()
+	Button(page, T("Usar a sugestão: leve em arena, BG e dungeon, os meus no resto"), 400, function()
 		graphics.Suggest()
 		for _, drop in ipairs(drops) do drop:GenerateMenu() end
 		page.Refresh()

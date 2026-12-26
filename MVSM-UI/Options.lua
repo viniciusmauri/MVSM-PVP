@@ -750,7 +750,9 @@ local function BuildChat(page)
 		Refresh()
 	end):SetPoint("TOPLEFT", 374, -394)
 	Text(page, "GameFontDisableSmall", 170, -400, T("Enter envia a resposta."))
-	chat.onChange = function() if page:IsShown() then Refresh() end end
+	-- com a janela fechada a aba continua "mostrada": só conta como lida se estiver à vista
+	chat.onChange = function() if page:IsVisible() then Refresh() end end
+	page:HookScript("OnShow", Refresh)
 	page.Refresh = Refresh
 end
 
@@ -905,11 +907,12 @@ local function BuildInfoBar(page)
 		local key = item[1]
 		Switcher(page, T(item[2]), 260, function() return not ns.db.infoHidden[key] end, function()
 			ns.db.infoHidden[key] = not ns.db.infoHidden[key] or nil
+			if key == "token" and infobar.AskToken then infobar.AskToken() end
 			infobar.Refresh()
 		end):SetPoint("TOPLEFT", (i - 1) % 2 * 270, -142 - math.floor((i - 1) / 2) * 28)
 	end
-	Note(page, 0, -296, T("O ouro dos outros personagens aparece ao passar o mouse, depois que cada um logar uma vez."))
-	Note(page, 0, -334, T("Para ver outras moedas, marque Mostrar na mochila na janela de moedas do jogo."))
+	Note(page, 0, -324, T("O ouro dos outros personagens aparece ao passar o mouse, depois que cada um logar uma vez."))
+	Note(page, 0, -362, T("Para ver outras moedas, marque Mostrar na mochila na janela de moedas do jogo."))
 end
 
 --- Aba do coletor de erros.

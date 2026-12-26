@@ -21,6 +21,7 @@ M.NEWS = {
 		"Análise das partidas (/mvsm partidas): Solo Shuffle, 2v2 e 3v3 por spec inimiga, comp, aliado e mapa, e o rating de todos os personagens.",
 		"Barra de recurso da classe, a do próprio jogo com o visual do addon.",
 		"Botões das barras mudam de cor fora de alcance ou sem recurso.",
+		"Barra de informações: preço do WoW Token em ouro, com a última variação, e aviso de sussurro novo.",
 		"Anel no cursor com o global cooldown e a sua conjuração.",
 		"Exemplos de talentos: guarde o build de um jogador que você inspecionar.",
 		"Menu novo: Barras de ação, com tudo o que é das barras.",

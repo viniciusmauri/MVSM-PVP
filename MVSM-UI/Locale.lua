@@ -1255,7 +1255,7 @@ local EN = {
 	["Os meus ajustes"] = "My settings",
 	["os seus ajustes"] = "your settings",
 	["Delve e cenário"] = "Delve and scenario",
-	["Usar a sugestão: leve em arena e BG, os meus no resto"] = "Use the suggestion: light in arena and BG, mine elsewhere",
+	["Usar a sugestão: leve em arena, BG e dungeon, os meus no resto"] = "Use the suggestion: light in arena, BG and dungeon, mine elsewhere",
 	["O que muda, em níveis"] = "What changes, in levels",
 	["Em uso: %s"] = "In use: %s",
 	["ligue o módulo de gráficos primeiro."] = "turn the graphics module on first.",
@@ -1410,6 +1410,15 @@ local EN = {
 	["DPS, healer e tanque"] = "DPS, healer and tank",
 	["perfil deste personagem guardado."] = "this character's profile saved.",
 	["a interface e os ajustes do jogo também foram copiados."] = "the interface and the game settings were copied too.",
+	["Preço do WoW Token"] = "WoW Token price",
+	["WoW Token na sua região"] = "WoW Token in your region",
+	["Preço agora"] = "Price now",
+	["Falta neste personagem"] = "Missing on this character",
+	["nada"] = "nothing",
+	["Barra de informações: preço do WoW Token em ouro, com a última variação, e aviso de sussurro novo."] = "Info bar: WoW Token price in gold, with the latest change, and a new whisper notice.",
+	["Mensagens novas"] = "New messages",
+	["Nenhuma mensagem nova."] = "No new messages.",
+	["Escondidas pelo jogo, leia no chat"] = "Hidden by the game, read in chat",
 }
 
 --- Devolve o texto no idioma escolhido.
