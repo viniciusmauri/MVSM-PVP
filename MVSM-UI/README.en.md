@@ -6,7 +6,13 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 See the Portuguese version: README.md
 
-Author: Mauri. Version: 1.6.0.
+Author: Mauri. Version: 1.7.0.
+
+## New in 1.7.0
+
+- Frames tab under Interface: size and style of your own frame, target, focus, arena, party and raid, all in one place.
+- Target and focus have their own bars like yours, with a button to match your frame. If you already used My frame, both start that way. The Big health on target and focus option became this.
+- The game's party and raid frames accept 72 × 36 to 144 × 72, the game's own limit. For the party, the MVSM UI frames go from 80 × 28 to 300 × 120.
 
 ## New in 1.6.0
 
@@ -67,7 +73,7 @@ Author: Mauri. Version: 1.6.0.
 - Burst alert: when an arena enemy has a big offensive buff up, shows the buff icon with its time, the enemy's number and your defensives that are ready, in the order you choose per spec (Burst tab). Defensives cast on an ally are marked. Information only: it never casts anything.
 - Kicks used and ally trinkets: in arena, shows the cooldown of kicks that interrupted a cast (enemy and team) and of your two allies' PvP trinket. Your own kick shows whenever you use it. When the game hides who interrupted and more than one spell is possible, the icon becomes "?" and counts the longest cooldown; a kick that interrupts nothing is not seen. Only tested in simulation.
 - Portrait and nameplate extras (new options): no-portrait layout, healer mark on target, focus and enemy nameplates, racial icon on target and focus, an icon on your cast bar and nameplate names without the realm. The racial is an icon only, with no cooldown. Only tested in simulation; with BetterBlizzFrames and BetterBlizzPlates enabled, these modules stay off.
-- Party (party1 and party2) and pet cast bars, and a big health bar on target and focus: off by default, under Portraits > Extras. The big bar is drawn over the game's health and mana, with name and percentage; the cast bars are moved in the addon's edit mode. Only tested in simulation.
+- Party (party1 and party2) and pet cast bars: off by default, under Portraits > Extras. They are moved in the addon's edit mode. Only tested in simulation.
 - Item upgrades: compares each piece with the one you wear, for your current spec, in PvP or PvE. Alerts you when you loot a better one (outside combat), with an equip button, and marks bags, bank, tooltips and quest rewards. Shows the stat order on the character screen and the suggested gem. The initial PvP order comes from guides, dated on screen; you can change the weights or paste your own.
 - Healer out of range: writes HEALER OUT OF RANGE (HEALER FORA DE ALCANCE when the addon is set to Portuguese) in the center of the screen when the arena group healer is out of range. It only works in the arena and only if you are not the healer. It stays off automatically if another addon with the same job is active.
 - Healing frames: for groups of up to 5, only on a healer spec unless you choose otherwise. Health, incoming heals, shields, your HoTs, what you can dispel and range. To heal by clicking, use the game's own Click Casting. Off while another addon with the same job is enabled.
@@ -121,7 +127,7 @@ Author: Mauri. Version: 1.6.0.
 - Edit mode (/mvsm unlock): drag the addon elements on a grid. Unit frames, action bars, party, minimap and other game elements move too: positions are saved into an MVSM UI Edit Mode layout copied from your current one (the original layout button switches back). Resize them in Esc > Edit Mode.
 - The game's friends list is split into your groups (collapsible), showing each friend's current character in class colour, level, class and faction icons, realm, status, zone, race and note. Click a friend to whisper, invite or edit groups. The Filter button shows only online friends and sorts by name, status or game.
 - Character stats: a side panel, pick which stats show, decimals, ratings, and item level, durability, bar and repair cost on each slot. Off while another addon with the same job is enabled. The C key opens the game's own screen, without the ornaments and with titles in the accent color; the » button in the title bar opens the side panel. Uncommon or better items get a glow in the rarity color, also in the bag window (option on the Modern interface screen).
-- My frame, under Interface > My frame: its own health and resource bars on your unit frame, with the width and height you choose (with buttons or by pulling the corner on screen), border, color, texts and an optional portrait. Absorbs get their own strip. The game's frame stays underneath and takes the clicks; in combat, the click area only follows the new size after the fight. Off by default and only tested in simulation.
+- Frames, under Interface > Frames: own health and resource bars on your unit frame, the target and the focus, with the width and height you choose (with buttons or by pulling the corner on screen), border, color, texts and an optional portrait. The arena frames, the party and raid frames also change size and border there; the game's own party and raid frames accept 72 × 36 to 144 × 72 and are saved to Edit Mode. The game's bars stay underneath, transparent, and take the click. The click area only changes out of combat. Only tested in simulation.
 - Game unit frames: class-coloured health, texture, dark borders, class portraits, scale, hiding decorations and cast bar timers. Optional extras: absorb amount, combat icon on target and focus, no objectives in the arena and no world tooltip in combat. Off while another addon with the same job is enabled.
 - Info bar at the top or bottom: gold, WoW Token price (asked from the game itself every 5 minutes, with the latest change and how much the character is missing), new whisper notice (pink bubble with the count; click to open the conversation), Honor, Conquest, backpack-tracked currencies, bags, durability, location, FPS and latency, experience and clock. Off while another addon with the same job is enabled.
 - Addon errors: stores errors with stack, chat and sound alerts, minimap icon and a searchable window per session (/mvsm bugs). Off while another addon with the same job is enabled. No sending to other players.

@@ -6,7 +6,13 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Mauri. Versão: 1.6.0.
+Autor: Mauri. Versão: 1.7.0.
+
+## Novidades da 1.7.0
+
+- Aba Frames em Interface: tamanho e estilo do seu frame, alvo, foco, arena, party e raid, tudo no mesmo lugar.
+- Alvo e foco têm barras próprias como as suas, com botão para deixar igual ao seu frame. Quem já usava o Meu frame ganha os dois assim. A opção Vida grande no alvo e foco virou isto.
+- Party e raid do jogo aceitam de 72 × 36 a 144 × 72, limite do próprio jogo. Para o grupo, os quadros do MVSM UI vão de 80 × 28 a 300 × 120.
 
 ## Novidades da 1.6.0
 
@@ -67,7 +73,7 @@ Autor: Mauri. Versão: 1.6.0.
 - Alerta de burst: quando um inimigo da arena está com um buff ofensivo grande, mostra o ícone do buff com o tempo, o número dele e os seus defensivos prontos, na ordem que você escolhe por spec (aba Burst). Defensivos que vão num aliado aparecem marcados. Só informa: não usa magia nenhuma.
 - Kicks usados e trinket dos aliados: na arena, mostra a recarga dos kicks que cortaram uma conjuração (do inimigo e do grupo) e a do trinket PvP dos dois aliados. O seu kick aparece sempre que você usa. Quando o jogo esconde quem interrompeu e há mais de uma possibilidade, o ícone vira "?" e conta a maior recarga; kick que não corta nada não é visto. Só testado em simulação.
 - Extras de retratos e nameplates (opções novas): layout sem retrato, marca de healer no alvo, no foco e nas nameplates inimigas, ícone da racial no alvo e no foco, ícone na sua barra de cast e nomes das nameplates sem o reino. A racial é só o ícone, sem a recarga. Só testado em simulação; com o BetterBlizzFrames e o BetterBlizzPlates ligados, estes módulos ficam desligados.
-- Barras de cast do grupo (party1 e party2) e do pet, e vida grande no alvo e no foco: desligadas por padrão, em Retratos > Extras. A barra grande é desenhada por cima da vida e da mana do jogo, com nome e porcentagem; a posição das barras de cast muda no modo de edição do addon. Só testado em simulação.
+- Barras de cast do grupo (party1 e party2) e do pet: desligadas por padrão, em Retratos > Extras. A posição delas muda no modo de edição do addon. Só testado em simulação.
 - Melhoria de itens: compara cada peça com a que você usa, para a spec em uso, em PvP ou PvE. Avisa quando você coleta uma melhor (fora de combate), com botão de equipar, e marca nas bolsas, no banco, no tooltip e nas recompensas de missão. Mostra a ordem dos atributos na tela de personagem e a gema sugerida. A ordem inicial de PvP vem de guias, com a data na tela; você muda os pesos ou cola os seus.
 - Healer fora de alcance: escreve HEALER FORA DE ALCANCE no centro da tela quando o healer do grupo de arena está fora de alcance. Só funciona na arena e só se você não for o healer. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Frames de cura: para grupos de até 5, só em spec de healer, a menos que você escolha outra coisa. Vida, cura a caminho, escudo, seus HoTs, o que você dissipa e alcance. Para curar com o clique, use o Click Casting do próprio jogo. Desliga sozinho com outro addon de mesma função ativo.
@@ -121,7 +127,7 @@ Autor: Mauri. Versão: 1.6.0.
 - Modo de edição (/mvsm unlock): arraste os elementos do addon pela tela, com grade. Retratos, barras de ação, grupo, minimapa e outros elementos do jogo também se movem: a posição é gravada em um layout MVSM UI do Modo de Edição, copiado do atual (botão Layout original do jogo volta ao anterior). Tamanho desses elementos continua em Esc > Modo de Edição.
 - Lista de amigos do jogo separada pelos grupos (abre e fecha cada um), com o personagem atual na cor da classe, nível, ícones de classe e facção, servidor, status, zona, raça e anotação. Clique num amigo para sussurrar, convidar ou editar os grupos. O botão Filtrar mostra só quem está online e ordena por nome, status ou jogo.
 - Atributos do personagem: painel ao lado da janela, escolha do que aparece, casas decimais, índice, e nível, durabilidade, barra e custo de reparo em cada peça. Desliga sozinho com outro addon de mesma função ativo. A tecla C abre a tela do próprio jogo, sem os ornamentos e com os títulos na cor de destaque; o botão » na barra de título abre o painel lateral. Itens de incomum para cima ganham um brilho na cor da raridade, também na janela de bolsas (opção na tela Interface moderna).
-- Meu frame, em Interface > Meu frame: barras próprias de vida e recurso no seu retrato, com largura e altura à escolha (nos botões ou puxando o canto na tela), moldura, cor, textos e retrato opcional. O escudo tem faixa própria. O frame do jogo continua embaixo recebendo os cliques; em combate, a área de clique só acompanha o tamanho novo depois da luta. Vem desligado e só foi testado em simulação.
+- Frames, em Interface > Frames: barras próprias de vida e recurso no seu retrato, no alvo e no foco, com largura e altura à escolha (nos botões ou puxando o canto na tela), moldura, cor, textos e retrato opcional. Os frames de arena, de party e de raid também mudam de tamanho e moldura ali; os do próprio jogo aceitam de 72 × 36 a 144 × 72 e ficam gravados no Modo de Edição. As barras do jogo continuam por baixo, transparentes, e recebem o clique. A área de clique só muda fora de combate. Só testado em simulação.
 - Retratos do jogo: cor de classe na vida, textura, moldura escura, ícone de classe, escala, esconder enfeites e tempo nas barras de cast. Extras opcionais: valor do escudo, ícone de combate no alvo e no foco, sem objetivos na arena e sem tooltip do mundo em combate. Desliga sozinho com outro addon de mesma função ativo.
 - Barra de informações no topo ou no rodapé: ouro, preço do WoW Token (pedido ao próprio jogo a cada 5 minutos, com a última variação e quanto falta ao personagem), aviso de sussurro novo (balão rosa com o número; clique para abrir a conversa), Honor, Conquest, moedas marcadas na mochila, bolsas, durabilidade, local, FPS e latência, experiência e relógio. Desliga sozinho com outro addon de mesma função ativo.
 - Erros de addons: guarda o erro com a pilha, avisa no chat e com som, ícone no minimapa e janela com busca, por sessão (/mvsm bugs). Desliga sozinho com outro addon de mesma função ativo. Não envia erros a outro jogador.

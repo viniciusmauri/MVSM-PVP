@@ -184,7 +184,7 @@ function M.Init()
 	if CompactUnitFrame_UpdateName then
 		hooksecurefunc("CompactUnitFrame_UpdateName", function(frame)
 			if ns.db.plateNoRealm and extras[frame] and frame.name and frame.unit then
-				frame.name:SetText((UnitName(frame.unit)))
+				frame.name:SetText(ns.Name(frame.unit))
 			end
 		end)
 	end
