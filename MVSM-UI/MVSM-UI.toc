@@ -102,4 +102,5 @@ OptionsPvE.lua
 OptionsBars.lua
 OptionsWindows.lua
 About.lua
+GamePatches.lua
 Install.lua

@@ -1,5 +1,6 @@
 -- Página Sobre: a ideia do projeto, quem fez, o que há na versão e os créditos.
--- Versão nova = uma entrada no topo de M.NEWS, com os textos em inglês na Locale.lua.
+-- Versão nova = uma entrada no topo de M.NEWS, com os textos em inglês na Locale.lua, e o CHANGELOG.md, que o
+-- CurseForge mostra em cada arquivo.
 local _, ns = ...
 
 local options = ns.modules.options
@@ -21,6 +22,7 @@ M.NEWS = {
 		"Análise das partidas (/mvsm partidas): Solo Shuffle, 2v2 e 3v3 por spec inimiga, comp, aliado e mapa, e o rating de todos os personagens.",
 		"Barra de recurso da classe, a do próprio jogo com o visual do addon.",
 		"Botões das barras mudam de cor fora de alcance ou sem recurso.",
+		"Patches do jogo (/mvsm patch): o que mudou em cada patch da Midnight, com o PvP primeiro.",
 		"Barra de informações: preço do WoW Token em ouro, com a última variação, e aviso de sussurro novo.",
 		"Anel no cursor com o global cooldown e a sua conjuração.",
 		"Exemplos de talentos: guarde o build de um jogador que você inspecionar.",
@@ -51,29 +53,24 @@ function M.Version()
 	return C_AddOns.GetAddOnMetadata("MVSM-UI", "Version") or "?"
 end
 
---- Campo com o endereço do projeto: o jogo não abre links, então é para copiar.
-local function Address(page)
+--- Campo com um endereço: o jogo não abre links, então é para copiar.
+function M.Address(page, y, url)
 	local box
-	box = kit.Input(page, 0, -44, 330, function() box:ClearFocus() end)
-	box:SetText(M.URL)
+	box = kit.Input(page, 0, y, 330, function() box:ClearFocus() end)
+	box:SetText(url)
 	box:SetScript("OnEditFocusGained", function() box:HighlightText() end)
 	box:SetScript("OnTextChanged", function(_, typed)
 		if typed then
-			box:SetText(M.URL)
+			box:SetText(url)
 			box:HighlightText()
 		end
 	end)
-	kit.Text(page, "GameFontDisable", 342, -50, ns.T("Clique e use Ctrl + C"))
+	kit.Text(page, "GameFontDisable", 342, y - 6, ns.T("Clique e use Ctrl + C"))
 end
 
-function options.BuildAbout(page)
-	local T = ns.T
-	kit.Text(page, "GameFontHighlight", 0, 0, T("Desenvolvido por Mauri (viniciusmauri)"))
-	kit.Text(page, "GameFontDisable", 0, -20, T("Versão %s, para o WoW Retail"):format(M.Version()))
-	Address(page)
-
-	-- cada texto fica embaixo do anterior: a altura muda com a fonte e o idioma
-	local content = kit.Scroll(page, 0, -84, 506, 506)
+--- Pilha de títulos e textos numa área de rolagem. Cada texto fica embaixo do anterior: a altura muda com
+-- a fonte e o idioma. Devolve Title(texto), Lines(lista, com marcador) e Fit(), que acerta a altura.
+function M.Stack(content)
 	local last, left
 	local rows = {}
 	local function Add(text, gap, indent)
@@ -93,7 +90,7 @@ function options.BuildAbout(page)
 	end
 	local function Lines(list, bullet)
 		for _, line in ipairs(list) do
-			local text = kit.Text(content, "GameFontHighlight", 0, 0, T(line))
+			local text = kit.Text(content, "GameFontHighlight", 0, 0, ns.T(line))
 			text:SetWidth(bullet and 486 or 500)
 			Add(text, 7, bullet and 14 or 0)
 			if bullet then
@@ -105,7 +102,21 @@ function options.BuildAbout(page)
 			end
 		end
 	end
+	local function Fit()
+		local height = 8
+		for _, row in ipairs(rows) do height = height + row[1]:GetStringHeight() + row[2] end
+		content:SetHeight(height)
+	end
+	return Title, Lines, Fit
+end
 
+function options.BuildAbout(page)
+	local T = ns.T
+	kit.Text(page, "GameFontHighlight", 0, 0, T("Desenvolvido por Mauri (viniciusmauri)"))
+	kit.Text(page, "GameFontDisable", 0, -20, T("Versão %s, para o WoW Retail"):format(M.Version()))
+	M.Address(page, -44, M.URL)
+
+	local Title, Lines, Fit = M.Stack(kit.Scroll(page, 0, -84, 506, 478))
 	Title(T("A IDEIA DO PROJETO"))
 	Lines(M.IDEA)
 	for _, version in ipairs(M.NEWS) do
@@ -114,10 +125,5 @@ function options.BuildAbout(page)
 	end
 	Title(T("CRÉDITOS"))
 	Lines(M.CREDITS)
-
-	function page.Refresh()
-		local height = 8
-		for _, row in ipairs(rows) do height = height + row[1]:GetStringHeight() + row[2] end
-		content:SetHeight(height)
-	end
+	page.Refresh = Fit
 end

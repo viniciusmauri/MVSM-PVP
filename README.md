@@ -25,6 +25,7 @@ Autor: Mauri. Versão: 1.5.0.
 - Análise das partidas (`/mvsm partidas`): Solo Shuffle, 2v2 e 3v3 por spec inimiga, comp, aliado e mapa, e o rating de todos os personagens.
 - Barra de recurso da classe, a do próprio jogo com o visual do addon.
 - Botões das barras mudam de cor fora de alcance ou sem recurso.
+- Patches do jogo (`/mvsm patch`): o que mudou em cada patch da Midnight, com o PvP primeiro.
 - Barra de informações: preço do WoW Token em ouro, com a última variação, e aviso de sussurro novo.
 - Anel no cursor com o global cooldown e a sua conjuração.
 - Exemplos de talentos: guarde o build de um jogador que você inspecionar.
@@ -97,6 +98,7 @@ Autor: Mauri. Versão: 1.5.0.
 - Mítica+: cronômetro com cortes de +2 e +3, tempo de cada chefe comparado à sua melhor corrida, mortes e tropas inimigas, no lugar do bloco do jogo; põe a pedra no pedestal. Desliga sozinho com outro addon de mesma função ativo.
 - Mover janelas: arraste as janelas do jogo, mude o tamanho com Ctrl + roda e volte ao original com Ctrl + clique direito. O lugar fica guardado. Não mexe nas que o Modo de Edição já controla.
 - Janelas do próprio addon: todas se arrastam para qualquer lugar, e o lugar fica guardado. O cadeado no topo trava e destrava cada uma; Ctrl + clique direito nele devolve ao lugar inicial. Vale mesmo com o Mover janelas desligado. Só testado em simulação.
+- Patches do jogo: resumo próprio das notas oficiais de cada patch da Midnight, com PvP e classes primeiro, depois conteúdo e interface, e o link para copiar. Vem dentro do addon e é atualizado a cada versão; se o jogo estiver num patch mais novo, a página avisa. Hotfixes não entram.
 - Perfis de um clique para DPS, healer (PvP) e tanque (PvE): acertam o jogo e o addon e guardam o que você tinha para voltar.
 - Gráficos por local: perfis Leve, Equilibrado e Bonito com um clique, ou troca automática ao entrar em arena, BG, dungeon, raide, Delve ou no mundo, com volta aos seus ajustes. Muda sombras, água, SSAO, profundidade, efeitos, distância e vegetação, nas opções normais e nas de raide e BG do jogo. Não mexe em efeitos no chão, magias, partículas, contorno, texturas nem resolução. Vem sem nenhum lugar escolhido: o botão da sugestão usa o Leve em arena, BG e dungeon e os seus ajustes no resto. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Semana dos personagens: painel (/mvsm semana) com uma linha por personagem: nível de item, rating e rounds da semana no Solo Shuffle, Honor, Conquest, Great Vault e chave de M+; as outras modalidades aparecem ao passar o mouse. Cada personagem precisa logar uma vez. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
@@ -176,6 +178,7 @@ O comando principal é /mvsm.
 | /mvsm gameframes | Liga ou desliga os retratos do jogo. |
 | /mvsm infobar | Liga ou desliga a barra de informações. |
 | /mvsm bugs | Abre a janela de erros de addons. |
+| /mvsm patch | Abre o resumo dos patches do jogo. |
 | /mvsm sobre | Abre a página Sobre: ideia do projeto, versão, novidades e créditos. |
 | /mvsm auction | Liga ou desliga o módulo da casa de leilões. |
 | /mvsm healframes | Liga ou desliga os frames de cura. |

@@ -25,6 +25,7 @@ Author: Mauri. Version: 1.5.0.
 - Match analysis (`/mvsm matches`): Solo Shuffle, 2v2 and 3v3 by enemy spec, comp, ally and map, plus the rating of all your characters.
 - Class resource bar: the game's own, with the addon's look.
 - Bar buttons change color when out of range or out of resource.
+- Game patches (`/mvsm patch`): what changed in each Midnight patch, PvP first.
 - Info bar: WoW Token price in gold, with the latest change, and a new whisper notice.
 - Cursor ring with the global cooldown and your cast.
 - Talent examples: save the build of a player you inspect.
@@ -97,6 +98,7 @@ Author: Mauri. Version: 1.5.0.
 - Mythic+: timer with +2 and +3 cutoffs, each boss time compared to your best run, deaths and enemy forces, in place of the game's block; slots the keystone. Off while another addon with the same job is enabled.
 - Move windows: drag the game windows, resize with Ctrl + wheel and go back with Ctrl + right-click. The place is remembered. Leaves alone what Edit Mode already controls.
 - The addon's own windows: all of them can be dragged anywhere, and the place is remembered. The padlock at the top locks and unlocks each one; Ctrl + right-click on it returns the window to its starting place. Works even with Move windows off. Only tested in simulation.
+- Game patches: our own summary of the official notes for each Midnight patch, PvP and classes first, then content and interface, with the link to copy. It ships with the addon and is updated with each version; if the game is on a newer patch, the page says so. Hotfixes are not included.
 - One-click profiles for DPS, healer (PvP) and tank (PvE): set up the game and the addon and keep what you had so you can go back.
 - Graphics by place: Light, Balanced and Pretty profiles in one click, or an automatic switch on entering an arena, BG, dungeon, raid, Delve or the world, and back to your own settings. Changes shadows, water, SSAO, depth, effects, distance and ground clutter, in both the normal and the raid and BG options of the game. Leaves ground effects, spells, particles, outline, textures and resolution alone. No place is set by default: the suggestion button uses Light in arenas, BGs and dungeons and your own settings elsewhere. Only tested in simulation. Off while another addon with the same job is enabled.
 - Characters' week: panel (/mvsm week) with one row per character: item level, Solo Shuffle rating and rounds this week, Honor, Conquest, Great Vault and Mythic+ key; other brackets show on hover. Each character has to log in once. Only tested in simulation. Off while another addon with the same job is enabled.
@@ -176,6 +178,7 @@ The main command is /mvsm.
 | /mvsm gameframes | Turns game unit frames on or off. |
 | /mvsm infobar | Turns the info bar on or off. |
 | /mvsm bugs | Opens the addon errors window. |
+| /mvsm patch | Opens the game patch summary. |
 | /mvsm about | Opens the About page: idea behind the project, version, news and credits. |
 | /mvsm auction | Turns the auction house module on or off. |
 | /mvsm healframes | Turns healing frames on or off. |

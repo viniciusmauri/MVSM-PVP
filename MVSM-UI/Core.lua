@@ -161,6 +161,8 @@ local function Command(input)
 		ns.modules.weekly.Toggle()
 	elseif cmd == "sobre" or cmd == "about" then
 		ns.modules.options.About()
+	elseif cmd == "patch" or cmd == "patches" then
+		ns.modules.options.About(2)
 	elseif cmd == "inspect" then
 		ns.modules.stats.Inspect()
 	elseif cmd == "som" then
@@ -169,7 +171,7 @@ local function Command(input)
 		ns.db[cmd] = not ns.db[cmd]
 		ns.Print(cmd .. (ns.db[cmd] and ns.T(" ligado") or ns.T(" desligado")) .. ns.T(". Use /reload para aplicar."))
 	else
-		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank|barsets|barcolor|resource|ring, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep, /mvsm partidas, /mvsm sobre"))
+		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank|barsets|barcolor|resource|ring, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep, /mvsm partidas, /mvsm patch, /mvsm sobre"))
 	end
 end
 

@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # o changelog sai dos commits desde a última tag
+          fetch-depth: 0 # as tags dizem a versão do pacote
           persist-credentials: false
 
       - name: Ler a versão do jogo e conferir a tag

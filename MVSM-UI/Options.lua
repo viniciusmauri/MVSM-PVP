@@ -1374,13 +1374,15 @@ local function Build()
 	end
 	modern.tab = Button(panel, T("Interface moderna"), 140, function() Show(modern) end)
 	modern.tab:SetPoint("TOPRIGHT", -174, -10)
-	-- Sobre: uma página só, sem abas, então ela sobe para o lugar da faixa
-	local about = { group = "MVSM UI", pages = { Page({ T("Sobre"), M.BuildAbout }) }, subs = {} }
+	local about = { group = "MVSM UI", pages = {}, subs = {} }
 	hubs[#hubs + 1] = about
-	about.pages[1]:SetPoint("TOPLEFT", 220, -96)
-	about.tab = Button(panel, T("Sobre"), 70, function() Show(about) end)
+	for i, entry in ipairs({ { T("Sobre"), M.BuildAbout }, { T("Patches do jogo"), M.BuildGamePatches } }) do
+		about.pages[i] = Page(entry)
+		about.subs[i] = Sub(about, i, entry, 180)
+	end
+	about.tab = Button(panel, T("Sobre"), 70, function() Show(about, 1) end)
 	about.tab:SetPoint("TOPRIGHT", -320, -10)
-	panel.ShowAbout = function() Show(about) end
+	panel.ShowAbout = function(index) Show(about, index) end
 	panel.ShowFirst = function() Show(hubs[1], 1) end
 	panel.ShowKey = function(key)
 		for _, hub in ipairs(hubs) do
@@ -1401,10 +1403,10 @@ function M.Open(key)
 	panel:Show()
 end
 
---- Abre a janela na página Sobre.
-function M.About()
+--- Abre a janela na página Sobre (1) ou na dos patches do jogo (2).
+function M.About(index)
 	if not panel then Build() end
-	panel.ShowAbout()
+	panel.ShowAbout(index or 1)
 	panel:Show()
 end
 
