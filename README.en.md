@@ -6,7 +6,7 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 [Português](README.md) | **English**
 
-Author: Mauri. Version: 1.5.2.
+Author: Mauri. Version: 1.6.0.
 
 ## Screenshots
 
@@ -18,6 +18,11 @@ Author: Mauri. Version: 1.5.2.
 | ![Theme, font and textures](media/04-visual.jpg)<br>Theme, font and textures | ![Character and stat panel](media/05-personagem.jpg)<br>Character and stat panel |
 | ![Transmog sets](media/06-conjuntos.jpg)<br>Transmog sets | ![Bags](media/07-bolsas.jpg)<br>Bags |
 | ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
+## New in 1.6.0
+
+- Kill streak: Double Kill, Triple Kill, Multi Kill and Monster Kill when you land the killing blow on a player, with a burst on screen and an announcer. Under PvP, Kills tab.
+- Comic-style critical hit callout, with a shout. You can turn off the sound, the burst or the whole callout in the same tab.
 
 ## New in 1.5.2
 
@@ -79,6 +84,7 @@ Author: Mauri. Version: 1.5.2.
 - Healing frames: for groups of up to 5, only on a healer spec unless you choose otherwise. Health, incoming heals, shields, your HoTs, what you can dispel and range. To heal by clicking, use the game's own Click Casting. Off while another addon with the same job is enabled.
 - Action bars: when each bar shows, texts, and keybinds set by hovering a button. Position, size and rows stay in the game's Edit Mode.
 - Copy profile: each character and spec has a profile that saves itself a few seconds after each change (there is also a Save profile now button). One click copies to another character the whole addon configuration, the Edit Mode layout, the enabled bars, the game settings the addon changed, the bars, the keys and the macros used on them, and you choose what goes. At first the whole account shares one interface; a character that is separated, or receives a separated one's, gets its own, and its changes stay with it until you choose The whole account. Bars within the same class are an exact copy; on another class, kick, defensives, stun, CC, mobility, dispel, purge and burst go to the same buttons. Gold, history and prices are not copied. Undo restores what was there before. Tested only in simulation.
+- Kills and crits: counts your killing blows on players until you die (or only quick ones, up to 15 seconds apart) and calls out critical hits on your target. The combat log is closed to addons: in a group, a crit is credited to you when it lands right after your own spell, and it can be wrong. Only tested in simulation.
 - Button colors: the icon turns red when out of range and blue when out of resource, on bars 1 to 8, with colors of your choice. Tested only in simulation. Turns itself off when another addon with the same function is active.
 - Resource bar: the game's own personal bar (health, resource and combo points, runes, Holy Power, Chi, essence or soul shards), with the addon's texture and font. It is switched on once; after that your choice stands. Size and when it shows live in the MVSM UI layout in Edit Mode. Tested only in simulation. Turns itself off when another addon with the same function is active.
 - Cursor ring: a circle to find the mouse in a fight, with the global cooldown and your cast around it. In combat, also in arena and BG, or always. Tested only in simulation. Turns itself off when another addon with the same function is active.

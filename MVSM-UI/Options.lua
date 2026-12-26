@@ -965,7 +965,7 @@ local function BuildStyle(page)
 	Note(page, 0, -384, T("Nomes e escala ficam na aba de cada item; posições, em Editar UI."))
 	Section(page, 0, -424, T("Tema Quadrinhos"))
 	Toggle(page, "comicPop", 0, -442, T("Estouro a cada abate com honra"), T("POW! ao lado do personagem, por 1 segundo"))
-	Button(page, T("Testar"), 150, themes.Pop):SetPoint("TOPLEFT", 380, -446)
+	Button(page, T("Testar"), 150, function() themes.Pop() end):SetPoint("TOPLEFT", 380, -446)
 end
 
 --- Grade de miniaturas ligada a uma opção salva. list tem { chave, nome }; plain diz o que escrever nas que não têm
@@ -1353,7 +1353,7 @@ local function Build()
 			{ T("Janelas"), { { T("Visual das janelas"), M.BuildWindows }, { T("Mover janelas"), M.BuildMove, "move" } } },
 			{ T("Patches do jogo"), { { T("Patches do jogo"), M.BuildGamePatches, "gamepatches" } } } } },
 		{ "PvP", {
-			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, extra.burst, ns.modules.voice.HAS and { T("Voz"), BuildVoice, "voice" } or nil } },
+			{ T("Inimigos"), { { T("Frames"), BuildFrames, "frames" }, { T("DR da arena"), BuildDR, "dr" }, { T("Debuffs"), BuildDebuffs, "debuffs" }, extra.burst, extra.kills, ns.modules.voice.HAS and { T("Voz"), BuildVoice, "voice" } or nil } },
 			{ T("Partida"), { extra.queue, extra.talents, extra.talentcodes, { T("Tab"), BuildTab, "tab" }, { T("Combat log"), BuildLog, "log" }, { T("Estatísticas"), BuildStats, "matches" } } } } },
 		{ "PvE", {
 			{ T("Guia"), { extra.guide, extra.travel, extra.reputation } },
