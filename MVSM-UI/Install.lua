@@ -33,7 +33,7 @@ M.list = {
 	{ "ring", "Anel no cursor", "Global cooldown e a sua conjuração" },
 	{ "matches", "Análise das partidas", "Solo Shuffle por spec, comp, aliado e mapa" },
 	{ "gameframes", "Retratos do jogo", "Jogador, alvo e foco" },
-	{ "myframe", "Meu frame", "Barras do seu retrato no tamanho e no estilo que você quiser" },
+	{ "myframe", "Meu frame", "Suas barras no tamanho e no estilo que você quiser; alvo, foco, party e raid na mesma aba" },
 	{ "style", "Identidade visual", "Vale para a interface toda" },
 	{ "modern", "Interface moderna", "Janelas e menu escuros e lisos" },
 	{ "move", "Mover janelas", "Arraste as janelas do jogo para onde quiser" },

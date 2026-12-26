@@ -198,6 +198,7 @@ local function Toggle(parent, key, x, y, label, description, onChange)
 		Paint()
 		if onChange then onChange() end
 	end)
+	parent:HookScript("OnShow", Paint) -- a mesma opção pode aparecer em outra página
 	Paint()
 	return Paint
 end
@@ -213,7 +214,9 @@ local function Stepper(parent, x, y, label, key, step, low, high, onChange)
 	end
 	Button(parent, "-", 24, function() Change(-1) end):SetPoint("TOPLEFT", x + 142, y)
 	Button(parent, "+", 24, function() Change(1) end):SetPoint("TOPLEFT", x + 226, y)
-	return function() value:SetText(ns.db[key]) end
+	local function Read() value:SetText(ns.db[key]) end
+	parent:HookScript("OnShow", Read) -- a mesma opção pode aparecer em outra página
+	return Read
 end
 
 --- Dropdown do próprio jogo. choices é uma lista de { valor, texto }.
@@ -406,6 +409,7 @@ local function ColorButton(page, x, y, label, key, onChange)
 	swatch = Fill(button, "ARTWORK", ns.db[key][1], ns.db[key][2], ns.db[key][3])
 	swatch:SetSize(18, 18)
 	swatch:SetPoint("RIGHT", -4, 0)
+	return function() swatch:SetVertexColor(ns.db[key][1], ns.db[key][2], ns.db[key][3], 1) end
 end
 
 --- Aba dos frames de arena: tamanho, o que mostrar e o texto das barras.
@@ -859,15 +863,13 @@ local function BuildGameFrames(page)
 	Section(page, 0, -46, T("Aparência"))
 	Label(0, -64, T("Retrato"))
 	Choice(page, 100, -64, 150, { { "game", T("do jogo") }, { "class", T("Ícone da classe") } }, "gfPortrait", Refresh)
-	Stepper(page, 270, -64, T("Escala alvo (%)"), "gfScaleTarget", 5, 50, 200, game.Scale)
-	Stepper(page, 270, -94, T("Escala foco (%)"), "gfScaleFocus", 5, 50, 200, game.Scale)
-	Toggle(page, "gfCastTimer", 0, -98, T("Tempo nas barras de cast"))
-	Section(page, 0, -200, T("Esconder"))
+	Toggle(page, "gfCastTimer", 270, -58, T("Tempo nas barras de cast"))
+	Section(page, 0, -112, T("Esconder"))
 	for i, entry in ipairs(game.HIDE) do
-		Toggle(page, entry[1], (i - 1) % 2 * 270, -218 - math.floor((i - 1) / 2) * 34, T(entry[2]), nil, Refresh)
+		Toggle(page, entry[1], (i - 1) % 2 * 270, -130 - math.floor((i - 1) / 2) * 34, T(entry[2]), nil, Refresh)
 	end
-	Note(page, 0, -394, T("Cor, textura e moldura: aba Identidade visual."))
-	Note(page, 0, -420, T("Tamanho e estilo do seu frame: aba Meu frame."))
+	Note(page, 0, -312, T("Cor, textura e moldura: aba Identidade visual."))
+	Note(page, 0, -338, T("Tamanho e estilo dos frames: aba Frames."))
 end
 
 --- Extras de combate dos retratos e da tela.
@@ -883,7 +885,6 @@ local function BuildGameExtras(page)
 	Toggle(page, "gfCastIcon", 270, -94, T("Ícone na sua barra de cast"))
 	Toggle(page, "plateHealer", 270, -136, T("Healer nas nameplates"), T("Só inimigos"), ns.modules.plates.Refresh)
 	Toggle(page, "plateNoRealm", 270, -178, T("Nameplates sem o reino"), nil, ns.modules.plates.Refresh)
-	Toggle(page, "gfBigHealth", 270, -232, T("Vida grande no alvo e foco"), T("Cobre a mana"), game.Refresh)
 	Toggle(page, "gfPartyCast", 270, -334, T("Cast do grupo e do pet"), nil, ns.modules.castbars.Refresh)
 	Button(page, T("Testar"), 120, ns.modules.castbars.Test):SetPoint("TOPLEFT", 270, -376)
 	Note(page, 0, -180, T("/gg desiste da arena quando o jogo permite."))
@@ -1359,7 +1360,7 @@ local function Build()
 			{ T("Guia"), { extra.guide, extra.travel, extra.reputation } },
 			{ T("Dungeons e Delves"), { extra.delves, extra.keytimer, extra.worldquests } } } },
 		{ T("Na tela"), {
-			{ T("Interface"), { { T("Visual"), BuildStyle, "style" }, { T("Meu frame"), M.BuildMyFrame, "myframe" }, { T("Retratos"), BuildGameFrames, "gameframes" }, { T("Extras"), BuildGameExtras, "gameframes" }, { T("Combate"), BuildCombatText, "combattext" }, extra.ring } },
+			{ T("Interface"), { { T("Visual"), BuildStyle, "style" }, { T("Frames"), M.BuildMyFrame, "myframe" }, { T("Retratos"), BuildGameFrames, "gameframes" }, { T("Extras"), BuildGameExtras, "gameframes" }, { T("Combate"), BuildCombatText, "combattext" }, extra.ring } },
 			{ T("Barras de ação"), { { T("Barras"), BuildBars, "bars" }, extra.barcolor, extra.resource, { T("Cooldowns"), BuildPulse, "pulse" } } },
 			{ T("Aliados"), { extra.healframes, extra.party, { T("Healer"), BuildHealer, "healer" } } },
 			{ "Nameplates", { { T("Texto e alvo"), BuildPlates, "plates" }, extra.plates, extra.plateauras } },
