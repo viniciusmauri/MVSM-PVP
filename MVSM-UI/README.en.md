@@ -6,7 +6,7 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 See the Portuguese version: README.md
 
-Author: Mauri. Version: 1.8.0.
+Author: Mauri. Version: 1.9.0.
 
 ## New in 1.9.0
 

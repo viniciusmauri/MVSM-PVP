@@ -6,7 +6,7 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 **Português** | [English](README.en.md)
 
-Autor: Mauri. Versão: 1.8.0.
+Autor: Mauri. Versão: 1.9.0.
 
 ## Telas
 
