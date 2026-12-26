@@ -2,6 +2,16 @@
 
 World of Warcraft Retail. English first, português logo abaixo.
 
+## 1.9.1
+
+**What's new**
+
+- The addon author is now shown as Vimanael.
+
+**O que há de novo**
+
+- O autor do addon passa a aparecer como Vimanael.
+
 ## 1.9.0
 
 **What's new**

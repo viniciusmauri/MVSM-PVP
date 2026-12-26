@@ -657,6 +657,7 @@ local EN = {
 	["Texto piscando, só na arena"] = "Blinking text, arena only",
 	["Alerta de pouca mana: texto piscando quando o healer do seu time está com pouca mana, na arena. Começa em 30% e você escolhe o limite na aba Healer."] = "Low mana alert: blinking text when your team's healer is low on mana, in arena. It starts at 30% and you choose the limit in the Healer tab.",
 	["Aviso de crítico no estilo gibi, com um grito. Dá para tirar o som, o estouro ou o aviso inteiro na mesma aba."] = "Comic-style critical hit callout, with a shout. You can turn off the sound, the burst or the whole callout in the same tab.",
+	["O autor do addon passa a aparecer como Vimanael."] = "The addon author is now shown as Vimanael.",
 	["Depois"] = "Later",
 	["Abrir o MVSM UI (/mvsm)"] = "Open MVSM UI (/mvsm)",
 	["Expansão dos itens"] = "Item expansion",

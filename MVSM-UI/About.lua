@@ -17,6 +17,9 @@ M.IDEA = {
 }
 
 M.NEWS = {
+	{ "1.9.1", {
+		"O autor do addon passa a aparecer como Vimanael.",
+	} },
 	{ "1.9.0", {
 		"Alerta de pouca mana: texto piscando quando o healer do seu time está com pouca mana, na arena. Começa em 30% e você escolhe o limite na aba Healer.",
 		"Molduras em mais lugares: chat, barras de ação, micro menu e bolsas. A página Molduras agora fica na aba Interface, e cada lugar pode ficar sem moldura.",

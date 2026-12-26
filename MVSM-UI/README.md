@@ -6,7 +6,11 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Vimanael. Versão: 1.9.0.
+Autor: Vimanael. Versão: 1.9.1.
+
+## Novidades da 1.9.1
+
+- O autor do addon passa a aparecer como Vimanael.
 
 ## Novidades da 1.9.0
 

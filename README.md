@@ -6,7 +6,7 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 **Português** | [English](README.en.md)
 
-Autor: Vimanael. Versão: 1.9.0.
+Autor: Vimanael. Versão: 1.9.1.
 
 ## Telas
 
@@ -18,6 +18,10 @@ Autor: Vimanael. Versão: 1.9.0.
 | ![Tema, fonte e texturas](media/04-visual.jpg)<br>Tema, fonte e texturas | ![Personagem e painel de atributos](media/05-personagem.jpg)<br>Personagem e painel de atributos |
 | ![Conjuntos de transmog](media/06-conjuntos.jpg)<br>Conjuntos de transmog | ![Bolsas](media/07-bolsas.jpg)<br>Bolsas |
 | ![Group Finder](media/08-group-finder.jpg)<br>Group Finder |   |
+
+## Novidades da 1.9.1
+
+- O autor do addon passa a aparecer como Vimanael.
 
 ## Novidades da 1.9.0
 

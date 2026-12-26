@@ -6,7 +6,11 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 See the Portuguese version: README.md
 
-Author: Vimanael. Version: 1.9.0.
+Author: Vimanael. Version: 1.9.1.
+
+## New in 1.9.1
+
+- The addon author is now shown as Vimanael.
 
 ## New in 1.9.0
 
