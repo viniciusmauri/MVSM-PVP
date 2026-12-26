@@ -6,7 +6,19 @@ Addon tudo em um de interface e PvP para World of Warcraft Retail (12.1.7, Inter
 
 Veja também a versão em inglês: README.en.md
 
-Autor: Mauri. Versão: 1.4.1.
+Autor: Mauri. Versão: 1.5.0.
+
+## Novidades da 1.5.0
+
+- Copiar perfil: cada personagem tem um perfil que se salva sozinho, e um clique copia a interface inteira, com barras, teclas e macros, em outro. As mudanças valem só para ele ou para a conta.
+- Análise das partidas (`/mvsm partidas`): Solo Shuffle, 2v2 e 3v3 por spec inimiga, comp, aliado e mapa, e o rating de todos os personagens.
+- Barra de recurso da classe, a do próprio jogo com o visual do addon.
+- Botões das barras mudam de cor fora de alcance ou sem recurso.
+- Patches do jogo (`/mvsm patch`): o que mudou em cada patch da Midnight, com o PvP primeiro.
+- Barra de informações: preço do WoW Token em ouro, com a última variação, e aviso de sussurro novo.
+- Anel no cursor com o global cooldown e a sua conjuração.
+- Exemplos de talentos: guarde o build de um jogador que você inspecionar.
+- Menu novo: Barras de ação, com tudo o que é das barras.
 
 ## Novidades da 1.4.1
 
@@ -42,7 +54,12 @@ Autor: Mauri. Versão: 1.4.1.
 - Healer fora de alcance: escreve HEALER FORA DE ALCANCE no centro da tela quando o healer do grupo de arena está fora de alcance. Só funciona na arena e só se você não for o healer. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Frames de cura: para grupos de até 5, só em spec de healer, a menos que você escolha outra coisa. Vida, cura a caminho, escudo, seus HoTs, o que você dissipa e alcance. Para curar com o clique, use o Click Casting do próprio jogo. Desliga sozinho com outro addon de mesma função ativo.
 - Barras de ação: quando cada barra aparece, textos e atalhos definidos com o mouse sobre o botão. Posição, tamanho e linhas continuam no Modo de Edição do jogo.
+- Copiar perfil: cada personagem e spec tem um perfil que se salva sozinho alguns segundos depois de cada mudança (há também o botão Salvar perfil agora). Um clique copia para outro personagem a configuração inteira do addon, o layout do Modo de Edição, as barras ligadas, os ajustes do jogo mexidos pelo addon, as barras, as teclas e as macros usadas nelas, e dá para escolher o que vai. No começo a conta toda usa a mesma interface; quem é separado, ou recebe a de um personagem separado, passa a ter a sua, e suas mudanças valem só para ele até você escolher A conta inteira. Barras na mesma classe são cópia exata; em outra, kick, defensivos, stun, CC, mobilidade, dispel, purge e burst vão para os mesmos botões. Ouro, histórico e preços não são copiados. Desfazer volta ao que havia antes. Só testado em simulação.
+- Cor dos botões: o ícone fica vermelho fora de alcance e azul sem recurso, nas barras 1 a 8, com cores à sua escolha. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
+- Barra de recurso: a barra pessoal do próprio jogo (vida, recurso e combo points, runas, Holy Power, Chi, essência ou soul shards), com a textura e a fonte do addon. É ligada uma vez; depois vale a sua escolha. Tamanho e quando aparece ficam no layout MVSM UI do Modo de Edição. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
+- Anel no cursor: círculo para achar o mouse na luta, com o global cooldown e a sua conjuração em volta. Em combate, também em arena e BG, ou sempre. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Painel de rating e MMR: rating, MMR e histórico das suas partidas (2v2, 3v3, Solo Shuffle, Blitz, RBG) por personagem, além do último rating visto de quem apareceu no placar das suas partidas (aliados e inimigos) ou de quem você inspecionou. Abre com /mvsm sem argumentos.
+- Análise das partidas (/mvsm partidas): guarda as suas partidas ranqueadas de Solo Shuffle, 2v2 e 3v3 (até 500) e mostra quanto você ganha contra cada spec e comp, com cada aliado e em cada mapa, além do rating, MMR e sequência de todos os personagens. O placar só é lido no fim, quando o jogo libera; o resultado de cada round do Shuffle é deduzido do total de cada jogador, e o que fica em dúvida não entra na conta. Conta a partir da instalação. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Frames de arena: vida, spec, cast e trinket dos três inimigos. Clique esquerdo seleciona, direito põe em foco. Teste com /mvsm test e trave com /mvsm lock. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Tab restrito: na arena, em campos de batalha e em combate PvP aberto no mundo, Tab e Shift-Tab miram apenas jogadores; fora disso, miram qualquer inimigo. Não grava nada nos seus atalhos de tecla. Fica desligado sozinho se houver outro addon ativo com a mesma função.
 - Combat log de arena: se a opção log estiver ligada, liga o combat log ao entrar na arena e, ao sair, desliga o que o próprio addon ligou. A opção advancedCombatLogging do jogo continua ativada depois.
@@ -53,7 +70,7 @@ Autor: Mauri. Versão: 1.4.1.
 - Conveniências: vende o lixo e repara ao falar com o vendedor, saque rápido e, se você ligar, reparo pela guilda, quests, recusa de duelos e soltar o espírito em BG. Shift pula a automação da vez.
 - Fila de PvP: tempo de espera na tela, contagem para aceitar e som ao abrir e perto do fim.
 - Tempo de arena: quanto falta para a partida acabar e quando o Shadow Sight aparece (cerca de 90 segundos).
-- Talentos: aplica os builds salvos no jogo com os talentos de PvP guardados junto e lembra o build escolhido para arena, BG, dungeon ou mundo. Em Exemplos, por spec e conteúdo (Solo Shuffle, 2v2, 3v3, Rated Battleground e PvE): link para consultar e códigos que você colar, com data e patch, viram builds novos no jogo com um clique.
+- Talentos: aplica os builds salvos no jogo com os talentos de PvP guardados junto e lembra o build escolhido para arena, BG, dungeon ou mundo. Em Exemplos, por spec e conteúdo (Solo Shuffle, 2v2, 3v3, Rated Battleground e PvE): link para consultar e códigos que você colar, com data e patch, viram builds novos no jogo com um clique. Também dá para copiar o build de um jogador perto de você, com os talentos de PvP dele anotados. Não há builds prontos: as fontes conferidas não permitem distribuí-los num addon.
 - Ordem do grupo: você em cima, no meio ou embaixo nos frames de grupo do jogo em estilo de raide, com teclas para mirar cada posição. A ordem só muda fora de combate.
 - Filtro de grupos: painel ao lado da busca de grupos, por rating do líder, pontos de M+, idade, vaga para a sua função, healer, tank e classe.
 - Região dos grupos: Brasil, América Latina, EUA Central, EUA Oeste ou Oceania na busca de grupos e em quem se inscreve no seu, com filtro por região (reinos das Américas).
@@ -70,8 +87,9 @@ Autor: Mauri. Versão: 1.4.1.
 - Mítica+: cronômetro com cortes de +2 e +3, tempo de cada chefe comparado à sua melhor corrida, mortes e tropas inimigas, no lugar do bloco do jogo; põe a pedra no pedestal. Desliga sozinho com outro addon de mesma função ativo.
 - Mover janelas: arraste as janelas do jogo, mude o tamanho com Ctrl + roda e volte ao original com Ctrl + clique direito. O lugar fica guardado. Não mexe nas que o Modo de Edição já controla.
 - Janelas do próprio addon: todas se arrastam para qualquer lugar, e o lugar fica guardado. O cadeado no topo trava e destrava cada uma; Ctrl + clique direito nele devolve ao lugar inicial. Vale mesmo com o Mover janelas desligado. Só testado em simulação.
+- Patches do jogo (botão no menu lateral, em Geral): resumo próprio das notas oficiais de cada patch da Midnight, com PvP e classes primeiro, depois conteúdo e interface, e o link para copiar. Vem dentro do addon e é atualizado a cada versão; se o jogo estiver num patch mais novo, a página avisa. Hotfixes não entram.
 - Perfis de um clique para DPS, healer (PvP) e tanque (PvE): acertam o jogo e o addon e guardam o que você tinha para voltar.
-- Gráficos por local: perfis Leve, Equilibrado e Bonito com um clique, ou troca automática ao entrar em arena, BG, dungeon, raide, Delve ou no mundo, com volta aos seus ajustes. Muda sombras, água, SSAO, profundidade, efeitos, distância e vegetação, nas opções normais e nas de raide e BG do jogo. Não mexe em efeitos no chão, magias, partículas, contorno, texturas nem resolução. Vem sem nenhum lugar escolhido. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
+- Gráficos por local: perfis Leve, Equilibrado e Bonito com um clique, ou troca automática ao entrar em arena, BG, dungeon, raide, Delve ou no mundo, com volta aos seus ajustes. Muda sombras, água, SSAO, profundidade, efeitos, distância e vegetação, nas opções normais e nas de raide e BG do jogo. Não mexe em efeitos no chão, magias, partículas, contorno, texturas nem resolução. Vem sem nenhum lugar escolhido: o botão da sugestão usa o Leve em arena, BG e dungeon e os seus ajustes no resto. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Semana dos personagens: painel (/mvsm semana) com uma linha por personagem: nível de item, rating e rounds da semana no Solo Shuffle, Honor, Conquest, Great Vault e chave de M+; as outras modalidades aparecem ao passar o mouse. Cada personagem precisa logar uma vez. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Ouro alvo: ao abrir o banco, guarda no Banco da Brigada o que passa do valor escolhido e saca o que falta, por personagem ou para todos. Age uma vez por abertura; Shift pula; sem valor, não faz nada. Só testado em simulação. Desliga sozinho com outro addon de mesma função ativo.
 - Mensagens: guarda até 30 conversas de sussurro (personagem e Battle.net) e responde pela janela. Textos que o jogo esconde dentro de instâncias não são guardados. Desliga sozinho com outro addon de mesma função ativo.
@@ -85,7 +103,7 @@ Autor: Mauri. Versão: 1.4.1.
 - Lista de amigos do jogo separada pelos grupos (abre e fecha cada um), com o personagem atual na cor da classe, nível, ícones de classe e facção, servidor, status, zona, raça e anotação. Clique num amigo para sussurrar, convidar ou editar os grupos. O botão Filtrar mostra só quem está online e ordena por nome, status ou jogo.
 - Atributos do personagem: painel ao lado da janela, escolha do que aparece, casas decimais, índice, e nível, durabilidade, barra e custo de reparo em cada peça. Desliga sozinho com outro addon de mesma função ativo. A tecla C abre a tela do próprio jogo, sem os ornamentos e com os títulos na cor de destaque; o botão » na barra de título abre o painel lateral. Itens de incomum para cima ganham um brilho na cor da raridade, também na janela de bolsas (opção na tela Interface moderna).
 - Retratos do jogo: cor de classe na vida, textura, moldura escura, ícone de classe, escala, esconder enfeites e tempo nas barras de cast. Extras opcionais: valor do escudo, ícone de combate no alvo e no foco, sem objetivos na arena e sem tooltip do mundo em combate. Desliga sozinho com outro addon de mesma função ativo.
-- Barra de informações no topo ou no rodapé: ouro, Honor, Conquest, moedas marcadas na mochila, bolsas, durabilidade, local, FPS e latência, experiência e relógio. Desliga sozinho com outro addon de mesma função ativo.
+- Barra de informações no topo ou no rodapé: ouro, preço do WoW Token (pedido ao próprio jogo a cada 5 minutos, com a última variação e quanto falta ao personagem), aviso de sussurro novo (balão rosa com o número; clique para abrir a conversa), Honor, Conquest, moedas marcadas na mochila, bolsas, durabilidade, local, FPS e latência, experiência e relógio. Desliga sozinho com outro addon de mesma função ativo.
 - Erros de addons: guarda o erro com a pilha, avisa no chat e com som, ícone no minimapa e janela com busca, por sessão (/mvsm bugs). Desliga sozinho com outro addon de mesma função ativo. Não envia erros a outro jogador.
 - Temas, em Interface > Visual: o do MVSM; Quadrinhos (contorno de tinta, retícula, letras de gibi, quatro texturas de barra de gibi e um POW! opcional a cada abate com honra); e Pixel, no estilo do ElvUI (contorno preto de 1 pixel, cinza neutro e letra estreita). Código e texturas próprios. A troca vale depois de Aplicar (recarregar), e voltar ao MVSM devolve a sua fonte e textura. Testado só em simulação.
 - Textura de fundo das janelas, no botão Interface moderna: 20 texturas próprias em miniatura para escolher, na cor de destaque e em três intensidades. Vale na hora em todas as janelas que o MVSM UI veste, as do jogo (inclusive a do personagem, tecla C) e as do addon, com qualquer tema. De início acompanha a textura das barras, quando ela é uma das nossas; dá para escolher outra ou nenhuma. Testado só em simulação.
@@ -149,6 +167,7 @@ O comando principal é /mvsm.
 | /mvsm gameframes | Liga ou desliga os retratos do jogo. |
 | /mvsm infobar | Liga ou desliga a barra de informações. |
 | /mvsm bugs | Abre a janela de erros de addons. |
+| /mvsm patch | Abre o resumo dos patches do jogo. |
 | /mvsm sobre | Abre a página Sobre: ideia do projeto, versão, novidades e créditos. |
 | /mvsm auction | Liga ou desliga o módulo da casa de leilões. |
 | /mvsm healframes | Liga ou desliga os frames de cura. |
@@ -168,6 +187,7 @@ O comando principal é /mvsm.
 | /mvsm guide | Abre o guia de level, profissão e farm. |
 | /mvsm viagem | Abre a viagem rápida. |
 | /mvsm rep | Abre a reputação e as diárias. |
+| /mvsm partidas | Abre a análise das partidas. |
 | /mvsm wq | Abre a lista de missões mundiais. |
 | /mvsm semana | Abre a semana dos personagens. |
 | /mvsm graphics | Liga ou desliga os gráficos por local. |
@@ -186,6 +206,7 @@ O painel mostra, por personagem: rating atual, melhor rating, vitórias e partid
 - Os módulos ficam desligados enquanto um addon conhecido com a mesma função estiver ativo. Um addon que não conhecemos não é detectado.
 - A voz (português ou inglês) só anuncia buffs (auras aplicadas); não anuncia casts, kicks nem trinket.
 - A melhoria de itens é uma conta de atributos com pesos estimados, não uma simulação: efeito de berloque e bônus de conjunto ficam de fora. Em PvP, os atributos são estimados para o nível de item de PvP. Specs sem guia conferido começam neutras.
+- As magias de cada função em Copiar perfil foram escritas à mão e ainda não foram conferidas no jogo: a que estiver errada só não é movida.
 - O alerta de burst mostra os buffs que o jogo classifica como importantes, sem os defensivos: o addon não pode ler qual é o buff, então algum que não seja burst pode aparecer. Ainda não foi visto numa arena.
 - Em Midnight, o jogo esconde dos addons parte dos dados de combate. Algumas informações dependem do que o jogo revela.
 - Não guarda dados de jogadores que você nunca encontrou: só registra rating de quem apareceu no placar de partidas que você jogou ou de quem você inspecionou com /mvsm inspect, e rating/MMR só dos seus próprios personagens.

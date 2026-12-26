@@ -17,7 +17,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	gfHideLeader = false, gfHideGroup = false, gfHideRole = false, gfHideGlow = false, gfHideHits = false, gfHideReputation = false,
 	gfTrackerArena = false, gfTooltipCombat = false, gfAbsorb = false, gfCombatIcon = false,
 	gfNoPortrait = false, gfHealer = false, gfRacial = false, gfCastIcon = false, gfPartyCast = false, castX = -330, castY = -130, gfBigHealth = false, gfBigHealthPlayer = false, plateHealer = true, plateNoRealm = true, plateAuraWatch = "", plateAuraHide = "",
-	infobar = true, infoBottom = false, infoCenter = false, infoHidden = {},
+	infobar = true, infoBottom = false, infoCenter = false, infoHidden = {}, tokenPrice = {},
 	bugs = true, bugLog = {}, bugSound = true, bugChat = true, bugPopup = false, bugSession = 0,
 	theme = "mvsm", comicPop = true, style = true, styleFont = 0, styleTexture = 0, styleDark = 0, styleAccent = "class", styleColor = { 0.1, 0.8, 0.6 },
 	combattext = true, ctFont = 0, addonlist = true, addonHideDeps = false, dr = true, drPlates = true, drTarget = false, drFocus = false, drSelf = false, drTrinket = true, drSize = 26, drGap = 4,
@@ -63,16 +63,23 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	graphics = true, gfxPlaces = {},
 	weekly = true, weeklyX = 0, weeklyY = 60,
 	goldbank = true, goldTargets = {}, goldTargetAll = false, goldbankMode = "both",
+	barsets = true, barSets = {}, barUndo = {}, barSetKeys = true, barSetMacros = true, barSetBars = true, barSetUi = true, barSetGame = true, barSetAuto = true,
+	barcolor = true, barColorRange = { 0.9, 0.2, 0.15 }, barColorPower = { 0.3, 0.45, 1 },
+	resource = true, resStarted = false, resSize = 100, resWidth = 100, resHeight = 15, resHealth = true, resText = true, resCombat = false, resPlayer = true,
+	ring = true, ringWhere = "combat", ringSize = 56, ringBase = true, ringGcd = true, ringCast = true,
+	matches = true, matchLog = {}, matchTab = "summary", matchBracket = "shuffle", matchScope = "spec",
 	healerCC = true, trinketglow = true, trinketGlowCombat = true, healerText = "", healerSize = 24, healerY = 140, healerColor = 1 }
 -- Idioma do primeiro uso segue o do cliente.
 DEFAULTS.lang = GetLocale() == "ptBR" and "pt" or "en"
 DEFAULTS.voiceLang = DEFAULTS.lang
+ns.DEFAULTS = DEFAULTS
 -- Original que faz a mesma coisa: com ele carregado, o módulo daqui fica desligado.
 local ORIGINAL = { auction = "Auctionator", healer = "MiniHealerRange", trinketglow = "MiniTrinketGlow", frames = "sArena_Reloaded", tab = "PVPTabTarget", bars = "Bartender4", bag = "MBB", plates = "BetterBlizzPlates", way = "TomTom", pulse = "Doom_CooldownPulse", chat = "WhisperMessenger", friends = "FriendGroups", debuffs = "BigDebuffs", bags = "Bagnon", character = "DejaCharacterStats", gameframes = "BetterBlizzFrames", infobar = "Titan", bugs = "!BugGrabber", style = "EllesmereUI", combattext = "FontMagic", addonlist = "BetterBlizzAddons", wardrobe = "BetterWardrobe", modern = "W2UI", dr = "ArenaDRNameplates",
 	guide = "ZygorGuidesViewer", worldquests = "WorldQuestTracker", dialogue = "DialogueUI", upgrade = "Pawn", delves = "DelveCompanion", keytimer = "WarpDeplete", healframes = "DandersFrames", move = "BlizzMove", collections = "MountJournalEnhanced", era = "ItemEra",
 	conv = "Leatrix_Plus", queue = "BetterBlizzQueue", arenatime = "Capping", talents = "TalentLoadoutEx", meter = "BetterDamageMeter",
 	chatbox = "Chattynator", lfg = "PremadeGroupsFilter", regions = "PremadeRegions", party = "FrameSort", gold = "MoneyLooter",
-	graphics = "PeaversPerformance", weekly = "WarbandNexus", goldbank = "WarbandNexus", travel = "TeleportMenu" }
+	graphics = "PeaversPerformance", weekly = "WarbandNexus", goldbank = "WarbandNexus", travel = "TeleportMenu",
+	barcolor = "tullaRange", resource = "SenseiClassResourceBar", ring = "UltimateMouseCursor", matches = "ArenaAnalytics" }
 
 --- Escreve uma linha no chat com o prefixo do addon.
 function ns.Print(msg)
@@ -146,12 +153,16 @@ local function Command(input)
 		ns.modules.travel.Toggle()
 	elseif cmd == "rep" then
 		ns.modules.reputation.Toggle()
+	elseif cmd == "partidas" or cmd == "matches" then
+		ns.modules.matches.Toggle()
 	elseif cmd == "delves" then
 		ns.modules.delves.Toggle()
 	elseif cmd == "semana" or cmd == "week" or cmd == "weekly" then
 		ns.modules.weekly.Toggle()
 	elseif cmd == "sobre" or cmd == "about" then
 		ns.modules.options.About()
+	elseif cmd == "patch" or cmd == "patches" then
+		ns.modules.options.Open("gamepatches")
 	elseif cmd == "inspect" then
 		ns.modules.stats.Inspect()
 	elseif cmd == "som" then
@@ -160,7 +171,7 @@ local function Command(input)
 		ns.db[cmd] = not ns.db[cmd]
 		ns.Print(cmd .. (ns.db[cmd] and ns.T(" ligado") or ns.T(" desligado")) .. ns.T(". Use /reload para aplicar."))
 	else
-		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep, /mvsm sobre"))
+		ns.Print(ns.T("/mvsm (janela), /mvsm install, /mvsm unlock, /mvsm test, /mvsm lock, /mvsm inspect, /mvsm som, /mvsm way x y nome, /mvsm voice|healer|healframes|frames|bars|plates|tab|way|pulse|chat|friends|debuffs|burst|upgrade|bags|character|gameframes|infobar|auction|log|conv|queue|arenatime|talents|meter|chatbox|lfg|party|gold|move|collections|era|dialogue|graphics|goldbank|barsets|barcolor|resource|ring, /mvsm farm, /mvsm wq, /mvsm semana, /mvsm guide, /mvsm viagem, /mvsm rep, /mvsm partidas, /mvsm patch, /mvsm sobre"))
 	end
 end
 
@@ -195,6 +206,7 @@ events:SetScript("OnEvent", function(_, event, arg1)
 	if event == "ADDON_LOADED" then
 		if arg1 == "MVSM-UI" then
 			MVSMPVPDB = MVSMPVPDB or {}
+			ns.modules.settings.Load(MVSMPVPDB) -- antes das migrações, que valem para o que está em uso
 			ns.Migrate(MVSMPVPDB)
 			for key, value in pairs(DEFAULTS) do
 				if MVSMPVPDB[key] == nil then MVSMPVPDB[key] = value end

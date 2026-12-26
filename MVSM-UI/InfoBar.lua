@@ -1,4 +1,4 @@
--- Barra de informações no topo ou no rodapé (ideia do Titan Panel): ouro, bolsas, durabilidade, local,
+-- Barra de informações no topo ou no rodapé (ideia do Titan Panel): ouro, preço do WoW Token, sussurros, bolsas, durabilidade, local,
 -- desempenho, experiência e relógio. Clique num item para abrir a tela do jogo ligada a ele.
 local _, ns = ...
 
@@ -55,6 +55,65 @@ local function Tracked()
 	return table.concat(parts, "  ")
 end
 
+-- WoW Token --------------------------------------------------------------------------------------------
+
+local TOKEN, TOKEN_POLL = 122284, 300 -- item do WoW Token; de quantos em quantos segundos o preço é pedido
+
+local function InGold(copper)
+	return BreakUpLargeNumbers(math.floor(copper / 10000)) .. "|TInterface\\MoneyFrame\\UI-GoldIcon:12|t"
+end
+
+--- Preço do WoW Token em ouro na sua região; nil enquanto o jogo não respondeu ou com o serviço desligado.
+local function TokenPrice()
+	local price = C_WowTokenPublic.GetCurrentMarketPrice()
+	return price and price > 0 and price or nil
+end
+
+--- Pede o preço ao jogo. Com o item escondido, não pede nada.
+local function AskToken()
+	if ns.db.infobar and not ns.db.infoHidden.token then C_WowTokenPublic.UpdateMarketPrice() end
+end
+
+--- Guarda o preço que chegou e o anterior, para dizer se subiu ou caiu.
+local function SaveToken()
+	local price, saved = TokenPrice(), ns.db.tokenPrice
+	if price and price ~= saved.now then saved.before, saved.now, saved.time = saved.now, price, time() end
+	M.Refresh()
+end
+
+local function TokenTooltip(tooltip)
+	local price, saved = TokenPrice(), ns.db.tokenPrice
+	if not price then return end
+	tooltip:AddLine(ns.T("WoW Token na sua região"))
+	tooltip:AddDoubleLine(ns.T("Preço agora"), InGold(price), 1, 1, 1, 1, 1, 1)
+	if saved.before and saved.now == price then
+		local change = price - saved.before
+		local red, green = change > 0 and 1 or 0.3, change > 0 and 0.4 or 1
+		tooltip:AddDoubleLine(date("%d/%m %H:%M", saved.time), (change > 0 and "+" or "-") .. InGold(math.abs(change)), 1, 1, 1, red, green, 0.3)
+	end
+	local missing = price - GetMoney()
+	tooltip:AddDoubleLine(ns.T("Falta neste personagem"), missing > 0 and InGold(missing) or ns.T("nada"), 1, 1, 1, 1, 1, 1)
+end
+
+-- Sussurros --------------------------------------------------------------------------------------------
+
+--- Balão apagado sem nada novo; rosa, a cor do sussurro, com o número de mensagens não lidas.
+local function Whispers()
+	if not ns.Enabled("chat") then return "" end
+	local count = ns.modules.chat.Unread()
+	if count == 0 then return "|TInterface\\ChatFrame\\UI-ChatWhisperIcon:14:14:0:0:16:16:0:16:0:16:110:110:110|t" end
+	return ("|TInterface\\ChatFrame\\UI-ChatWhisperIcon:14|t |cffff80ff%d|r"):format(count)
+end
+
+local function WhisperTooltip(tooltip)
+	local count, who = ns.modules.chat.Unread()
+	tooltip:AddLine(ns.T("Mensagens"))
+	if count == 0 then return tooltip:AddLine(ns.T("Nenhuma mensagem nova."), 1, 1, 1) end
+	for i = 1, math.min(#who, 8) do tooltip:AddDoubleLine(who[i][1], who[i][2], 1, 1, 1, 1, 0.5, 1) end
+	local hidden = ns.modules.chat.hidden
+	if hidden > 0 then tooltip:AddDoubleLine(ns.T("Escondidas pelo jogo, leia no chat"), hidden, 1, 1, 1, 1, 0.5, 1) end
+end
+
 -- chave, nome na janela, texto, clique, linhas do tooltip
 M.ITEMS = {
 	{ "gold", "Ouro", function() return GetMoneyString(GetMoney()) end,
@@ -67,6 +126,11 @@ M.ITEMS = {
 			end
 			tooltip:AddDoubleLine(ns.T("Total"), GetMoneyString(total))
 		end },
+	{ "token", "Preço do WoW Token", function()
+		local price = TokenPrice()
+		return price and ("|T%s:14|t %s"):format(C_Item.GetItemIconByID(TOKEN) or "", InGold(price)) or ""
+	end, nil, TokenTooltip },
+	{ "whispers", "Mensagens novas", Whispers, function() ns.modules.chat.OpenUnread() end, WhisperTooltip },
 	{ "honor", "Honor", function() return (Currency(HONOR)) end, OpenCurrencies, CurrencyTooltip(HONOR) },
 	{ "conquest", "Conquest", function() return (Currency(CONQUEST)) end, OpenCurrencies, CurrencyTooltip(CONQUEST) },
 	{ "currencies", "Moedas marcadas na mochila", Tracked, OpenCurrencies },
@@ -173,5 +237,10 @@ function M.Init()
 		buttons[i] = button
 	end
 	C_Timer.NewTicker(1, M.Refresh)
+	bar:RegisterEvent("TOKEN_MARKET_PRICE_UPDATED")
+	bar:SetScript("OnEvent", SaveToken)
+	C_Timer.NewTicker(TOKEN_POLL, AskToken)
+	M.AskToken = AskToken
+	AskToken()
 	M.Refresh()
 end

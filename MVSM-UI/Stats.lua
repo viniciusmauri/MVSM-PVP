@@ -32,6 +32,8 @@ local function FullName(name, realm)
 	return name .. "-" .. ((realm and realm ~= "") and realm or GetNormalizedRealmName() or "?")
 end
 
+M.FullName = FullName
+
 --- Chave do personagem logado no banco da conta.
 function M.Me()
 	return FullName(UnitFullName("player"))

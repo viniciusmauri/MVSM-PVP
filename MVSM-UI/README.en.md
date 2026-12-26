@@ -6,7 +6,19 @@ All-in-one interface and PvP addon for World of Warcraft Retail (12.1.7, Interfa
 
 See the Portuguese version: README.md
 
-Author: Mauri. Version: 1.4.1.
+Author: Mauri. Version: 1.5.0.
+
+## New in 1.5.0
+
+- Copy profile: each character has a profile that saves itself, and one click copies the whole interface, with bars, keys and macros, to another. Changes apply to that character only or to the account.
+- Match analysis (`/mvsm matches`): Solo Shuffle, 2v2 and 3v3 by enemy spec, comp, ally and map, plus the rating of all your characters.
+- Class resource bar: the game's own, with the addon's look.
+- Bar buttons change color when out of range or out of resource.
+- Game patches (`/mvsm patch`): what changed in each Midnight patch, PvP first.
+- Info bar: WoW Token price in gold, with the latest change, and a new whisper notice.
+- Cursor ring with the global cooldown and your cast.
+- Talent examples: save the build of a player you inspect.
+- New menu: Action Bars, with everything about the bars.
 
 ## New in 1.4.1
 
@@ -42,7 +54,12 @@ Author: Mauri. Version: 1.4.1.
 - Healer out of range: writes HEALER OUT OF RANGE (HEALER FORA DE ALCANCE when the addon is set to Portuguese) in the center of the screen when the arena group healer is out of range. It only works in the arena and only if you are not the healer. It stays off automatically if another addon with the same job is active.
 - Healing frames: for groups of up to 5, only on a healer spec unless you choose otherwise. Health, incoming heals, shields, your HoTs, what you can dispel and range. To heal by clicking, use the game's own Click Casting. Off while another addon with the same job is enabled.
 - Action bars: when each bar shows, texts, and keybinds set by hovering a button. Position, size and rows stay in the game's Edit Mode.
+- Copy profile: each character and spec has a profile that saves itself a few seconds after each change (there is also a Save profile now button). One click copies to another character the whole addon configuration, the Edit Mode layout, the enabled bars, the game settings the addon changed, the bars, the keys and the macros used on them, and you choose what goes. At first the whole account shares one interface; a character that is separated, or receives a separated one's, gets its own, and its changes stay with it until you choose The whole account. Bars within the same class are an exact copy; on another class, kick, defensives, stun, CC, mobility, dispel, purge and burst go to the same buttons. Gold, history and prices are not copied. Undo restores what was there before. Tested only in simulation.
+- Button colors: the icon turns red when out of range and blue when out of resource, on bars 1 to 8, with colors of your choice. Tested only in simulation. Turns itself off when another addon with the same function is active.
+- Resource bar: the game's own personal bar (health, resource and combo points, runes, Holy Power, Chi, essence or soul shards), with the addon's texture and font. It is switched on once; after that your choice stands. Size and when it shows live in the MVSM UI layout in Edit Mode. Tested only in simulation. Turns itself off when another addon with the same function is active.
+- Cursor ring: a circle to find the mouse in a fight, with the global cooldown and your cast around it. In combat, also in arena and BG, or always. Tested only in simulation. Turns itself off when another addon with the same function is active.
 - Rating and MMR panel: rating, MMR and match history (2v2, 3v3, Solo Shuffle, Blitz, RBG) per character, plus the last rating seen for players on your match scoreboards (allies and enemies) or players you inspected. Opens with /mvsm with no arguments.
+- Match analysis (/mvsm matches): keeps your rated Solo Shuffle, 2v2 and 3v3 matches (up to 500) and shows how often you win against each spec and comp, with each ally and on each map, plus the rating, MMR and streak of all your characters. The scoreboard is read only at the end, when the game allows it; each Shuffle round's result is deduced from every player's total, and doubtful ones are left out. Counting starts when you install it. Tested only in simulation. Turns itself off when another addon with the same function is active.
 - Arena frames: health, spec, cast and trinket of the three enemies. Left click targets, right click sets focus. Test with /mvsm test and lock with /mvsm lock. It stays off automatically if another addon with the same job is active.
 - Restricted Tab: in the arena, battlegrounds and open-world PvP combat, Tab and Shift-Tab target only players; otherwise they target any enemy. It does not save anything to your keybinds. It stays off automatically if another addon with the same job is active.
 - Arena combat log: if the log option is on, turns the combat log on when you enter the arena and, when you leave, turns off what the addon itself turned on. The game's advancedCombatLogging setting stays enabled afterwards.
@@ -53,7 +70,7 @@ Author: Mauri. Version: 1.4.1.
 - Conveniences: sells junk and repairs at the vendor, fast loot and, if you turn them on, guild repair, quests, declining duels and releasing in BGs. Shift skips the automation once.
 - PvP queue: wait time on screen, accept countdown and a sound on pop and near the end.
 - Arena time: how long until the match ends and when Shadow Sight appears (about 90 seconds).
-- Talents: applies the game's saved loadouts together with the PvP talents saved with them, and reminds you of the build chosen for arena, BG, dungeon or world. Under Examples, by spec and content (Solo Shuffle, 2v2, 3v3, Rated Battleground and PvE): a link to look up, and codes you paste, with date and patch, become new loadouts in the game with one click.
+- Talents: applies the game's saved loadouts together with the PvP talents saved with them, and reminds you of the build chosen for arena, BG, dungeon or world. Under Examples, by spec and content (Solo Shuffle, 2v2, 3v3, Rated Battleground and PvE): a link to look up, and codes you paste, with date and patch, become new loadouts in the game with one click. You can also copy the build of a player near you, with their PvP talents noted. No ready-made builds are included: the sources checked do not allow distributing them in an addon.
 - Party order: you on top, in the middle or at the bottom of the game's raid-style party frames, with keybinds to target each position. The order changes out of combat only.
 - Group filter: panel next to the group search, by leader rating, M+ score, age, spot for your role, healer, tank and class.
 - Group region: Brazil, Latin America, US Central, US West or Oceania in the group search and on applicants to yours, with a region filter (Americas realms).
@@ -70,8 +87,9 @@ Author: Mauri. Version: 1.4.1.
 - Mythic+: timer with +2 and +3 cutoffs, each boss time compared to your best run, deaths and enemy forces, in place of the game's block; slots the keystone. Off while another addon with the same job is enabled.
 - Move windows: drag the game windows, resize with Ctrl + wheel and go back with Ctrl + right-click. The place is remembered. Leaves alone what Edit Mode already controls.
 - The addon's own windows: all of them can be dragged anywhere, and the place is remembered. The padlock at the top locks and unlocks each one; Ctrl + right-click on it returns the window to its starting place. Works even with Move windows off. Only tested in simulation.
+- Game patches (button in the side menu, under General): our own summary of the official notes for each Midnight patch, PvP and classes first, then content and interface, with the link to copy. It ships with the addon and is updated with each version; if the game is on a newer patch, the page says so. Hotfixes are not included.
 - One-click profiles for DPS, healer (PvP) and tank (PvE): set up the game and the addon and keep what you had so you can go back.
-- Graphics by place: Light, Balanced and Pretty profiles in one click, or an automatic switch on entering an arena, BG, dungeon, raid, Delve or the world, and back to your own settings. Changes shadows, water, SSAO, depth, effects, distance and ground clutter, in both the normal and the raid and BG options of the game. Leaves ground effects, spells, particles, outline, textures and resolution alone. No place is set by default. Only tested in simulation. Off while another addon with the same job is enabled.
+- Graphics by place: Light, Balanced and Pretty profiles in one click, or an automatic switch on entering an arena, BG, dungeon, raid, Delve or the world, and back to your own settings. Changes shadows, water, SSAO, depth, effects, distance and ground clutter, in both the normal and the raid and BG options of the game. Leaves ground effects, spells, particles, outline, textures and resolution alone. No place is set by default: the suggestion button uses Light in arenas, BGs and dungeons and your own settings elsewhere. Only tested in simulation. Off while another addon with the same job is enabled.
 - Characters' week: panel (/mvsm week) with one row per character: item level, Solo Shuffle rating and rounds this week, Honor, Conquest, Great Vault and Mythic+ key; other brackets show on hover. Each character has to log in once. Only tested in simulation. Off while another addon with the same job is enabled.
 - Gold target: when you open the bank, deposits what exceeds the chosen amount to the Warband Bank and withdraws what is missing, per character or for all. Acts once per opening; Shift skips; with no amount set it does nothing. Only tested in simulation. Off while another addon with the same job is enabled.
 - Messages: keeps up to 30 whisper conversations (character and Battle.net) and replies from the window. Text the game hides inside instances is not stored. Off while another addon with the same job is enabled.
@@ -85,7 +103,7 @@ Author: Mauri. Version: 1.4.1.
 - The game's friends list is split into your groups (collapsible), showing each friend's current character in class colour, level, class and faction icons, realm, status, zone, race and note. Click a friend to whisper, invite or edit groups. The Filter button shows only online friends and sorts by name, status or game.
 - Character stats: a side panel, pick which stats show, decimals, ratings, and item level, durability, bar and repair cost on each slot. Off while another addon with the same job is enabled. The C key opens the game's own screen, without the ornaments and with titles in the accent color; the » button in the title bar opens the side panel. Uncommon or better items get a glow in the rarity color, also in the bag window (option on the Modern interface screen).
 - Game unit frames: class-coloured health, texture, dark borders, class portraits, scale, hiding decorations and cast bar timers. Optional extras: absorb amount, combat icon on target and focus, no objectives in the arena and no world tooltip in combat. Off while another addon with the same job is enabled.
-- Info bar at the top or bottom: gold, Honor, Conquest, backpack-tracked currencies, bags, durability, location, FPS and latency, experience and clock. Off while another addon with the same job is enabled.
+- Info bar at the top or bottom: gold, WoW Token price (asked from the game itself every 5 minutes, with the latest change and how much the character is missing), new whisper notice (pink bubble with the count; click to open the conversation), Honor, Conquest, backpack-tracked currencies, bags, durability, location, FPS and latency, experience and clock. Off while another addon with the same job is enabled.
 - Addon errors: stores errors with stack, chat and sound alerts, minimap icon and a searchable window per session (/mvsm bugs). Off while another addon with the same job is enabled. No sending to other players.
 - Themes, under Interface > Look: the MVSM one; Comic book (ink outlines, halftone dots, comic lettering, four comic bar textures and an optional POW! on every honorable kill); and Pixel, in the style of ElvUI (1 pixel black outline, neutral gray and narrow type). Own code and textures. Switching takes effect after Apply (reload), and going back to MVSM restores your font and texture. Only tested in simulation.
 - Window background texture, under the Modern interface button: pick one of 20 original textures from thumbnails, tinted with the accent color, in three strengths. It applies right away to every window MVSM UI styles, both the game's (including the character window, C key) and the addon's, with any theme. By default it follows the bar texture when that is one of ours; you can pick another one or none. Only tested in simulation.
@@ -149,6 +167,7 @@ The main command is /mvsm.
 | /mvsm gameframes | Turns game unit frames on or off. |
 | /mvsm infobar | Turns the info bar on or off. |
 | /mvsm bugs | Opens the addon errors window. |
+| /mvsm patch | Opens the game patch summary. |
 | /mvsm about | Opens the About page: idea behind the project, version, news and credits. |
 | /mvsm auction | Turns the auction house module on or off. |
 | /mvsm healframes | Turns healing frames on or off. |
@@ -168,6 +187,7 @@ The main command is /mvsm.
 | /mvsm guide | Opens the leveling, profession and farming guide. |
 | /mvsm viagem | Opens quick travel. |
 | /mvsm rep | Opens reputation and dailies. |
+| /mvsm matches | Opens the match analysis. |
 | /mvsm wq | Opens the world quest list. |
 | /mvsm week | Opens the characters' week. |
 | /mvsm graphics | Turns graphics by place on or off. |
@@ -186,6 +206,7 @@ The panel shows, per character: current rating, best rating, wins and matches, w
 - Modules stay off while a known addon with the same job is active. An addon we do not know about is not detected.
 - Voice (Portuguese or English) only announces buffs (applied auras); it does not announce casts, kicks or trinkets.
 - Item upgrades add up stats with estimated weights; this is not a simulation, and trinket effects and set bonuses are left out. In PvP, stats are estimated at the PvP item level. Specs without a verified guide start neutral.
+- The spells for each role in Copy profile were written by hand and not yet checked in the game: a wrong one is simply not moved.
 - The burst alert shows the buffs the game classifies as important, minus the defensives: the addon cannot read which buff it is, so one that is not a burst may appear. Not seen in a real arena yet.
 - In Midnight the game hides part of the combat data from addons. Some information depends on what the game reveals.
 - No data on players you never met: it only records ratings of players who appeared on the scoreboard of matches you played or whom you inspected with /mvsm inspect, and ratings/MMR only of your own characters.
