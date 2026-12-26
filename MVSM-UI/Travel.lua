@@ -190,16 +190,16 @@ end
 
 local function Tip(_, entry)
 	if entry.type == "spell" then
-		GameTooltip:SetSpellByID(entry.id)
+		ns.Tip:SetSpellByID(entry.id)
 	elseif entry.type == "toy" then
-		GameTooltip:SetToyByItemID(entry.id)
+		ns.Tip:SetToyByItemID(entry.id)
 	elseif entry.type == "item" then
-		GameTooltip:SetItemByID(entry.id)
+		ns.Tip:SetItemByID(entry.id)
 	else
-		GameTooltip:SetText(entry.name)
-		GameTooltip:AddLine(entry.sub, 0.6, 0.6, 0.6)
+		ns.Tip:SetText(entry.name)
+		ns.Tip:AddLine(entry.sub, 0.6, 0.6, 0.6)
 	end
-	if entry.more then GameTooltip:AddLine(ns.T("Botão direito: usar outra das suas pedras."), 0.6, 0.6, 0.6, true) end
+	if entry.more then ns.Tip:AddLine(ns.T("Botão direito: usar outra das suas pedras."), 0.6, 0.6, 0.6, true) end
 end
 
 local function Create()

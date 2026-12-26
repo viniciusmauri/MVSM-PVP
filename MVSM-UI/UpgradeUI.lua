@@ -84,7 +84,7 @@ local function GemName(id)
 end
 
 local function Tooltip(tooltip, data)
-	if not ns.db.upTooltip or tooltip ~= GameTooltip and tooltip ~= ItemRefTooltip then return end
+	if not ns.db.upTooltip or tooltip ~= GameTooltip and tooltip ~= ns.Tip and tooltip ~= ItemRefTooltip then return end
 	if not data or not data.id or issecretvalue(data.id) then return end
 	local _, link = TooltipUtil.GetDisplayedItem(tooltip)
 	if not link or issecretvalue(link) then return end
@@ -161,11 +161,11 @@ local function Create()
 	close:SetScript("OnClick", function() M.Next() end)
 	toast:SetScript("OnEnter", function(self)
 		if not self.entry then return end
-		GameTooltip:SetOwner(self, "ANCHOR_TOP")
-		GameTooltip:SetHyperlink(self.entry.link)
-		GameTooltip:Show()
+		ns.Tip:SetOwner(self, "ANCHOR_TOP")
+		ns.Tip:SetHyperlink(self.entry.link)
+		ns.Tip:Show()
 	end)
-	toast:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	toast:SetScript("OnLeave", function() ns.Tip:Hide() end)
 	toast:Hide()
 	ns.modules.own.Add(toast, { lock = { -26, -3 }, x = "upX", y = "upY", start = { 0, -230 }, half = HEIGHT / 2 })
 end
@@ -286,14 +286,14 @@ local function ShowOrder(self)
 	local T = ns.T
 	local order, gem, unique = M.Describe()
 	local _, spec = M.Spec()
-	GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-	GameTooltip:SetText(("%s, %s"):format(spec or "", ns.db.upMode == "pvp" and "PvP" or "PvE"), 1, 1, 1)
-	GameTooltip:AddLine(order, 0.87, 0.87, 0.87, true)
-	if unique then GameTooltip:AddDoubleLine(T("Gema (só uma)"), unique, 0.68, 0.68, 0.68, 1, 1, 1) end
-	if gem then GameTooltip:AddDoubleLine(T("Nos outros espaços"), gem, 0.68, 0.68, 0.68, 1, 1, 1) end
-	GameTooltip:AddLine(M.Source(), 0.68, 0.68, 0.68, true)
-	GameTooltip:AddLine(T("Clique para mudar."), 0.68, 0.68, 0.68)
-	GameTooltip:Show()
+	ns.Tip:SetOwner(self, "ANCHOR_RIGHT")
+	ns.Tip:SetText(("%s, %s"):format(spec or "", ns.db.upMode == "pvp" and "PvP" or "PvE"), 1, 1, 1)
+	ns.Tip:AddLine(order, 0.87, 0.87, 0.87, true)
+	if unique then ns.Tip:AddDoubleLine(T("Gema (só uma)"), unique, 0.68, 0.68, 0.68, 1, 1, 1) end
+	if gem then ns.Tip:AddDoubleLine(T("Nos outros espaços"), gem, 0.68, 0.68, 0.68, 1, 1, 1) end
+	ns.Tip:AddLine(M.Source(), 0.68, 0.68, 0.68, true)
+	ns.Tip:AddLine(T("Clique para mudar."), 0.68, 0.68, 0.68)
+	ns.Tip:Show()
 end
 
 local function Pane()
@@ -309,7 +309,7 @@ local function Pane()
 	button.text:SetPoint("CENTER")
 	button:SetScript("OnClick", function() ns.modules.options.Open("upgrade") end)
 	button:SetScript("OnEnter", ShowOrder)
-	button:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	button:SetScript("OnLeave", function() ns.Tip:Hide() end)
 	hooksecurefunc("PaperDollFrame_UpdateStatsInternal", Rows)
 end
 

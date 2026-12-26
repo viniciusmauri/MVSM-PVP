@@ -2,6 +2,44 @@ local _, ns = ...
 
 ns.modules = {}
 
+--- Dica própria do addon. Escrever no GameTooltip do jogo o deixa contaminado, e a vida do próximo alvo, que é valor
+--- secreto em combate, vira erro na barrinha dele.
+ns.Tip = CreateFrame("GameTooltip", "MVSMPVPTooltip", UIParent, "GameTooltipTemplate")
+
+local press
+
+--- Clique que abre uma tela do jogo por um botão do próprio jogo. Chamar ToggleCharacter e parecidas direto do addon
+--- contamina o retrato do jogador e gera erro em combate. Um botão seguro só fica por cima enquanto o mouse está ali.
+function ns.Press(button, target, enter, leave)
+	button:HookScript("OnEnter", function()
+		if InCombatLockdown() or not _G[target] then return end
+		if not press then
+			press = CreateFrame("Button", nil, UIParent, "SecureActionButtonTemplate")
+			press:RegisterForClicks("LeftButtonUp")
+			press:SetAttribute("useOnKeyDown", false)
+			press:SetAttribute("type", "click")
+			press:SetScript("OnEnter", function() if press.enter then press.enter(press.over) end end)
+			press:SetScript("OnLeave", function()
+				if press.leave then press.leave(press.over) end
+				if not InCombatLockdown() then press:Hide() end
+			end)
+			-- em combate um botão seguro preso ao nosso travaria o nosso também
+			press:SetScript("OnEvent", function()
+				press:Hide()
+				press:ClearAllPoints()
+			end)
+			press:RegisterEvent("PLAYER_REGEN_DISABLED")
+		end
+		press.over, press.enter, press.leave = button, enter, leave
+		press:SetAttribute("clickbutton", _G[target])
+		press:SetFrameStrata(button:GetFrameStrata())
+		press:SetFrameLevel(button:GetFrameLevel() + 5)
+		press:ClearAllPoints()
+		press:SetAllPoints(button)
+		press:Show()
+	end)
+end
+
 local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, healer = true, frames = true, tab = true, log = true, chars = {}, seen = {},
 	frameWidth = 220, frameHeight = 46, frameGap = 4,
 	showIcon = true, showTrinket = true, showCast = true, lifeColor = "game",
@@ -17,13 +55,15 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	gfHideLeader = false, gfHideGroup = false, gfHideRole = false, gfHideGlow = false, gfHideHits = false, gfHideReputation = false,
 	gfTrackerArena = false, gfTooltipCombat = false, gfAbsorb = false, gfCombatIcon = false,
 	gfNoPortrait = false, gfHealer = false, gfRacial = false, gfCastIcon = false, gfPartyCast = false, castX = -330, castY = -130, gfBigHealth = false, gfBigHealthPlayer = false, plateHealer = true, plateNoRealm = true, plateAuraWatch = "", plateAuraHide = "",
+	myframe = false, mfWidth = 150, mfHealth = 26, mfPower = 10, mfStyle = "modern", mfColor = "class", mfTint = { 0.1, 0.7, 0.3 }, mfPortrait = true,
+	mfText = "both", mfPowerText = true, mfName = true, mfCombat = true, mfFont = 12,
 	infobar = true, infoBottom = false, infoCenter = false, infoHidden = {}, tokenPrice = {},
 	bugs = true, bugLog = {}, bugSound = true, bugChat = true, bugPopup = false, bugSession = 0,
 	theme = "mvsm", comicPop = true, style = true, styleFont = 0, styleTexture = 0, styleDark = 0, styleAccent = "class", styleColor = { 0.1, 0.8, 0.6 },
 	combattext = true, ctFont = 0, addonlist = true, addonHideDeps = false, dr = true, drPlates = true, drTarget = false, drFocus = false, drSelf = false, drTrinket = true, drSize = 26, drGap = 4,
 	drAnchor = "top", drVertical = false, drTimer = true, drStage = true, drTargetX = -240, drTargetY = -60, drFocusX = -240,
 	drFocusY = 0, drSelfX = 0, drSelfY = -150,
-	modern = true, modernWindows = true, modernMicro = true, modernMenu = true, modernAlpha = 94, windowArt = "bars", windowArtAlpha = 22, windowBorder = "none", portraitBorder = "none", borderColor = "own",
+	modern = true, modernWindows = true, modernMicro = true, modernMenu = true, modernAlpha = 94, windowArt = "bars", windowArtAlpha = 22, windowBorder = "none", portraitBorder = "none", mapBorder = "none", borderColor = "own",
 	wardrobe = true, wardrobeTab = true, wardrobeFilters = {}, wardrobeKind = "all", wardrobeOwned = "all", wardrobeList = {}, wardrobeSort = "new",
 	collections = true, toyFavorites = true,
 	character = true, statPanel = false, statHidden = {}, statDecimals = 2, statRating = true, statRelevant = true,
@@ -37,7 +77,7 @@ local DEFAULTS = { voice = true, voiceOffensive = true, voiceDefensive = true, h
 	upgrade = true, upAlert = true, upTooltip = true, upBags = true, upMode = "pvp", upWeights = {}, upX = 0, upY = -230,
 	bags = true, bagTooltip = true, bagWindow = true, inventory = {}, warband = {},
 	era = true, eraTooltip = true, eraProfessions = true, eraTag = false, eraKey = "none", eraUses = {}, eraBuild = {},
-	guide = true, guideAuto = true, guideStory = true, guideTab = "level", guideX = -420, guideY = -60,
+	guide = true, guideAuto = true, guideOpen = true, guideStory = true, guideTab = "level", guideX = -420, guideY = -60,
 	worldquests = true, wqMap = true, wqKinds = {}, wqSort = "time", wqRoute = {}, wqX = 420, wqY = 120,
 	dialogue = true, dialogueKeys = true, dialogueKey = "space", dialogueSize = 16, dialogueRewards = true,
 	delves = true, delvesKey = true, delvesMap = false, delvesX = 420, delvesY = -120,

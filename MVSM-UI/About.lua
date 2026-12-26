@@ -17,6 +17,13 @@ M.IDEA = {
 }
 
 M.NEWS = {
+	{ "1.5.1", {
+		"Meu frame, em Interface: barras de vida e recurso do seu retrato no tamanho que você quiser, puxando o canto na tela, com escolha de moldura, cor, texto e retrato.",
+		"O guia abre sozinho quando você aceita uma missão. Em combate, espera a luta acabar; dá para desligar na aba Guia.",
+		"Molduras também no minimapa: os oito desenhos, em Interface moderna > Moldura do minimapa.",
+		"Correção dos erros de ação bloqueada e de vida dos frames em combate: menu do jogo, dicas e tela do personagem não são mais tocados pelo código do addon.",
+		"Clicar na honra ou nas moedas da barra de informações abre a tela do personagem, não mais direto a aba de moedas.",
+	} },
 	{ "1.5.0", {
 		"Copiar perfil: cada personagem tem um perfil que se salva sozinho, e um clique copia a interface inteira, com barras, teclas e macros, em outro. As mudanças valem só para ele ou para a conta.",
 		"Análise das partidas (/mvsm partidas): Solo Shuffle, 2v2 e 3v3 por spec inimiga, comp, aliado e mapa, e o rating de todos os personagens.",

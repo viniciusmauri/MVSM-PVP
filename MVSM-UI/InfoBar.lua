@@ -40,7 +40,8 @@ local function CurrencyTooltip(id)
 	end
 end
 
-local function OpenCurrencies() ToggleCharacter("TokenFrame") end
+-- telas abertas pelo botão do próprio jogo (ver ns.Press); as moedas são a aba ao lado na mesma janela
+local CHARACTER, BACKPACK = "CharacterMicroButton", "MainMenuBarBackpackButton"
 
 --- Moedas marcadas pelo jogador em "Mostrar na mochila", na janela de moedas do jogo.
 local function Tracked()
@@ -131,17 +132,17 @@ M.ITEMS = {
 		return price and ("|T%s:14|t %s"):format(C_Item.GetItemIconByID(TOKEN) or "", InGold(price)) or ""
 	end, nil, TokenTooltip },
 	{ "whispers", "Mensagens novas", Whispers, function() ns.modules.chat.OpenUnread() end, WhisperTooltip },
-	{ "honor", "Honor", function() return (Currency(HONOR)) end, OpenCurrencies, CurrencyTooltip(HONOR) },
-	{ "conquest", "Conquest", function() return (Currency(CONQUEST)) end, OpenCurrencies, CurrencyTooltip(CONQUEST) },
-	{ "currencies", "Moedas marcadas na mochila", Tracked, OpenCurrencies },
+	{ "honor", "Honor", function() return (Currency(HONOR)) end, CHARACTER, CurrencyTooltip(HONOR) },
+	{ "conquest", "Conquest", function() return (Currency(CONQUEST)) end, CHARACTER, CurrencyTooltip(CONQUEST) },
+	{ "currencies", "Moedas marcadas na mochila", Tracked, CHARACTER },
 	{ "bags", "Espaço nas bolsas", function()
 		local free, total = Slots()
 		return ("%s: %d/%d"):format(ns.T("Bolsas"), free, total)
-	end, function() ToggleAllBags() end },
+	end, BACKPACK },
 	{ "durability", "Durabilidade e reparo", function()
 		local percent = ns.modules.character.Repair()
 		return ("%s: %d%%"):format(ns.T("Durabilidade"), percent)
-	end, function() ToggleCharacter("PaperDollFrame") end,
+	end, CHARACTER,
 		function(tooltip)
 			local _, cost = ns.modules.character.Repair()
 			tooltip:AddDoubleLine(ns.T("Custo de reparo"), GetMoneyString(cost), 1, 1, 1, 1, 1, 1)
@@ -221,19 +222,23 @@ function M.Init()
 		button:SetHeight(20)
 		button.text = button:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 		button.text:SetPoint("LEFT")
-		if item[4] then
+		if type(item[4]) == "function" then
 			button:SetScript("OnClick", function()
 				if not InCombatLockdown() then item[4]() end
 			end)
 		end
+		local enter, leave
 		if item[5] then
-			button:SetScript("OnEnter", function(self)
-				GameTooltip:SetOwner(self, ns.db.infoBottom and "ANCHOR_TOP" or "ANCHOR_BOTTOM")
-				item[5](GameTooltip)
-				GameTooltip:Show()
-			end)
-			button:SetScript("OnLeave", function() GameTooltip:Hide() end)
+			enter = function(self)
+				ns.Tip:SetOwner(self, ns.db.infoBottom and "ANCHOR_TOP" or "ANCHOR_BOTTOM")
+				item[5](ns.Tip)
+				ns.Tip:Show()
+			end
+			leave = function() ns.Tip:Hide() end
+			button:SetScript("OnEnter", enter)
+			button:SetScript("OnLeave", leave)
 		end
+		if type(item[4]) == "string" then ns.Press(button, item[4], enter, leave) end
 		buttons[i] = button
 	end
 	C_Timer.NewTicker(1, M.Refresh)
